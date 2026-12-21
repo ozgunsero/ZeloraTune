@@ -109,15 +109,11 @@ public sealed partial class SettingsViewModel : LocalizedViewModelBase
     [ObservableProperty]
     public partial string? StatusText { get; private set; }
 
-    /// <summary>0 = settings, 1 = about.</summary>
+    /// <summary>The section shown on the right (index into the section list on the left).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsSettingsTab))]
     public partial int SelectedTab { get; set; }
 
-    /// <summary>Import/export/reset only make sense on the settings tab.</summary>
-    public bool IsSettingsTab => SelectedTab == 0;
-
-    /// <summary>Module overview on the About tab.</summary>
+    /// <summary>Module overview on the About page.</summary>
     public IReadOnlyList<AboutFeatureViewModel> Features { get; }
 
     public string DataFolder => Path.GetDirectoryName(SettingsFilePath) ?? SettingsFilePath;

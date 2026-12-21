@@ -9,7 +9,10 @@
 
   <DockPanel Margin="28,8,28,20">
     <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
-      <TextBlock Classes="h1" Text="{l:Loc Nav.Performance}" />
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Performance}" />
+        <TextBlock Classes="h1" Text="{l:Loc Nav.Performance}" VerticalAlignment="Center" />
+      </StackPanel>
       <TextBlock Classes="muted" Text="{l:Loc Module.Performance.Description}" />
     </StackPanel>
 

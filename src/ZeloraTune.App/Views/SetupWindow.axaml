@@ -16,12 +16,15 @@
 
   <StackPanel>
     <!-- Brand banner -->
-    <Panel Height="190" ClipToBounds="True">
-      <Image Source="/Assets/about-banner.jpg" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center" />
+    <Panel Height="190" ClipToBounds="True" Background="{StaticResource BrandHeroBrush}">
+      <Border Width="420" Height="420" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-60,0"
+              Background="{StaticResource BrandHeroGlowBrush}" IsHitTestVisible="False" />
+      <Image Source="/Assets/logo-512.png" Width="148" Height="148" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,56,0" />
+      <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource BrandSpectrumBrush}" />
       <StackPanel VerticalAlignment="Center" Margin="32,0,0,0" Spacing="6" MaxWidth="400" HorizontalAlignment="Left">
         <TextBlock Text="{l:Loc Setup.Welcome}" FontSize="26" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
-        <TextBlock Text="{l:Loc App.Tagline}" Foreground="#CCE6F4F1" TextWrapping="Wrap" />
-        <Border Classes="badge" HorizontalAlignment="Left" Margin="0,6,0,0">
+        <TextBlock Text="{l:Loc App.Tagline}" Foreground="#D9E2EEFF" TextWrapping="Wrap" />
+        <Border Classes="badge hero" HorizontalAlignment="Left" Margin="0,6,0,0">
           <TextBlock Text="{Binding VersionText}" />
         </Border>
       </StackPanel>

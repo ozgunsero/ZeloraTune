@@ -17,7 +17,10 @@
   <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsForceMode}">
     <StackPanel Spacing="12">
       <StackPanel Spacing="4">
-        <TextBlock Classes="h1" Text="{l:Loc Nav.Uninstaller}" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Uninstaller}" />
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Uninstaller}" VerticalAlignment="Center" />
+        </StackPanel>
         <TextBlock Classes="muted" Text="{l:Loc Module.Uninstaller.Description}" />
       </StackPanel>
 

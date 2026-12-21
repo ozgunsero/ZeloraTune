@@ -239,17 +239,15 @@ public sealed partial class WebsiteScreenshots
         settings.GameMode.IsOn = true;
         await ShellTests.WaitUntilAsync(app, () => settings.GameMode.IsOn && !settings.GameMode.IsBusy, TimeSpan.FromSeconds(10));
         Capture("settings-game-mode");
-        // Scroll so that the automation (scheduled cleanup) card is at the top.
-        var automation = app.Window.GetVisualDescendants().OfType<TextBlock>().First(t => t.Text == settings.Automation.Title && t.IsEffectivelyVisible);
-        var scroller = automation.FindAncestorOfType<ScrollViewer>()!;
-        var top = automation.TranslatePoint(new Avalonia.Point(0, 0), (Avalonia.Visual)scroller.Content!)!.Value.Y;
-        scroller.Offset = new Avalonia.Vector(0, Math.Max(0, top - 40));
+        // The automation (scheduled cleanup) section: last entry in the section list.
+        settings.SelectedTab = 8;
         ShellFixture.Pump();
         Capture("settings-automation");
-        scroller.Offset = default;
-        settings.SelectedTab = 1;
+        settings.SelectedTab = 0;
+        app.Shell.Navigate("About");
         ShellFixture.Pump();
         Capture("about");
+        app.Shell.Navigate("Settings");
         settings.GameMode.IsOn = false;
         await ShellTests.WaitUntilAsync(app, () => !settings.GameMode.IsBusy, TimeSpan.FromSeconds(10));
 

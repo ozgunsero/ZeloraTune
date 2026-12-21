@@ -29,6 +29,10 @@ public sealed partial class NavItemViewModel : ObservableObject
 
     public bool IsIconFilled { get; }
 
+    /// <summary>The colored module icon (<c>ModuleIcon.{Key}</c> in Themes/ModuleIcons.axaml), or null to use <see cref="Icon"/>.</summary>
+    public IImage? ModuleIcon =>
+        Avalonia.Application.Current?.TryGetResource($"ModuleIcon.{Key}", null, out var icon) == true ? icon as IImage : null;
+
     public string Title => _localization[$"Nav.{Key}"];
 
     public ViewModelBase Page => _page ??= _pageFactory();

@@ -20,6 +20,7 @@
     "Uninstaller": "Désinstallation",
     "Safety": "Sauvegardes et restauration",
     "Settings": "Paramètres",
+    "About": "À propos",
     "TogglePane": "Réduire ou développer la navigation",
     "Smart": "Nettoyage intelligent",
     "Registry": "Nettoyeur de registre",
@@ -349,10 +350,6 @@
     },
     "ResetAllConfirm": "Rétablir tous les paramètres à leur valeur par défaut ?",
     "ResetAll": "Tout réinitialiser",
-    "Tabs": {
-      "Settings": "Paramètres",
-      "About": "À propos"
-    },
     "InstalledOnly": "Disponible uniquement dans la version installée : l'application est alors lancée avec les droits d'administrateur sans confirmation, l'exe doit donc se trouver dans un dossier protégé (Program Files).",
     "GameMode": {
       "Title": "Mode Jeu",

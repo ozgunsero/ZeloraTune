@@ -26,6 +26,7 @@ public sealed class ViewLocator : IDataTemplate
     {
         DashboardViewModel => new DashboardView(),
         SettingsViewModel => new SettingsView(),
+        AboutViewModel => new AboutView(),
         StorageViewModel => new StorageView(),
         JunkViewModel => new JunkView(),
         RegistryCleanerViewModel => new RegistryCleanerView(),

@@ -59,7 +59,11 @@ public sealed partial class MainWindowViewModel : LocalizedViewModelBase
             Page<UninstallerViewModel>("Uninstaller", IconData.Uninstaller),
             Page<SafetyViewModel>("Safety", IconData.Safety),
         ];
-        FooterItems = [Page<SettingsViewModel>("Settings", IconData.Settings)];
+        FooterItems =
+        [
+            Page<SettingsViewModel>("Settings", IconData.Settings),
+            Page<AboutViewModel>("About", IconData.Info),
+        ];
 
         ApplyGeneral(settings.Current.General);
         _settings.SettingsChanged += OnSettingsChanged;

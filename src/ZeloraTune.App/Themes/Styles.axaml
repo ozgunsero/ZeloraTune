@@ -207,6 +207,78 @@
     <Setter Property="Background" Value="{DynamicResource CardBorderBrush}" />
   </Style>
 
+  <!-- Module icon next to a page title -->
+  <Style Selector="Image.module-icon">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Brand header (About, setup): a dark field in both themes, so its text is white. -->
+  <Style Selector="Border.hero">
+    <Setter Property="Background" Value="{StaticResource BrandHeroBrush}" />
+    <Setter Property="CornerRadius" Value="18" />
+    <Setter Property="ClipToBounds" Value="True" />
+  </Style>
+  <Style Selector="Border.badge.hero">
+    <Setter Property="Background" Value="#29FFFFFF" />
+  </Style>
+  <Style Selector="Border.badge.hero TextBlock">
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+
+  <!-- Settings: section list on the left, one section at a time on the right -->
+  <Style Selector="TabControl.sections">
+    <Setter Property="TabStripPlacement" Value="Left" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem">
+    <Setter Property="Width" Value="224" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Margin" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="FontWeight" Value="Normal" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem /template/ Border#PART_SelectedPipe">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem:pointerover /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+  </Style>
+  <Style Selector="TabControl.sections > TabItem:pointerover /template/ ContentPresenter#PART_ContentPresenter, TabControl.sections > TabItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="StackPanel.section">
+    <Setter Property="Margin" Value="20,0,28,28" />
+    <Setter Property="MaxWidth" Value="860" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <!-- Compact density inside settings -->
+  <Style Selector="TabControl.sections Border.card">
+    <Setter Property="Padding" Value="18,14" />
+    <Setter Property="CornerRadius" Value="14" />
+  </Style>
+  <Style Selector="TabControl.sections Grid.setting">
+    <Setter Property="MinHeight" Value="34" />
+  </Style>
+  <Style Selector="TabControl.sections Separator.row">
+    <Setter Property="Margin" Value="0,3" />
+  </Style>
+  <Style Selector="TabControl.sections TextBlock.h2">
+    <Setter Property="FontSize" Value="15.5" />
+  </Style>
+
   <!-- Gauges -->
   <Style Selector="controls|RadialGauge">
     <Setter Property="TrackBrush" Value="{DynamicResource GaugeTrackBrush}" />

@@ -1,0 +1,135 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:ZeloraTune.App.ViewModels.Settings"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.AboutView"
+             x:DataType="s:AboutViewModel">
+
+  <DockPanel DataContext="{Binding Settings}" x:DataType="s:SettingsViewModel">
+    <TextBlock DockPanel.Dock="Top" Classes="h1" Text="{l:Loc Nav.About}" Margin="28,8,28,12" />
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="28,0,28,28" Spacing="14" MaxWidth="1040" HorizontalAlignment="Left">
+
+        <!-- Brand header: always a dark field, so its text is white in every theme. -->
+        <Border Classes="hero" Height="196">
+          <Panel>
+            <Border Width="440" Height="440" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-70,0"
+                    Background="{StaticResource BrandHeroGlowBrush}" IsHitTestVisible="False" />
+            <Image Source="/Assets/logo-512.png" Width="150" Height="150" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,52,0" />
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="32,0,240,0" Spacing="6">
+              <TextBlock Text="{l:Loc App.Title}" FontSize="30" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
+              <TextBlock Text="{l:Loc App.Tagline}" FontSize="14" Foreground="#D9E2EEFF" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                <Border Classes="badge hero">
+                  <TextBlock Text="{Binding VersionText}" />
+                </Border>
+                <Border Classes="badge hero" IsVisible="{Binding IsUpdateAvailable}">
+                  <TextBlock Text="{Binding UpdateStatus}" />
+                </Border>
+              </StackPanel>
+            </StackPanel>
+            <Border Height="3" VerticalAlignment="Bottom" Background="{StaticResource BrandSpectrumBrush}" />
+          </Panel>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+          <!-- Version, updates, installation -->
+          <Border Classes="card">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="h2" Text="{l:Loc About.Details}" Margin="0,0,0,6" />
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc About.VersionLabel}" />
+                <TextBlock Grid.Column="1" Text="{Binding VersionNumber}" FontWeight="SemiBold" FlowDirection="LeftToRight" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc About.Developer}" />
+                <TextBlock Grid.Column="1" Text="{l:Loc About.DeveloperName}" FontWeight="SemiBold" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <TextBlock Text="{l:Loc About.Installation}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{Binding InstallationText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  <Button Classes="accent" Content="{l:Loc Setup.InstallButton}" Command="{Binding InstallCommand}" IsVisible="{Binding IsPortable}" Padding="10,4" />
+                </StackPanel>
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc About.Runtime}" />
+                <TextBlock Grid.Column="1" Text="{Binding RuntimeText}" FlowDirection="LeftToRight" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc About.LicenseLabel}" />
+                <TextBlock Grid.Column="1" Text="Apache License 2.0" FontWeight="SemiBold" FlowDirection="LeftToRight" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                <TextBlock Text="{l:Loc About.DataFolder}" />
+                <SelectableTextBlock Grid.Column="1" Text="{Binding DataFolder}" FontSize="12" VerticalAlignment="Center" HorizontalAlignment="Right"
+                                     TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" Foreground="{DynamicResource TextSecondaryBrush}"
+                                     ToolTip.Tip="{Binding DataFolder}" />
+                <Button Grid.Column="2" Content="{l:Loc About.OpenFolder}" Command="{Binding OpenDataFolderCommand}" Padding="10,4" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <StackPanel Grid.Column="1" Spacing="14">
+            <!-- Updates -->
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="{l:Loc About.Updates}" />
+                <TextBlock Text="{Binding UpdateStatus}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"
+                           IsVisible="{Binding UpdateStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsUpdating}" Height="3" MinHeight="3" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{l:Loc About.UpdateNow}" Command="{Binding UpdateCommand}" IsVisible="{Binding IsUpdateAvailable}" />
+                  <Button Content="{l:Loc About.CheckForUpdates}" Command="{Binding CheckForUpdatesCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+
+            <!-- Legal -->
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="h2" Text="{l:Loc About.Legal}" />
+                <TextBlock Classes="muted" Text="{l:Loc About.License}" />
+                <TextBlock Classes="muted" Text="{l:Loc About.Disclaimer}" />
+                <TextBlock Classes="muted" Text="{l:Loc About.Copyright}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,2,0,0">
+                  <Button Content="{l:Loc About.ViewLicense}" Command="{Binding ViewLicenseCommand}" />
+                  <Button Content="{l:Loc About.ViewNotices}" Command="{Binding ViewNoticesCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+
+        <!-- What it does -->
+        <Border Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{l:Loc About.Features}" />
+            <ItemsControl ItemsSource="{Binding Features}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <UniformGrid Columns="3" ColumnSpacing="16" RowSpacing="14" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="s:AboutFeatureViewModel">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                    <Border Width="34" Height="34" CornerRadius="10" Background="{DynamicResource BadgeBrush}" VerticalAlignment="Top">
+                      <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" Width="17" Height="17" HorizontalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="2">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                      <TextBlock Classes="muted" Text="{Binding Description}" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

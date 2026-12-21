@@ -20,6 +20,7 @@
     "Uninstaller": "Uninstaller",
     "Safety": "Backups & Restore",
     "Settings": "Settings",
+    "About": "About",
     "TogglePane": "Collapse or expand navigation",
     "Smart": "Smart Cleanup",
     "Registry": "Registry Cleaner",
@@ -349,10 +350,6 @@
     },
     "ResetAllConfirm": "Restore every setting to its default value?",
     "ResetAll": "Reset all",
-    "Tabs": {
-      "Settings": "Settings",
-      "About": "About"
-    },
     "InstalledOnly": "Only available in the installed version: it starts the app with administrator rights without asking, so the exe must be in a protected folder (Program Files).",
     "GameMode": {
       "Title": "Game mode",

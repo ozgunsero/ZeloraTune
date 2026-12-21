@@ -11,7 +11,10 @@
     <!-- Header with the action bar -->
     <StackPanel DockPanel.Dock="Top" Margin="28,8,28,12" Spacing="12">
       <StackPanel Spacing="4">
-        <TextBlock Classes="h1" Text="{l:Loc Nav.Junk}" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Junk}" />
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Junk}" VerticalAlignment="Center" />
+        </StackPanel>
         <TextBlock Classes="muted" Text="{l:Loc Module.Junk.Description}" />
       </StackPanel>
 

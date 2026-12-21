@@ -70,6 +70,7 @@ internal static class AppServices
 
         services.TryAddSingleton<SettingsEditor>();
         services.TryAddSingleton<SettingsViewModel>();
+        services.TryAddSingleton<AboutViewModel>();
         services.TryAddSingleton<DashboardViewModel>();
         services.TryAddSingleton<StorageViewModel>();
         services.TryAddSingleton<JunkViewModel>();

@@ -2,6 +2,18 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.0] - 2026-12-21
+
+### Changed
+
+- **New look.** New app logo and icon. The default themes (System, Light, Dark) take their colors from the logo:
+  blue and violet for the accent, and cyan, magenta and green for charts, gauges and highlights.
+- **New module icons.** Every module in the sidebar and on its page title has a new, colored icon.
+- **Compact settings.** Settings now lists its sections on the left and shows one section at a time, with tighter rows.
+- **About has its own page.** About moved out of Settings into its own button at the bottom of the sidebar. It shows
+  the version, updates, installation, license and the list of features.
+- The setup window uses the new logo in place of the old banner picture.
+
 ## [1.7.0.4] - 2026-12-21
 
 ### Changed

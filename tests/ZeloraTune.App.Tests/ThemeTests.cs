@@ -47,7 +47,7 @@ public class ThemeTests
         // Back to a base theme: the palette is removed again.
         await app.Settings.UpdateAsync(s => s.General.Theme = AppTheme.Dark);
         await ShellTests.WaitUntilAsync(app, () => app.Services.GetRequiredService<ThemeController>().Current == AppTheme.Dark);
-        Assert.Equal(Color.Parse("#0B1020"), Token("WindowSolidBrush"));
+        Assert.Equal(Color.Parse("#0A0D1E"), Token("WindowSolidBrush"));
     }
 
     [AvaloniaFact]

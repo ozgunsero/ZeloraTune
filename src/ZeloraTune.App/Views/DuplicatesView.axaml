@@ -12,7 +12,10 @@
     <!-- Header -->
     <StackPanel Spacing="12">
       <StackPanel Spacing="4">
-        <TextBlock Classes="h1" Text="{l:Loc Nav.Duplicates}" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Duplicates}" />
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Duplicates}" VerticalAlignment="Center" />
+        </StackPanel>
         <TextBlock Classes="muted" Text="{l:Loc Module.Duplicates.Description}" />
       </StackPanel>
 

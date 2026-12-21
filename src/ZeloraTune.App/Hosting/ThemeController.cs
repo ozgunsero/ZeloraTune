@@ -74,11 +74,11 @@ public sealed class ThemeController : IDisposable
         ThemeApplied?.Invoke(this, EventArgs.Empty);
     }
 
-    /// <summary>The base themes keep the brand teal, slightly deeper on light surfaces for contrast.</summary>
+    /// <summary>The base themes use the brand violet, slightly deeper on light surfaces for contrast.</summary>
     private static void ResetAccent(FluentTheme fluent)
     {
         foreach (var (variant, palette) in fluent.Palettes)
-            palette.Accent = variant == Avalonia.Styling.ThemeVariant.Light ? Avalonia.Media.Color.Parse("#0D9488") : Avalonia.Media.Color.Parse("#14B8A6");
+            palette.Accent = variant == Avalonia.Styling.ThemeVariant.Light ? Themes.ThemeCatalog.BrandAccentLight : Themes.ThemeCatalog.BrandAccentDark;
     }
 
     /// <summary>Removes every palette dictionary, including one left by an earlier controller instance.</summary>

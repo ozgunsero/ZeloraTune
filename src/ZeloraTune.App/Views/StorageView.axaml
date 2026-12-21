@@ -14,7 +14,10 @@
       <!-- Header -->
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel Spacing="4">
-          <TextBlock Classes="h1" Text="{l:Loc Nav.Storage}" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Storage}" />
+            <TextBlock Classes="h1" Text="{l:Loc Nav.Storage}" VerticalAlignment="Center" />
+          </StackPanel>
           <TextBlock Classes="muted" Text="{l:Loc Module.Storage.Description}" />
         </StackPanel>
         <Button Grid.Column="1" VerticalAlignment="Center" Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshVolumesCommand}" />

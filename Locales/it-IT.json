@@ -20,6 +20,7 @@
     "Uninstaller": "Disinstallazione",
     "Safety": "Backup e ripristino",
     "Settings": "Impostazioni",
+    "About": "Informazioni",
     "TogglePane": "Comprimi o espandi la navigazione",
     "Smart": "Pulizia intelligente",
     "Registry": "Pulizia del registro",
@@ -349,10 +350,6 @@
     },
     "ResetAllConfirm": "Ripristinare tutte le impostazioni ai valori predefiniti?",
     "ResetAll": "Ripristina tutto",
-    "Tabs": {
-      "Settings": "Impostazioni",
-      "About": "Informazioni"
-    },
     "InstalledOnly": "Disponibile solo nella versione installata: avvia l'app con diritti di amministratore senza chiedere conferma, quindi l'exe deve trovarsi in una cartella protetta (Programmi).",
     "GameMode": {
       "Title": "Modalità Gioco",

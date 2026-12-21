@@ -20,6 +20,7 @@
     "Uninstaller": "Deinstallation",
     "Safety": "Sicherungen & Wiederherstellung",
     "Settings": "Einstellungen",
+    "About": "Info",
     "TogglePane": "Navigation ein- oder ausklappen",
     "Smart": "Intelligente Bereinigung",
     "Registry": "Registry-Bereinigung",
@@ -349,10 +350,6 @@
     },
     "ResetAllConfirm": "Alle Einstellungen auf die Standardwerte zurücksetzen?",
     "ResetAll": "Alles zurücksetzen",
-    "Tabs": {
-      "Settings": "Einstellungen",
-      "About": "Info"
-    },
     "InstalledOnly": "Nur in der installierten Version verfügbar: Die App wird dabei ohne Nachfrage mit Administratorrechten gestartet, daher muss die EXE in einem geschützten Ordner („Programme“) liegen.",
     "GameMode": {
       "Title": "Spielmodus",

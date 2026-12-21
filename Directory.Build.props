@@ -15,6 +15,6 @@
     <Authors>Sero Yazılım</Authors>
     <Copyright>Copyright 2026 Sero Yazılım</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <Version>1.7.0.4</Version>
+    <Version>2.0.0.0</Version>
   </PropertyGroup>
 </Project>

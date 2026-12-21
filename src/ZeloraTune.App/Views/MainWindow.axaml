@@ -76,7 +76,10 @@
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:NavItemViewModel">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" ToolTip.Tip="{Binding Title}">
-                  <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" />
+                  <Panel Width="20" Height="20">
+                    <Image Source="{Binding ModuleIcon}" IsVisible="{Binding ModuleIcon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" IsVisible="{Binding ModuleIcon, Converter={x:Static ObjectConverters.IsNull}}" />
+                  </Panel>
                   <TextBlock Grid.Column="1" Classes="nav-label" Text="{Binding Title}" VerticalAlignment="Center" />
                 </Grid>
               </DataTemplate>
@@ -87,7 +90,10 @@
             <ListBox.ItemTemplate>
               <DataTemplate x:DataType="vm:NavItemViewModel">
                 <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" ToolTip.Tip="{Binding Title}">
-                  <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" />
+                  <Panel Width="20" Height="20">
+                    <Image Source="{Binding ModuleIcon}" IsVisible="{Binding ModuleIcon, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" IsVisible="{Binding ModuleIcon, Converter={x:Static ObjectConverters.IsNull}}" />
+                  </Panel>
                   <TextBlock Grid.Column="1" Classes="nav-label" Text="{Binding Title}" VerticalAlignment="Center" />
                 </Grid>
               </DataTemplate>

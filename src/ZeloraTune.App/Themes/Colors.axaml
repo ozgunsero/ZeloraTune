@@ -8,49 +8,49 @@
   -->
   <ResourceDictionary.ThemeDictionaries>
     <ResourceDictionary x:Key="Dark">
-      <SolidColorBrush x:Key="WindowSolidBrush" Color="#0B1020" />
-      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B30B1020" />
+      <SolidColorBrush x:Key="WindowSolidBrush" Color="#0A0D1E" />
+      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B30A0D1E" />
       <SolidColorBrush x:Key="SidebarBrush" Color="#0AFFFFFF" />
       <SolidColorBrush x:Key="CardBrush" Color="#0FFFFFFF" />
       <SolidColorBrush x:Key="CardBorderBrush" Color="#1AFFFFFF" />
-      <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#121829" />
-      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#0C1120" />
-      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E8ECF5" />
-      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9AA4BC" />
+      <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#12162B" />
+      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#0C0F21" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#ECEEFA" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#A0A6C2" />
       <SolidColorBrush x:Key="GaugeTrackBrush" Color="#1FFFFFFF" />
       <SolidColorBrush x:Key="NavHoverBrush" Color="#12FFFFFF" />
-      <SolidColorBrush x:Key="NavSelectedBrush" Color="#2E2DD4BF" />
-      <SolidColorBrush x:Key="BadgeBrush" Color="#2E2DD4BF" />
-      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#5EEAD4" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#338553EF" />
+      <SolidColorBrush x:Key="BadgeBrush" Color="#2E1DD0FA" />
+      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#7BE6FD" />
       <SolidColorBrush x:Key="WarningForegroundBrush" Color="#FBBF24" />
       <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#12FFFFFF" />
-      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#F87171" />
-      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#34D399" />
-      <Color x:Key="GlowColorA">#402DD4BF</Color>
-      <Color x:Key="GlowColorB">#408B5CF6</Color>
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#FB7185" />
+      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#34E8B0" />
+      <Color x:Key="GlowColorA">#408553EF</Color>
+      <Color x:Key="GlowColorB">#331DD0FA</Color>
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Light">
-      <SolidColorBrush x:Key="WindowSolidBrush" Color="#F3F5FA" />
-      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3F3F5FA" />
+      <SolidColorBrush x:Key="WindowSolidBrush" Color="#F4F4FB" />
+      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3F4F4FB" />
       <SolidColorBrush x:Key="SidebarBrush" Color="#80FFFFFF" />
       <SolidColorBrush x:Key="CardBrush" Color="#B8FFFFFF" />
-      <SolidColorBrush x:Key="CardBorderBrush" Color="#140F172A" />
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#14150F3A" />
       <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#FFFFFF" />
-      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#F6F7FB" />
-      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
-      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5B6478" />
-      <SolidColorBrush x:Key="GaugeTrackBrush" Color="#140F172A" />
-      <SolidColorBrush x:Key="NavHoverBrush" Color="#0A0F172A" />
-      <SolidColorBrush x:Key="NavSelectedBrush" Color="#260D9488" />
-      <SolidColorBrush x:Key="BadgeBrush" Color="#1F0D9488" />
-      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#0F766E" />
+      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#F6F5FC" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#12122B" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#585C75" />
+      <SolidColorBrush x:Key="GaugeTrackBrush" Color="#14150F3A" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#0A150F3A" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#246D3FE0" />
+      <SolidColorBrush x:Key="BadgeBrush" Color="#1A0A66F0" />
+      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#0A52C2" />
       <SolidColorBrush x:Key="WarningForegroundBrush" Color="#B45309" />
-      <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#0A0F172A" />
-      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#B91C1C" />
+      <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#0A150F3A" />
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#BE123C" />
       <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#047857" />
-      <Color x:Key="GlowColorA">#332DD4BF</Color>
-      <Color x:Key="GlowColorB">#338B5CF6</Color>
+      <Color x:Key="GlowColorA">#338553EF</Color>
+      <Color x:Key="GlowColorB">#2E1DD0FA</Color>
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
@@ -67,34 +67,56 @@
   <x:Double x:Key="ExpanderMinHeight">30</x:Double>
   <Thickness x:Key="ExpanderHeaderPadding">0,0,8,0</Thickness>
 
-  <!-- Theme-independent brand and data colors (validated for contrast on both surfaces). -->
+  <!--
+    Brand colors from the logo: cyan #1DD0FA, blue #0373FD, violet #8553EF, magenta #ED4494, green #1AF5AC.
+    The accent gradient carries white button text, so it uses slightly deeper blue/violet (≥ 5:1 against white).
+  -->
   <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
-    <GradientStop Color="#14B8A6" Offset="0" />
-    <GradientStop Color="#8B5CF6" Offset="1" />
+    <GradientStop Color="#0A66F0" Offset="0" />
+    <GradientStop Color="#7C4DEB" Offset="1" />
   </LinearGradientBrush>
+  <!-- Decorative only (never under text): the full logo spectrum. -->
+  <LinearGradientBrush x:Key="BrandSpectrumBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+    <GradientStop Color="#1DD0FA" Offset="0" />
+    <GradientStop Color="#0373FD" Offset="0.25" />
+    <GradientStop Color="#8553EF" Offset="0.5" />
+    <GradientStop Color="#ED4494" Offset="0.75" />
+    <GradientStop Color="#1AF5AC" Offset="1" />
+  </LinearGradientBrush>
+  <!-- Brand header (setup window, About): a dark field in both themes, so its text is always white. -->
+  <LinearGradientBrush x:Key="BrandHeroBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="#0B1030" Offset="0" />
+    <GradientStop Color="#16113A" Offset="0.6" />
+    <GradientStop Color="#1E0E33" Offset="1" />
+  </LinearGradientBrush>
+  <RadialGradientBrush x:Key="BrandHeroGlowBrush">
+    <GradientStop Color="#668553EF" Offset="0" />
+    <GradientStop Color="#221DD0FA" Offset="0.55" />
+    <GradientStop Color="#001DD0FA" Offset="1" />
+  </RadialGradientBrush>
 
   <LinearGradientBrush x:Key="CpuGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#06B6D4" Offset="0" />
-    <GradientStop Color="#22D3EE" Offset="1" />
+    <GradientStop Color="#0373FD" Offset="0" />
+    <GradientStop Color="#1DD0FA" Offset="1" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="MemoryGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#7C3AED" Offset="0" />
-    <GradientStop Color="#A78BFA" Offset="1" />
+    <GradientStop Color="#6D3FE0" Offset="0" />
+    <GradientStop Color="#B08CFF" Offset="1" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="DiskGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#059669" Offset="0" />
-    <GradientStop Color="#34D399" Offset="1" />
+    <GradientStop Color="#0FB487" Offset="0" />
+    <GradientStop Color="#1AF5AC" Offset="1" />
   </LinearGradientBrush>
 
-  <SolidColorBrush x:Key="CpuLineBrush" Color="#22D3EE" />
-  <SolidColorBrush x:Key="MemoryLineBrush" Color="#A78BFA" />
+  <SolidColorBrush x:Key="CpuLineBrush" Color="#1DD0FA" />
+  <SolidColorBrush x:Key="MemoryLineBrush" Color="#A07CFF" />
   <LinearGradientBrush x:Key="CpuFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Color="#5522D3EE" Offset="0" />
-    <GradientStop Color="#0022D3EE" Offset="1" />
+    <GradientStop Color="#551DD0FA" Offset="0" />
+    <GradientStop Color="#001DD0FA" Offset="1" />
   </LinearGradientBrush>
   <LinearGradientBrush x:Key="MemoryFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
-    <GradientStop Color="#55A78BFA" Offset="0" />
-    <GradientStop Color="#00A78BFA" Offset="1" />
+    <GradientStop Color="#55A07CFF" Offset="0" />
+    <GradientStop Color="#00A07CFF" Offset="1" />
   </LinearGradientBrush>
 
 </ResourceDictionary>

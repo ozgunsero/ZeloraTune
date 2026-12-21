@@ -171,9 +171,8 @@ public class LanguageTests
     {
         await using var app = await ShellFixture.StartAsync(culture);
         app.Window.Height = 1300;
-        app.Shell.Navigate("Settings");
-        var settings = Assert.IsType<ViewModels.Settings.SettingsViewModel>(app.Shell.CurrentPage);
-        settings.SelectedTab = 1;
+        app.Shell.Navigate("About");
+        Assert.IsType<ViewModels.Settings.AboutViewModel>(app.Shell.CurrentPage);
         ShellFixture.Pump();
 
         var texts = app.VisibleTexts().ToList();
@@ -185,7 +184,6 @@ public class LanguageTests
         Assert.Contains(app.Localization["Nav.Uninstaller"], texts);
         Assert.Contains(texts, t => t.Contains("Apache", StringComparison.Ordinal));
         Assert.DoesNotContain(texts, t => t.StartsWith("About.", StringComparison.Ordinal) || t.StartsWith("Settings.", StringComparison.Ordinal));
-        Assert.False(settings.IsSettingsTab); // import/export/reset are hidden on the About tab
         app.Capture($"about-{culture}");
     }
 

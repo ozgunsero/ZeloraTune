@@ -14,7 +14,10 @@
       <!-- Header + quick actions -->
       <Grid ColumnDefinitions="*,Auto">
         <StackPanel Spacing="4">
-          <TextBlock Classes="h1" Text="{l:Loc Dashboard.Title}" />
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Dashboard}" />
+            <TextBlock Classes="h1" Text="{l:Loc Dashboard.Title}" VerticalAlignment="Center" />
+          </StackPanel>
           <TextBlock Classes="muted" Text="{l:Loc App.Tagline}" />
           <TextBlock Classes="muted" Text="{Binding LastCleanupText}" FontWeight="Medium" />
         </StackPanel>

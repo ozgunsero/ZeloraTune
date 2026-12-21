@@ -20,6 +20,7 @@
     "Uninstaller": "Program Kaldırıcı",
     "Safety": "Yedekler ve Geri Yükleme",
     "Settings": "Ayarlar",
+    "About": "Hakkında",
     "TogglePane": "Gezinme panelini daralt veya genişlet",
     "Smart": "Akıllı Ayıklama",
     "Registry": "Kayıt Defteri Temizleyici",
@@ -349,10 +350,6 @@
     },
     "ResetAllConfirm": "Tüm ayarlar varsayılan değerlerine döndürülsün mü?",
     "ResetAll": "Tümünü sıfırla",
-    "Tabs": {
-      "Settings": "Ayarlar",
-      "About": "Hakkında"
-    },
     "InstalledOnly": "Bu özellik yalnızca kurulu sürümde kullanılabilir: uygulamayı yönetici yetkisiyle soru sormadan başlattığı için exe'nin korumalı bir klasörde (Program Files) olması gerekir.",
     "GameMode": {
       "Title": "Oyun modu",

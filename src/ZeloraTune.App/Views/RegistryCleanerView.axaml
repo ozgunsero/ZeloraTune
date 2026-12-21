@@ -28,7 +28,10 @@
   <Grid RowDefinitions="Auto,*" Margin="28,8,28,20">
     <StackPanel Spacing="12">
       <StackPanel Spacing="4">
-        <TextBlock Classes="h1" Text="{l:Loc Nav.Registry}" />
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Registry}" />
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Registry}" VerticalAlignment="Center" />
+        </StackPanel>
         <TextBlock Classes="muted" Text="{l:Loc Module.Registry.Description}" />
       </StackPanel>
 

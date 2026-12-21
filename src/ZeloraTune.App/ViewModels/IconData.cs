@@ -39,6 +39,9 @@ public static class IconData
     public const string Drive = "M3.5,14 L6,5.5 H18 L20.5,14 V19.5 H3.5 Z M3.5,14 H20.5 M16.5,17 H17.5";
     public const string Folder = "M3.5,7 A1.5,1.5 0 0,1 5,5.5 H9.5 L11.5,7.5 H19 A1.5,1.5 0 0,1 20.5,9 V17 A1.5,1.5 0 0,1 19,18.5 H5 A1.5,1.5 0 0,1 3.5,17 Z";
     public const string File = "M6.5,3.5 H13.5 L18,8 V20.5 H6.5 Z M13.5,3.5 V8 H18";
+    public const string Sliders = "M4,7 H13 M17,7 H20 M15,5 V9 M4,17 H7 M11,17 H20 M9,15 V19";
+    public const string Clock = "M12,3.5 A8.5,8.5 0 1 0 12,20.5 A8.5,8.5 0 1 0 12,3.5 Z M12,7.5 V12 L15,14";
+    public const string Exclude = "M12,3.5 A8.5,8.5 0 1 0 12,20.5 A8.5,8.5 0 1 0 12,3.5 Z M6,6 L18,18";
     public const string Info ="M12,3.5 A8.5,8.5 0 1 0 12,20.5 A8.5,8.5 0 1 0 12,3.5 Z M12,11 V16.5 M12,7.8 V8";
 
     private static readonly HashSet<string> Filled = [Storage, Junk, Duplicates, Performance, Debloater, DiskDoctor, Uninstaller, Settings];
