@@ -1,6 +1,25 @@
 # Changelog
 
-All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
+All notable changes to Zelora Tune are documented here. The project follows [Semantic Versioning](https://semver.org/).
+
+## [2.0.0.5] - 2026-12-22
+
+### Added
+
+- **Window transparency.** Settings › General has a "Window transparency" switch and an opacity bar (40–100 %,
+  default 80 %). It makes the window background see-through on its own, even when Windows' transparency effects are
+  turned off, and replaces the glass effect while it is on. It is off by default.
+
+### Changed
+
+- **The app is now called "Zelora Tune".** The "with AI" suffix is gone from the window, tray, Start menu and desktop
+  shortcuts, "Apps & features", reports and the download files (`ZeloraTune-<version>-win-x64.exe`). Updating
+  replaces the old "Zelora Tune with AI" shortcuts; the program folder and settings stay where they were.
+- **System health gauge colors.** The health score uses the same levels as the other gauges: green for Good, yellow
+  for Fair, red for Poor.
+- **System theme surfaces.** The System theme uses Windows' own neutral grays (#202020 dark, #F3F3F3 light) behind
+  the Windows accent color.
+- A disabled slider stays visible (dimmed) on every theme.
 
 ## [2.0.0.4] - 2026-12-22
 

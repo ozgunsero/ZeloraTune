@@ -11,10 +11,10 @@
     <!-- Public API is documented on interfaces; don't fail the build for every record member. -->
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <Company>Sero Yazılım</Company>
-    <Product>Zelora Tune with AI</Product>
+    <Product>Zelora Tune</Product>
     <Authors>Sero Yazılım</Authors>
     <Copyright>Copyright 2026 Sero Yazılım</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
-    <Version>2.0.0.4</Version>
+    <Version>2.0.0.5</Version>
   </PropertyGroup>
 </Project>

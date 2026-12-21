@@ -82,6 +82,15 @@ public sealed class GeneralSettings
     /// <summary>Translucent acrylic/mica surfaces. Falls back to solid surfaces when unsupported.</summary>
     public bool EnableGlassEffects { get; set; } = true;
 
+    /// <summary>
+    /// See-through window background by the app's own means, whether or not Windows' "Transparency effects" are on.
+    /// While on, it takes the place of the glass effect.
+    /// </summary>
+    public bool EnableWindowTransparency { get; set; }
+
+    /// <summary>Opacity of the window background while <see cref="EnableWindowTransparency"/> is on, 40–100 %.</summary>
+    public int WindowOpacityPercent { get; set; } = 80;
+
     public bool EnableAnimations { get; set; } = true;
 
     public bool StartMinimizedToTray { get; set; }

@@ -79,7 +79,7 @@ public class ThemeTests
              "Akıllı Ayıklama", "Hız ve Başlangıç", "Sadeleştirme ve Gizlilik", "Program Kaldırıcı", "Yedekler ve Geri Yükleme", "Ayarlar", "Çıkış"],
             menu.Entries.Where(e => !e.IsSeparator).Select(e => e.Label));
         Assert.NotNull(menu.OpenCommand); // the logo header opens the app
-        Assert.Equal("Zelora Tune with AI uygulamasını aç", menu.OpenHint);
+        Assert.Equal("Zelora Tune uygulamasını aç", menu.OpenHint);
         Assert.False(menu.Entries[0].IsSeparator);
 
         var window = new TrayMenuWindow { DataContext = menu };
@@ -132,8 +132,11 @@ public class ThemeTests
         Assert.Equal((accent.R, accent.G, accent.B), (selected.R, selected.G, selected.B));
         foreach (var fluent in Application.Current!.Styles.OfType<FluentTheme>())
             Assert.All(fluent.Palettes.Values, p => Assert.Equal(accent, p.Accent));
-        if (Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark)
-            Assert.Equal(darkWindow, Token("WindowSolidBrush")); // surfaces stay the app's own
+        // Surfaces are Windows' neutral grays, not the app's blue-tinted ones.
+        Assert.NotEqual(darkWindow, Token("WindowSolidBrush"));
+        Assert.Equal(
+            Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark ? Color.Parse("#202020") : Color.Parse("#F3F3F3"),
+            Token("WindowSolidBrush"));
 
         // A different Windows accent gives a different palette; going back to Dark drops it.
         var orange = SystemPalette.Build(Color.Parse("#F7630C"));

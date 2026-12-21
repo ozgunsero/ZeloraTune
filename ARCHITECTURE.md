@@ -1,9 +1,9 @@
-# Zelora Tune with AI — Architecture
+# Zelora Tune — Architecture
 
 Native PC cleanup & optimization suite. **Windows x64/ARM64 first**, Linux and macOS later, using
 **.NET 10 (LTS)**, **Avalonia UI** and **MVVM + Clean Architecture**.
 
-The product name is **Zelora Tune with AI** (`ZeloraTune.exe`, data in `%ProgramData%\ZeloraTune\Users\<SID>`). The projects and
+The product name is **Zelora Tune** (`ZeloraTune.exe`, data in `%ProgramData%\ZeloraTune\Users\<SID>`). The projects and
 namespaces keep the original `ZeloraTune.*` code name, which never appears in the UI.
 
 ## Dependency rule
@@ -386,7 +386,7 @@ unticked entry is never deleted.
 
 ## Licensing
 
-Zelora Tune with AI is licensed under the **Apache License 2.0** (`LICENSE`), with attribution in `NOTICE`.
+Zelora Tune is licensed under the **Apache License 2.0** (`LICENSE`), with attribution in `NOTICE`.
 
 * Every C# file starts with an SPDX header. `.editorconfig` (`file_header_template` + IDE0073) fails the build when a
   header is missing or altered.

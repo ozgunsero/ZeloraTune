@@ -158,11 +158,11 @@ public class SetupTests
     }
 
     [AvaloniaTheory]
-    [InlineData("tr-TR", "Zelora Tune with AI uygulamasına hoş geldiniz", "Kurulum klasörü")]
-    [InlineData("en-US", "Welcome to Zelora Tune with AI", "Installation folder")]
-    [InlineData("de-DE", "Willkommen bei Zelora Tune with AI", "Installationsordner")]
-    [InlineData("fr-FR", "Bienvenue dans Zelora Tune with AI", "Dossier d'installation")]
-    [InlineData("it-IT", "Benvenuto in Zelora Tune with AI", "Cartella di installazione")]
+    [InlineData("tr-TR", "Zelora Tune uygulamasına hoş geldiniz", "Kurulum klasörü")]
+    [InlineData("en-US", "Welcome to Zelora Tune", "Installation folder")]
+    [InlineData("de-DE", "Willkommen bei Zelora Tune", "Installationsordner")]
+    [InlineData("fr-FR", "Bienvenue dans Zelora Tune", "Dossier d'installation")]
+    [InlineData("it-IT", "Benvenuto in Zelora Tune", "Cartella di installazione")]
     public async Task Setup_window_shows_folder_and_theme_choice(string culture, string welcome, string folderLabel)
     {
         await using var app = await ShellFixture.StartAsync(culture);

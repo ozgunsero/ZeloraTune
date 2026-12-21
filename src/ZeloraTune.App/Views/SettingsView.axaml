@@ -137,6 +137,19 @@
                     <TextBlock Text="{l:Loc Settings.General.GlassEffects}" />
                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding GlassEffects}" OnContent="" OffContent="" />
                   </Grid>
+                  <Grid Classes="setting" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                    <TextBlock Text="{l:Loc Settings.General.WindowTransparency}" />
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding WindowTransparency}" OnContent="" OffContent=""
+                                  AutomationProperties.Name="{l:Loc Settings.General.WindowTransparency}" />
+                    <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Classes="muted" Text="{l:Loc Settings.General.WindowOpacityHint}" Margin="0,0,0,6" />
+                  </Grid>
+                  <Grid Classes="setting" ColumnDefinitions="*,Auto,Auto" IsEnabled="{Binding WindowTransparency}">
+                    <TextBlock Text="{l:Loc Settings.General.WindowOpacity}" Margin="20,0,16,0" />
+                    <Slider Grid.Column="1" Width="200" Minimum="40" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                            SmallChange="5" LargeChange="10" Value="{Binding WindowOpacity}"
+                            AutomationProperties.Name="{l:Loc Settings.General.WindowOpacity}" />
+                    <TextBlock Grid.Column="2" Text="{Binding WindowOpacityText}" MinWidth="44" TextAlignment="Right" Margin="10,0,0,0" FontFeatures="+tnum" />
+                  </Grid>
                   <Grid Classes="setting" ColumnDefinitions="*,Auto">
                     <TextBlock Text="{l:Loc Settings.General.Animations}" />
                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding Animations}" OnContent="" OffContent="" />

@@ -54,6 +54,11 @@
     </ResourceDictionary>
   </ResourceDictionary.ThemeDictionaries>
 
+  <!-- A disabled slider stays visible (dimmed) on every theme; Fluent's defaults vanish on these surfaces. -->
+  <SolidColorBrush x:Key="SliderTrackFillDisabled" Color="#40808080" />
+  <SolidColorBrush x:Key="SliderTrackValueFillDisabled" Color="#80808080" />
+  <SolidColorBrush x:Key="SliderThumbBackgroundDisabled" Color="#A0808080" />
+
   <!-- Fluent expanders blend into the glass cards instead of drawing solid header bars. -->
   <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
   <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="Transparent" />

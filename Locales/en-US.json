@@ -6,7 +6,7 @@
     "rtl": false
   },
   "App": {
-    "Title": "Zelora Tune with AI",
+    "Title": "Zelora Tune",
     "Tagline": "Clean, optimize and protect your PC",
     "AdminRequired": "Some operations require administrator privileges.",
     "RestartRequired": "This change takes effect after the app restarts."
@@ -274,6 +274,9 @@
       "LanguageSystem": "Use system language",
       "Theme": "Theme",
       "GlassEffects": "Translucent glass effects",
+      "WindowTransparency": "Window transparency",
+      "WindowOpacity": "Opacity",
+      "WindowOpacityHint": "Makes the window background see-through, even when Windows' transparency effects are off. While on, it takes the place of the glass effect.",
       "Animations": "Animations",
       "StartMinimized": "Start minimized to the system tray",
       "MinimizeToTrayOnClose": "Keep running in the tray when the window is closed",
@@ -592,7 +595,7 @@
     "RecycleBinFailed": "The Recycle Bin could not be emptied."
   },
   "Tray": {
-    "Open": "Open Zelora Tune with AI",
+    "Open": "Open Zelora Tune",
     "Exit": "Exit"
   },
   "Module": {
@@ -612,7 +615,7 @@
       "Description": "Uninstall desktop and Store apps in batches, force-remove broken ones, and wipe the files and registry entries they leave behind."
     },
     "Safety": {
-      "Description": "Browse restore points and quarantined backups, and restore anything Zelora Tune with AI removed with one click."
+      "Description": "Browse restore points and quarantined backups, and restore anything Zelora Tune removed with one click."
     },
     "Smart": {
       "Description": "On-device AI analysis finds similar, blurry and screenshot pictures and forgotten files. Nothing is sent to the cloud and nothing is deleted automatically."
@@ -630,7 +633,7 @@
   "About": {
     "Version": "Version {0}",
     "Copyright": "Copyright 2026 Sero Yazılım",
-    "License": "Zelora Tune with AI is open-source software licensed under the Apache License, Version 2.0.",
+    "License": "Zelora Tune is open-source software licensed under the Apache License, Version 2.0.",
     "Disclaimer": "Distributed on an \"AS IS\" basis, without warranties or conditions of any kind.",
     "ViewLicense": "View license",
     "ViewNotices": "Third-party notices",
@@ -648,8 +651,8 @@
     "UpdateAvailable": "New version: {0}",
     "UpdateCheckFailed": "Could not check (no connection)",
     "UpdateTitle": "Update",
-    "UpdateConfirm": "Zelora Tune with AI {0} is available (installed: {1}). After it is downloaded and verified, the app closes, updates and opens again. Update now?",
-    "UpdateOpenPage": "Zelora Tune with AI {0} is available. The portable version is updated by hand: open the download page in your browser?",
+    "UpdateConfirm": "Zelora Tune {0} is available (installed: {1}). After it is downloaded and verified, the app closes, updates and opens again. Update now?",
+    "UpdateOpenPage": "Zelora Tune {0} is available. The portable version is updated by hand: open the download page in your browser?",
     "UpdateDownloading": "Downloading… {0} %",
     "UpdateFailed": "The update could not be downloaded or started. Please try again later.",
     "UpdateChecksumFailed": "The downloaded file does not match the published SHA-256 checksum; it was deleted and not installed.",
@@ -661,7 +664,7 @@
     "Installation": "Installation type",
     "ModeInstalled": "Installed",
     "ModePortable": "Portable",
-    "InstallConfirm": "Zelora Tune with AI will be installed into Program Files and the installed version will open. Your settings are not moved; the installed version starts with its own settings. Continue?"
+    "InstallConfirm": "Zelora Tune will be installed into Program Files and the installed version will open. Your settings are not moved; the installed version starts with its own settings. Continue?"
   },
   "Dialog": {
     "ExportSettingsTitle": "Export settings",
@@ -809,7 +812,7 @@
     "RemovedQuarantined": "\"{0}\" was removed and backed up.",
     "Enabled": "\"{0}\" will run at startup.",
     "Disabled": "\"{0}\" will no longer run at startup.",
-    "RestorePointDescription": "Zelora Tune with AI: before changing startup items",
+    "RestorePointDescription": "Zelora Tune: before changing startup items",
     "ShowOsComponents": "Show Windows components",
     "StartupSummary": "{0:N0} of {1:N0} items enabled · estimated boot load ~{2:N1} s",
     "StopMode": "Stop mode",
@@ -860,7 +863,7 @@
     "ConfirmOne": "Uninstall \"{0}\"? The program's own uninstaller will run.",
     "ConfirmMany": "Uninstall {0:N0} programs one after another? Each program's own uninstaller will run.",
     "ForceConfirm": "Force uninstall {0}? The program's own uninstaller is tried first; if it fails, the registration is backed up and removed.",
-    "RestorePointDescription": "Zelora Tune with AI: before force-uninstalling {0:N0} programs",
+    "RestorePointDescription": "Zelora Tune: before force-uninstalling {0:N0} programs",
     "Failed": "\"{0}\" could not be uninstalled.",
     "Done": "{0:N0} programs uninstalled.",
     "DonePartial": "{0:N0} programs uninstalled; {1:N0} could not be uninstalled.",
@@ -927,7 +930,7 @@
     "VaultSummary": "{0:N0} backups · {1}",
     "Retention": "Backups are deleted automatically after {0:N0} days.",
     "QuarantineDisabled": "Quarantine is turned off in Settings: removed items are not backed up.",
-    "Empty": "No backups yet. Registry items, startup entries and program leftovers removed by Zelora Tune with AI appear here.",
+    "Empty": "No backups yet. Registry items, startup entries and program leftovers removed by Zelora Tune appear here.",
     "EntryDetails": "{0:N0} items · {1}",
     "AndMore": "… and {0:N0} more",
     "Operation": {
@@ -949,18 +952,18 @@
     "RestorePointsHint": "Windows can return the system to the state of a restore point. Windows creates at most one automatic point per day.",
     "CreateRestorePoint": "Create restore point now",
     "OpenSystemRestore": "Open System Restore",
-    "ManualRestorePoint": "Zelora Tune with AI: manual restore point",
+    "ManualRestorePoint": "Zelora Tune: manual restore point",
     "RestorePointThrottled": "Windows already created a point in the last 24 hours, so no new point was added; the existing one protects you.",
     "NoRestorePoints": "No restore points found."
   },
   "Startup": {
     "RequirementsTitle": "System requirements",
-    "WindowsTooOld": "Zelora Tune with AI requires Windows 10 version 2004 (build 19041) or later. This PC runs Windows {0}. Please update Windows through Windows Update.",
-    "ErrorTitle": "Zelora Tune with AI could not start",
+    "WindowsTooOld": "Zelora Tune requires Windows 10 version 2004 (build 19041) or later. This PC runs Windows {0}. Please update Windows through Windows Update.",
+    "ErrorTitle": "Zelora Tune could not start",
     "UntrustedDataFolder": "The secure data folder ({0}) is owned by a non-administrator account. Its contents cannot be trusted, so the app did not start. Delete the folder with an administrator account and open the app again."
   },
   "Setup": {
-    "Welcome": "Welcome to Zelora Tune with AI",
+    "Welcome": "Welcome to Zelora Tune",
     "Choose": "You can install the app on this PC or run it portable without installing. You are only asked once.",
     "InstallTitle": "Install on this PC",
     "UpdateTitle": "Update the installed version",
@@ -971,14 +974,14 @@
     "PortableTitle": "Run portable",
     "PortableDescription": "Nothing is installed. Settings are kept in the ZeloraTune.Data folder next to this exe; it also runs from a USB drive.",
     "PortableButton": "Start portable",
-    "ExistingInstall": "Zelora Tune with AI {0} is installed on this PC. If it is open, it is closed during the update and opened again afterwards.",
+    "ExistingInstall": "Zelora Tune {0} is installed on this PC. If it is open, it is closed during the update and opened again afterwards.",
     "OpenInstalled": "Open the installed version",
-    "CloseRunningApp": "Zelora Tune with AI could not be closed. Please close it (including its tray icon) and try again.",
+    "CloseRunningApp": "Zelora Tune could not be closed. Please close it (including its tray icon) and try again.",
     "InstallFailed": "The installation could not be completed. Make sure it runs with administrator rights and try again.",
     "PortableFolderFailed": "This folder is not writable. For portable use, move the exe to a writable folder (for example Documents or a USB drive).",
-    "UninstallConfirm": "Remove Zelora Tune with AI from this PC?",
+    "UninstallConfirm": "Remove Zelora Tune from this PC?",
     "UninstallRemoveData": "Also delete your settings, cleanup history and quarantined backups?\n\nChoose No to pick up where you left off if you reinstall.",
-    "Uninstalled": "Zelora Tune with AI has been removed.",
+    "Uninstalled": "Zelora Tune has been removed.",
     "InstallPath": "Installation folder",
     "InvalidPath": "Enter a valid folder path (for example C:\\Program Files\\Zelora Tune).",
     "PathIsDriveRoot": "Cannot install directly into a drive root; choose a folder.",
@@ -1154,7 +1157,7 @@
     "FixConfirm": "{0:N0} registry entries will be backed up and deleted. Continue?",
     "Fixed": "{0:N0} entries fixed. You can undo this on the Backups & Restore page.",
     "FixedPartial": "{0:N0} entries fixed; {1:N0} entries could not be fixed.",
-    "RestorePointDescription": "Zelora Tune with AI: before registry cleanup",
+    "RestorePointDescription": "Zelora Tune: before registry cleanup",
     "BackupDescription": "Registry cleanup ({0:N0} entries)",
     "SafetyTitle": "Safe fixes",
     "SafetyText": "Only entries that certainly point at missing files are offered; system keys are never touched. A restore point is created and every entry is backed up before fixing.",

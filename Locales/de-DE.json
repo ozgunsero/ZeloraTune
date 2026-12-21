@@ -6,7 +6,7 @@
     "rtl": false
   },
   "App": {
-    "Title": "Zelora Tune with AI",
+    "Title": "Zelora Tune",
     "Tagline": "Reinigen, optimieren und schützen Sie Ihren PC",
     "AdminRequired": "Einige Vorgänge erfordern Administratorrechte.",
     "RestartRequired": "Diese Änderung wird nach einem Neustart der App wirksam."
@@ -274,6 +274,9 @@
       "LanguageSystem": "Systemsprache verwenden",
       "Theme": "Design",
       "GlassEffects": "Transparente Glaseffekte",
+      "WindowTransparency": "Fenstertransparenz",
+      "WindowOpacity": "Deckkraft",
+      "WindowOpacityHint": "Macht den Fensterhintergrund durchscheinend, auch wenn die Transparenzeffekte von Windows ausgeschaltet sind. Solange sie an ist, ersetzt sie den Glaseffekt.",
       "Animations": "Animationen",
       "StartMinimized": "Minimiert im Infobereich starten",
       "MinimizeToTrayOnClose": "Beim Schließen des Fensters im Infobereich weiterlaufen",
@@ -592,7 +595,7 @@
     "RecycleBinFailed": "Der Papierkorb konnte nicht geleert werden."
   },
   "Tray": {
-    "Open": "Zelora Tune with AI öffnen",
+    "Open": "Zelora Tune öffnen",
     "Exit": "Beenden"
   },
   "Module": {
@@ -612,7 +615,7 @@
       "Description": "Deinstallieren Sie Desktop- und Store-Apps im Stapel, entfernen Sie defekte Apps erzwungen und beseitigen Sie zurückgelassene Dateien und Registrierungseinträge."
     },
     "Safety": {
-      "Description": "Durchsuchen Sie Wiederherstellungspunkte und Quarantäne-Sicherungen und stellen Sie alles, was Zelora Tune with AI entfernt hat, mit einem Klick wieder her."
+      "Description": "Durchsuchen Sie Wiederherstellungspunkte und Quarantäne-Sicherungen und stellen Sie alles, was Zelora Tune entfernt hat, mit einem Klick wieder her."
     },
     "Smart": {
       "Description": "KI-Analyse direkt auf dem Gerät findet ähnliche, unscharfe Fotos, Bildschirmfotos und vergessene Dateien. Nichts wird in die Cloud gesendet oder automatisch gelöscht."
@@ -630,7 +633,7 @@
   "About": {
     "Version": "Version {0}",
     "Copyright": "Copyright 2026 Sero Yazılım",
-    "License": "Zelora Tune with AI ist Open-Source-Software und steht unter der Apache License, Version 2.0.",
+    "License": "Zelora Tune ist Open-Source-Software und steht unter der Apache License, Version 2.0.",
     "Disclaimer": "Bereitgestellt „WIE BESEHEN“, ohne Gewährleistungen oder Bedingungen jeglicher Art.",
     "ViewLicense": "Lizenz anzeigen",
     "ViewNotices": "Hinweise zu Drittanbietern",
@@ -648,8 +651,8 @@
     "UpdateAvailable": "Neue Version: {0}",
     "UpdateCheckFailed": "Prüfung fehlgeschlagen (keine Verbindung)",
     "UpdateTitle": "Update",
-    "UpdateConfirm": "Zelora Tune with AI {0} ist verfügbar (installiert: {1}). Nach Download und Prüfung wird die App geschlossen, aktualisiert und wieder geöffnet. Jetzt aktualisieren?",
-    "UpdateOpenPage": "Zelora Tune with AI {0} ist verfügbar. Die portable Version wird von Hand aktualisiert: Downloadseite im Browser öffnen?",
+    "UpdateConfirm": "Zelora Tune {0} ist verfügbar (installiert: {1}). Nach Download und Prüfung wird die App geschlossen, aktualisiert und wieder geöffnet. Jetzt aktualisieren?",
+    "UpdateOpenPage": "Zelora Tune {0} ist verfügbar. Die portable Version wird von Hand aktualisiert: Downloadseite im Browser öffnen?",
     "UpdateDownloading": "Wird heruntergeladen… {0} %",
     "UpdateFailed": "Das Update konnte nicht heruntergeladen oder gestartet werden. Bitte später erneut versuchen.",
     "UpdateChecksumFailed": "Die heruntergeladene Datei entspricht nicht der veröffentlichten SHA-256-Prüfsumme; sie wurde gelöscht und nicht installiert.",
@@ -661,7 +664,7 @@
     "Installation": "Installationsart",
     "ModeInstalled": "Installiert",
     "ModePortable": "Portabel",
-    "InstallConfirm": "Zelora Tune with AI wird in „Programme“ installiert und die installierte Version wird geöffnet. Ihre Einstellungen werden nicht übernommen; die installierte Version startet mit eigenen Einstellungen. Fortfahren?"
+    "InstallConfirm": "Zelora Tune wird in „Programme“ installiert und die installierte Version wird geöffnet. Ihre Einstellungen werden nicht übernommen; die installierte Version startet mit eigenen Einstellungen. Fortfahren?"
   },
   "Dialog": {
     "ExportSettingsTitle": "Einstellungen exportieren",
@@ -809,7 +812,7 @@
     "RemovedQuarantined": "\"{0}\" wurde entfernt und gesichert.",
     "Enabled": "\"{0}\" wird beim Start ausgeführt.",
     "Disabled": "\"{0}\" wird beim Start nicht mehr ausgeführt.",
-    "RestorePointDescription": "Zelora Tune with AI: vor Änderung der Autostart-Einträge",
+    "RestorePointDescription": "Zelora Tune: vor Änderung der Autostart-Einträge",
     "ShowOsComponents": "Windows-Komponenten anzeigen",
     "StartupSummary": "{0:N0} von {1:N0} Einträgen aktiv · geschätzte Startlast ~{2:N1} s",
     "StopMode": "Modus beenden",
@@ -860,7 +863,7 @@
     "ConfirmOne": "\"{0}\" deinstallieren? Das eigene Deinstallationsprogramm wird ausgeführt.",
     "ConfirmMany": "{0:N0} Programme nacheinander deinstallieren? Jeweils das eigene Deinstallationsprogramm wird ausgeführt.",
     "ForceConfirm": "Erzwungen deinstallieren: {0}? Zuerst wird das eigene Deinstallationsprogramm versucht; schlägt es fehl, wird die Registrierung gesichert und entfernt.",
-    "RestorePointDescription": "Zelora Tune with AI: vor erzwungener Deinstallation von {0:N0} Programmen",
+    "RestorePointDescription": "Zelora Tune: vor erzwungener Deinstallation von {0:N0} Programmen",
     "Failed": "\"{0}\" konnte nicht deinstalliert werden.",
     "Done": "{0:N0} Programme deinstalliert.",
     "DonePartial": "{0:N0} Programme deinstalliert; {1:N0} konnten nicht deinstalliert werden.",
@@ -927,7 +930,7 @@
     "VaultSummary": "{0:N0} Sicherungen · {1}",
     "Retention": "Sicherungen werden nach {0:N0} Tagen automatisch gelöscht.",
     "QuarantineDisabled": "Die Quarantäne ist in den Einstellungen ausgeschaltet: Entfernte Elemente werden nicht gesichert.",
-    "Empty": "Noch keine Sicherungen. Von Zelora Tune with AI entfernte Registrierungseinträge, Autostart-Einträge und Programmreste erscheinen hier.",
+    "Empty": "Noch keine Sicherungen. Von Zelora Tune entfernte Registrierungseinträge, Autostart-Einträge und Programmreste erscheinen hier.",
     "EntryDetails": "{0:N0} Elemente · {1}",
     "AndMore": "… und {0:N0} weitere",
     "Operation": {
@@ -949,18 +952,18 @@
     "RestorePointsHint": "Windows kann das System auf den Stand eines Wiederherstellungspunkts zurücksetzen. Windows erstellt höchstens einen automatischen Punkt pro Tag.",
     "CreateRestorePoint": "Jetzt Wiederherstellungspunkt erstellen",
     "OpenSystemRestore": "Systemwiederherstellung öffnen",
-    "ManualRestorePoint": "Zelora Tune with AI: manueller Wiederherstellungspunkt",
+    "ManualRestorePoint": "Zelora Tune: manueller Wiederherstellungspunkt",
     "RestorePointThrottled": "Windows hat in den letzten 24 Stunden bereits einen Punkt erstellt und keinen neuen hinzugefügt; der vorhandene Punkt schützt Sie.",
     "NoRestorePoints": "Keine Wiederherstellungspunkte gefunden."
   },
   "Startup": {
     "RequirementsTitle": "Systemvoraussetzungen",
-    "WindowsTooOld": "Zelora Tune with AI benötigt Windows 10 Version 2004 (Build 19041) oder neuer. Auf diesem PC läuft Windows {0}. Bitte aktualisieren Sie Windows über Windows Update.",
-    "ErrorTitle": "Zelora Tune with AI konnte nicht gestartet werden",
+    "WindowsTooOld": "Zelora Tune benötigt Windows 10 Version 2004 (Build 19041) oder neuer. Auf diesem PC läuft Windows {0}. Bitte aktualisieren Sie Windows über Windows Update.",
+    "ErrorTitle": "Zelora Tune konnte nicht gestartet werden",
     "UntrustedDataFolder": "Der geschützte Datenordner ({0}) gehört einem Konto ohne Administratorrechte. Seinem Inhalt kann nicht vertraut werden, daher wurde die App nicht gestartet. Löschen Sie den Ordner mit einem Administratorkonto und öffnen Sie die App erneut."
   },
   "Setup": {
-    "Welcome": "Willkommen bei Zelora Tune with AI",
+    "Welcome": "Willkommen bei Zelora Tune",
     "Choose": "Sie können die App auf diesem PC installieren oder ohne Installation portabel ausführen. Diese Frage erscheint nur einmal.",
     "InstallTitle": "Auf diesem PC installieren",
     "UpdateTitle": "Installierte Version aktualisieren",
@@ -971,14 +974,14 @@
     "PortableTitle": "Portabel ausführen",
     "PortableDescription": "Es wird nichts installiert. Die Einstellungen liegen im Ordner ZeloraTune.Data neben dieser EXE; läuft auch vom USB-Stick.",
     "PortableButton": "Portabel starten",
-    "ExistingInstall": "Zelora Tune with AI {0} ist auf diesem PC installiert. Ist die App geöffnet, wird sie während der Aktualisierung geschlossen und danach wieder geöffnet.",
+    "ExistingInstall": "Zelora Tune {0} ist auf diesem PC installiert. Ist die App geöffnet, wird sie während der Aktualisierung geschlossen und danach wieder geöffnet.",
     "OpenInstalled": "Installierte Version öffnen",
-    "CloseRunningApp": "Zelora Tune with AI konnte nicht geschlossen werden. Bitte schließen Sie die App (auch das Symbol im Infobereich) und versuchen Sie es erneut.",
+    "CloseRunningApp": "Zelora Tune konnte nicht geschlossen werden. Bitte schließen Sie die App (auch das Symbol im Infobereich) und versuchen Sie es erneut.",
     "InstallFailed": "Die Installation konnte nicht abgeschlossen werden. Stellen Sie sicher, dass sie mit Administratorrechten läuft, und versuchen Sie es erneut.",
     "PortableFolderFailed": "In diesen Ordner kann nicht geschrieben werden. Verschieben Sie die EXE für die portable Nutzung in einen beschreibbaren Ordner (z. B. Dokumente oder einen USB-Stick).",
-    "UninstallConfirm": "Zelora Tune with AI von diesem PC entfernen?",
+    "UninstallConfirm": "Zelora Tune von diesem PC entfernen?",
     "UninstallRemoveData": "Auch Einstellungen, Bereinigungsverlauf und Sicherungen in der Quarantäne löschen?\n\nWählen Sie „Nein“, um nach einer Neuinstallation dort weiterzumachen, wo Sie aufgehört haben.",
-    "Uninstalled": "Zelora Tune with AI wurde entfernt.",
+    "Uninstalled": "Zelora Tune wurde entfernt.",
     "InstallPath": "Installationsordner",
     "InvalidPath": "Geben Sie einen gültigen Ordnerpfad ein (z. B. C:\\Program Files\\Zelora Tune).",
     "PathIsDriveRoot": "Eine Installation direkt im Stammverzeichnis eines Laufwerks ist nicht möglich; wählen Sie einen Ordner.",
@@ -1154,7 +1157,7 @@
     "FixConfirm": "{0:N0} Registrierungseinträge werden gesichert und gelöscht. Fortfahren?",
     "Fixed": "{0:N0} Einträge behoben. Sie können dies auf der Seite „Sicherungen und Wiederherstellung“ rückgängig machen.",
     "FixedPartial": "{0:N0} Einträge behoben; {1:N0} Einträge konnten nicht behoben werden.",
-    "RestorePointDescription": "Zelora Tune with AI: vor der Registry-Bereinigung",
+    "RestorePointDescription": "Zelora Tune: vor der Registry-Bereinigung",
     "BackupDescription": "Registry-Bereinigung ({0:N0} Einträge)",
     "SafetyTitle": "Sicheres Beheben",
     "SafetyText": "Angeboten werden nur Einträge, die sicher auf fehlende Dateien verweisen; Systemschlüssel werden nie angetastet. Vor dem Beheben wird ein Wiederherstellungspunkt erstellt und jeder Eintrag gesichert.",

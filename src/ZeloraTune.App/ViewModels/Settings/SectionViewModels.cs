@@ -33,6 +33,8 @@ public sealed partial class GeneralSettingsViewModel : SettingsSectionViewModel
     [ObservableProperty] public partial ThemeOptionViewModel? SelectedTheme { get; set; }
     [ObservableProperty] public partial bool GlassEffects { get; set; }
     [ObservableProperty] public partial bool Animations { get; set; }
+    [ObservableProperty] public partial bool WindowTransparency { get; set; }
+    [ObservableProperty] public partial double WindowOpacity { get; set; } = 80;
     [ObservableProperty] public partial bool StartMinimized { get; set; }
     [ObservableProperty] public partial bool MinimizeToTrayOnClose { get; set; }
     [ObservableProperty] public partial bool LaunchAtStartup { get; set; }
@@ -55,6 +57,8 @@ public sealed partial class GeneralSettingsViewModel : SettingsSectionViewModel
         SelectedTheme = ThemeOptions.FirstOrDefault(t => t.Theme == g.Theme) ?? ThemeOptions[0];
         GlassEffects = g.EnableGlassEffects;
         Animations = g.EnableAnimations;
+        WindowTransparency = g.EnableWindowTransparency;
+        WindowOpacity = g.WindowOpacityPercent;
         StartMinimized = g.StartMinimizedToTray;
         MinimizeToTrayOnClose = g.MinimizeToTrayOnClose;
         LaunchAtStartup = g.LaunchAtStartup;
@@ -86,6 +90,16 @@ public sealed partial class GeneralSettingsViewModel : SettingsSectionViewModel
 
     partial void OnGlassEffectsChanged(bool value) => Commit(s => s.General.EnableGlassEffects = value);
     partial void OnAnimationsChanged(bool value) => Commit(s => s.General.EnableAnimations = value);
+
+    partial void OnWindowTransparencyChanged(bool value) => Commit(s => s.General.EnableWindowTransparency = value);
+
+    public string WindowOpacityText => (WindowOpacity / 100).ToString("P0", Localization.CurrentCulture);
+
+    partial void OnWindowOpacityChanged(double value)
+    {
+        OnPropertyChanged(nameof(WindowOpacityText));
+        Commit(s => s.General.WindowOpacityPercent = (int)Math.Round(value));
+    }
     partial void OnStartMinimizedChanged(bool value) => Commit(s => s.General.StartMinimizedToTray = value);
     partial void OnMinimizeToTrayOnCloseChanged(bool value) => Commit(s => s.General.MinimizeToTrayOnClose = value);
     partial void OnLaunchAtStartupChanged(bool value) => Commit(s => s.General.LaunchAtStartup = value);

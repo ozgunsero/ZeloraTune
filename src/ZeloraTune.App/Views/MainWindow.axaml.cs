@@ -120,7 +120,7 @@ public partial class MainWindow : Window
     {
         if (_viewModel is null)
             return;
-        if (e.PropertyName == nameof(MainWindowViewModel.GlassEnabled))
+        if (e.PropertyName is nameof(MainWindowViewModel.GlassEnabled) or nameof(MainWindowViewModel.TransparencyEnabled) or nameof(MainWindowViewModel.WindowOpacity))
             ApplyGlass(_viewModel.GlassEnabled);
         else if (e.PropertyName == nameof(MainWindowViewModel.AnimationsEnabled))
             ApplyMotion(_viewModel.AnimationsEnabled);
@@ -146,10 +146,16 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>Mica (Windows 11) → Acrylic (Windows 10) → solid. The base layer adapts to what the OS granted.</summary>
+    /// <summary>
+    /// Mica (Windows 11) → Acrylic (Windows 10) → solid. The base layer adapts to what the OS granted. Window
+    /// transparency (on, below 100 %) asks for a plain transparent window instead: unlike Mica/Acrylic it does not depend on Windows'
+    /// "Transparency effects" setting, and the solid base layer is faded to that opacity.
+    /// </summary>
     private void ApplyGlass(bool enabled)
     {
-        TransparencyLevelHint = enabled && SupportsBlur
+        TransparencyLevelHint = SeeThrough
+            ? [WindowTransparencyLevel.Transparent, WindowTransparencyLevel.None]
+            : enabled && SupportsBlur
             ? [WindowTransparencyLevel.Mica, WindowTransparencyLevel.AcrylicBlur, WindowTransparencyLevel.None]
             : [WindowTransparencyLevel.None];
         UpdateBackdrop();
@@ -164,8 +170,18 @@ public partial class MainWindow : Window
     private static bool SupportsBlur => true;
 #endif
 
+    private bool SeeThrough => _viewModel is { TransparencyEnabled: true, WindowOpacity: < 100 };
+
     private void UpdateBackdrop()
     {
+        if (SeeThrough && ActualTransparencyLevel == WindowTransparencyLevel.Transparent)
+        {
+            BackdropLayer[!Border.BackgroundProperty] = this.GetResourceObservable("WindowSolidBrush").ToBinding();
+            BackdropLayer.Opacity = _viewModel!.WindowOpacity / 100.0;
+            return;
+        }
+
+        BackdropLayer.Opacity = 1;
         var translucent = ActualTransparencyLevel != WindowTransparencyLevel.None && _viewModel?.GlassEnabled == true && SupportsBlur;
         BackdropLayer[!Border.BackgroundProperty] = this.GetResourceObservable(translucent ? "WindowGlassBrush" : "WindowSolidBrush").ToBinding();
     }

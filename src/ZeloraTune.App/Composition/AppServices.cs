@@ -57,7 +57,7 @@ internal static class AppServices
         if (OperatingSystem.IsWindows())
             services.AddWindowsPlatform();
         else
-            throw new PlatformNotSupportedException("This build of Zelora Tune with AI supports Windows only.");
+            throw new PlatformNotSupportedException("This build of Zelora Tune supports Windows only.");
 
         services.TryAddSingleton<IDialogService, DialogService>();
         services.TryAddSingleton<IShellService, ShellService>();

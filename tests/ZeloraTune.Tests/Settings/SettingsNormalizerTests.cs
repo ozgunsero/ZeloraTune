@@ -37,6 +37,19 @@ public class SettingsNormalizerTests
         Assert.Contains(@"C:\Quoted", settings.Exclusions.Folders);
     }
 
+    [Theory]
+    [InlineData(100, 100)]
+    [InlineData(70, 70)]
+    [InlineData(10, 40)]
+    [InlineData(250, 100)]
+    public void Window_opacity_stays_between_40_and_100_percent(int stored, int expected)
+    {
+        var settings = new AppSettings();
+        settings.General.WindowOpacityPercent = stored;
+        SettingsNormalizer.Normalize(settings);
+        Assert.Equal(expected, settings.General.WindowOpacityPercent);
+    }
+
     [Fact]
     public void Smart_cleanup_criteria_are_clamped()
     {

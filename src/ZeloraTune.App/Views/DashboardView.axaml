@@ -42,7 +42,7 @@
         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="32">
           <StackPanel Spacing="8" VerticalAlignment="Top">
             <Panel Width="176" Height="176">
-              <controls:RadialGauge Value="{Binding HealthScore}" ValueBrush="{DynamicResource AccentGradientBrush}" />
+              <controls:RadialGauge Classes="health" Classes.fair="{Binding IsHealthFair}" Classes.poor="{Binding IsHealthPoor}" Value="{Binding HealthScore}" />
               <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
                 <TextBlock Classes="metric" Text="{Binding HealthScoreText}" FontSize="40" HorizontalAlignment="Center" />
                 <TextBlock Classes="muted" Text="/ 100" HorizontalAlignment="Center" FontSize="12" />

@@ -338,6 +338,16 @@
   <Style Selector="controls|RadialGauge.level:poor">
     <Setter Property="ValueBrush" Value="{StaticResource GaugePoorBrush}" />
   </Style>
+  <!-- Health score: same colors, by the grade the badge shows (high score = good). -->
+  <Style Selector="controls|RadialGauge.health">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugeGoodBrush}" />
+  </Style>
+  <Style Selector="controls|RadialGauge.health.fair">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugeFairBrush}" />
+  </Style>
+  <Style Selector="controls|RadialGauge.health.poor">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugePoorBrush}" />
+  </Style>
 
   <!-- Motion: only when the root carries the "motion" class (Settings → Animations). -->
   <Style Selector=".motion controls|RadialGauge">

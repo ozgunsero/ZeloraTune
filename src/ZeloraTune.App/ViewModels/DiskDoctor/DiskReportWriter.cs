@@ -28,7 +28,7 @@ public static class DiskReportWriter
         ArgumentNullException.ThrowIfNull(report);
         using var json = new Utf8JsonWriter(stream, new JsonWriterOptions { Indented = true });
         json.WriteStartObject();
-        json.WriteString("generator", "Zelora Tune with AI — Disk Doctor");
+        json.WriteString("generator", "Zelora Tune — Disk Doctor");
         json.WriteString("created", report.Created);
 
         json.WriteStartObject("disk");
@@ -175,7 +175,7 @@ public static class DiskReportWriter
             .Append(".Good{color:#34d399}.Caution{color:#fbbf24}.Bad{color:#f87171}@media print{body{background:#fff;color:#000}}</style></head><body>");
 
         html.Append("<h1>").Append(L("Disk.Report.Title")).Append("</h1><div class=\"muted\">")
-            .Append(E(report.Created.ToString("f", culture))).Append(" · Zelora Tune with AI</div>");
+            .Append(E(report.Created.ToString("f", culture))).Append(" · Zelora Tune</div>");
 
         html.Append("<h2>").Append(E(report.Disk.Model)).Append("</h2><table>");
         Row(L("Disk.Report.Capacity"), E(localization.FormatBytes(report.Disk.SizeBytes)));
@@ -301,7 +301,7 @@ public static class DiskReportWriter
         }
 
         Line(localization["Disk.Report.Title"], title, text);
-        Line($"{report.Created.ToString("f", culture)} · Zelora Tune with AI", body, muted, gap: 12);
+        Line($"{report.Created.ToString("f", culture)} · Zelora Tune", body, muted, gap: 12);
         Line(report.Disk.Model, heading, text, gap: 6);
         Line($"{localization["Disk.Report.Capacity"]}: {localization.FormatBytes(report.Disk.SizeBytes)} · {localization[$"Disk.Media.{report.Disk.Media}"]} · {report.Disk.Bus}", body, text);
         Line($"{localization["Disk.Report.Volumes"]}: {string.Join(", ", report.Disk.Volumes.Select(v => $"{v.Letter} {v.FileSystem}"))}", body, text, gap: 12);

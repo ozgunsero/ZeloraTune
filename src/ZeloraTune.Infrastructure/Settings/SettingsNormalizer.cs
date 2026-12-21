@@ -61,6 +61,7 @@ public static class SettingsNormalizer
         g.Language = NormalizeCultureName(g.Language);
         g.Theme = Defined(g.Theme, AppTheme.System);
         g.MonitorRefreshIntervalMs = Math.Clamp(g.MonitorRefreshIntervalMs, 250, 10_000);
+        g.WindowOpacityPercent = Math.Clamp(g.WindowOpacityPercent, 40, 100);
     }
 
     private static void NormalizeJunk(JunkCleanerSettings j)

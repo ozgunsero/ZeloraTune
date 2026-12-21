@@ -28,7 +28,7 @@ public sealed partial class WindowsInstallation(
     ILogger<WindowsInstallation> logger) : IPlatformInstallation
 {
     /// <summary>Name shown to the user: Start menu, desktop, "Apps &amp; features".</summary>
-    public const string DisplayName = "Zelora Tune with AI";
+    public const string DisplayName = "Zelora Tune";
 
     /// <summary>Program folder name; unchanged since 1.1 so existing installations update in place.</summary>
     public const string FolderName = "Zelora Tune";
@@ -60,11 +60,14 @@ public sealed partial class WindowsInstallation(
 
     private static string DesktopShortcut => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), DisplayName + ".lnk");
 
-    /// <summary>Shortcuts created by versions before the display name gained "with AI" (removed on update/uninstall).</summary>
+    /// <summary>Display name of 1.2–2.0.0.4; their shortcuts are replaced on update and removed on uninstall.</summary>
+    internal const string LegacyDisplayName = "Zelora Tune with AI";
+
+    /// <summary>Shortcuts created by versions whose display name was "Zelora Tune with AI" (removed on update/uninstall).</summary>
     private static string[] LegacyShortcuts =>
     [
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), FolderName + ".lnk"),
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), FolderName + ".lnk"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms), LegacyDisplayName + ".lnk"),
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory), LegacyDisplayName + ".lnk"),
     ];
 
     /// <summary>Settings folder of a portable copy.</summary>

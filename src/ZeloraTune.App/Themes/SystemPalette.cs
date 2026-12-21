@@ -11,12 +11,19 @@ namespace ZeloraTune.App.Themes;
 /// <summary>
 /// The "System" theme: the app's own light/dark surfaces (following Windows' mode), with every accent token taken from
 /// the Windows accent color (Settings → Personalization → Colors → Accent color). Picking blue or orange there
-/// recolors the app to match. The designed themes and the Light/Dark themes are not affected.
+/// recolors the app to match. Its surfaces are Windows' own neutral grays (the dark #202020 and light #F3F3F3 window
+/// background). The designed themes and the Light/Dark themes are not affected.
 /// </summary>
 public static class SystemPalette
 {
     /// <summary>Windows' default accent (blue), used when the platform reports none.</summary>
     public static readonly Color DefaultAccent = Color.Parse("#0078D4");
+
+    /// <summary>Windows 11's dark window background and its raised (flyout) surface.</summary>
+    private static readonly Color WindowsDarkSurface = Color.Parse("#2C2C2C");
+
+    /// <summary>Windows 11's light window background.</summary>
+    private static readonly Color WindowsLightSurface = Color.Parse("#F3F3F3");
 
     /// <summary>Builds the resource dictionary for <paramref name="accent"/> (light and dark variants).</summary>
     public static ResourceDictionary Build(Color accent)
@@ -32,6 +39,34 @@ public static class SystemPalette
     {
         var d = new ResourceDictionary();
         void Brush(string key, Color color) => d[key] = new SolidColorBrush(color);
+
+        // Windows 11's neutral surfaces instead of the app's blue-tinted ones.
+        if (dark)
+        {
+            Brush("WindowSolidBrush", Color.Parse("#202020"));
+            Brush("WindowGlassBrush", Color.Parse("#B3202020"));
+            Brush("SidebarBrush", Color.Parse("#08FFFFFF"));
+            Brush("CardBrush", Color.Parse("#12FFFFFF"));
+            Brush("CardBorderBrush", Color.Parse("#17FFFFFF"));
+            Brush("SurfaceSolidBrush", WindowsDarkSurface);
+            Brush("SurfaceInsetBrush", Color.Parse("#1C1C1C"));
+            Brush("TextPrimaryBrush", Color.Parse("#F3F3F3"));
+            Brush("TextSecondaryBrush", Color.Parse("#ABABAB"));
+            Brush("NavHoverBrush", Color.Parse("#0FFFFFFF"));
+        }
+        else
+        {
+            Brush("WindowSolidBrush", WindowsLightSurface);
+            Brush("WindowGlassBrush", Color.Parse("#B3F3F3F3"));
+            Brush("SidebarBrush", Color.Parse("#66FFFFFF"));
+            Brush("CardBrush", Colors.White);
+            Brush("CardBorderBrush", Color.Parse("#12000000"));
+            Brush("SurfaceSolidBrush", Colors.White);
+            Brush("SurfaceInsetBrush", Color.Parse("#F5F5F5"));
+            Brush("TextPrimaryBrush", Color.Parse("#1A1A1A"));
+            Brush("TextSecondaryBrush", Color.Parse("#5D5D5D"));
+            Brush("NavHoverBrush", Color.Parse("#0A000000"));
+        }
 
         if (dark)
         {
@@ -77,8 +112,8 @@ public static class SystemPalette
     /// <param name="OnWhiteDeep">A deeper fill under white text (second gradient stop).</param>
     public sealed record AccentShades(Color Base, Color Light, Color Dark, Color OnDark, Color OnLight, Color OnWhite, Color OnWhiteDeep)
     {
-        private static readonly Color DarkSurface = Color.Parse("#12162B");
-        private static readonly Color LightSurface = Color.Parse("#F4F4FB");
+        private static readonly Color DarkSurface = WindowsDarkSurface;
+        private static readonly Color LightSurface = WindowsLightSurface;
 
         public static AccentShades From(Color accent)
         {

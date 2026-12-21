@@ -111,6 +111,14 @@ public sealed partial class MainWindowViewModel : LocalizedViewModelBase
     [ObservableProperty]
     public partial bool GlassEnabled { get; set; }
 
+    /// <summary>The app's own see-through window background (independent of Windows' transparency effects).</summary>
+    [ObservableProperty]
+    public partial bool TransparencyEnabled { get; set; }
+
+    /// <summary>Window background opacity in percent while <see cref="TransparencyEnabled"/> (100 = opaque).</summary>
+    [ObservableProperty]
+    public partial int WindowOpacity { get; set; } = 80;
+
     [ObservableProperty]
     public partial bool AnimationsEnabled { get; set; }
 
@@ -191,6 +199,8 @@ public sealed partial class MainWindowViewModel : LocalizedViewModelBase
     private void ApplyGeneral(GeneralSettings general)
     {
         GlassEnabled = general.EnableGlassEffects;
+        TransparencyEnabled = general.EnableWindowTransparency;
+        WindowOpacity = general.WindowOpacityPercent;
         AnimationsEnabled = general.EnableAnimations;
     }
 

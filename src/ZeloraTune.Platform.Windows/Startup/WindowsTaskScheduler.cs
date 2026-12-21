@@ -94,7 +94,7 @@ public sealed class WindowsTaskScheduler(IAppPaths paths) : IPlatformTaskSchedul
         return $"""
             <?xml version="1.0" encoding="UTF-16"?>
             <Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-              <RegistrationInfo><Description>Zelora Tune with AI silent cleanup.</Description></RegistrationInfo>
+              <RegistrationInfo><Description>Zelora Tune silent cleanup.</Description></RegistrationInfo>
               <Triggers>{trigger}</Triggers>
               <Principals>
                 <Principal id="Author">

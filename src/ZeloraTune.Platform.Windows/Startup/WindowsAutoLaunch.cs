@@ -54,7 +54,7 @@ public sealed partial class WindowsAutoLaunch(IAppPaths paths, ILogger<WindowsAu
             <?xml version="1.0" encoding="UTF-16"?>
             <Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
               <RegistrationInfo>
-                <Description>Starts Zelora Tune with AI when you sign in.</Description>
+                <Description>Starts Zelora Tune when you sign in.</Description>
               </RegistrationInfo>
               <Triggers>
                 <LogonTrigger>

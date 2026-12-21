@@ -6,7 +6,7 @@
     "rtl": false
   },
   "App": {
-    "Title": "Zelora Tune with AI",
+    "Title": "Zelora Tune",
     "Tagline": "Nettoyez, optimisez et protégez votre PC",
     "AdminRequired": "Certaines opérations nécessitent des droits d'administrateur.",
     "RestartRequired": "Cette modification prendra effet au prochain démarrage de l'application."
@@ -274,6 +274,9 @@
       "LanguageSystem": "Utiliser la langue du système",
       "Theme": "Thème",
       "GlassEffects": "Effets de verre translucide",
+      "WindowTransparency": "Transparence de la fenêtre",
+      "WindowOpacity": "Opacité",
+      "WindowOpacityHint": "Rend l'arrière-plan de la fenêtre transparent, même si les effets de transparence de Windows sont désactivés. Activée, elle remplace l'effet de verre.",
       "Animations": "Animations",
       "StartMinimized": "Démarrer réduit dans la zone de notification",
       "MinimizeToTrayOnClose": "Continuer dans la zone de notification à la fermeture de la fenêtre",
@@ -592,7 +595,7 @@
     "RecycleBinFailed": "Impossible de vider la Corbeille."
   },
   "Tray": {
-    "Open": "Ouvrir Zelora Tune with AI",
+    "Open": "Ouvrir Zelora Tune",
     "Exit": "Quitter"
   },
   "Module": {
@@ -612,7 +615,7 @@
       "Description": "Désinstallez des applications de bureau et du Store par lots, forcez la suppression des applications défectueuses et effacez les fichiers et entrées de registre qu'elles laissent."
     },
     "Safety": {
-      "Description": "Parcourez les points de restauration et les sauvegardes en quarantaine, et restaurez en un clic tout ce que Zelora Tune with AI a supprimé."
+      "Description": "Parcourez les points de restauration et les sauvegardes en quarantaine, et restaurez en un clic tout ce que Zelora Tune a supprimé."
     },
     "Smart": {
       "Description": "Une analyse IA sur l'appareil trouve les photos similaires, floues, les captures d'écran et les fichiers oubliés. Rien n'est envoyé dans le cloud ni supprimé automatiquement."
@@ -630,7 +633,7 @@
   "About": {
     "Version": "Version {0}",
     "Copyright": "Copyright 2026 Sero Yazılım",
-    "License": "Zelora Tune with AI est un logiciel libre distribué sous la licence Apache, version 2.0.",
+    "License": "Zelora Tune est un logiciel libre distribué sous la licence Apache, version 2.0.",
     "Disclaimer": "Distribué « EN L'ÉTAT », sans garantie ni condition d'aucune sorte.",
     "ViewLicense": "Afficher la licence",
     "ViewNotices": "Mentions de tiers",
@@ -648,8 +651,8 @@
     "UpdateAvailable": "Nouvelle version : {0}",
     "UpdateCheckFailed": "Vérification impossible (pas de connexion)",
     "UpdateTitle": "Mise à jour",
-    "UpdateConfirm": "Zelora Tune with AI {0} est disponible (installée : {1}). Après téléchargement et vérification, l'application se ferme, se met à jour et se rouvre. Mettre à jour maintenant ?",
-    "UpdateOpenPage": "Zelora Tune with AI {0} est disponible. La version portable se met à jour à la main : ouvrir la page de téléchargement dans le navigateur ?",
+    "UpdateConfirm": "Zelora Tune {0} est disponible (installée : {1}). Après téléchargement et vérification, l'application se ferme, se met à jour et se rouvre. Mettre à jour maintenant ?",
+    "UpdateOpenPage": "Zelora Tune {0} est disponible. La version portable se met à jour à la main : ouvrir la page de téléchargement dans le navigateur ?",
     "UpdateDownloading": "Téléchargement… {0} %",
     "UpdateFailed": "La mise à jour n'a pas pu être téléchargée ou lancée. Réessayez plus tard.",
     "UpdateChecksumFailed": "Le fichier téléchargé ne correspond pas à la somme SHA-256 publiée ; il a été supprimé et n'a pas été installé.",
@@ -661,7 +664,7 @@
     "Installation": "Type d'installation",
     "ModeInstalled": "Installé",
     "ModePortable": "Portable",
-    "InstallConfirm": "Zelora Tune with AI sera installé dans Program Files et la version installée s'ouvrira. Vos paramètres ne sont pas transférés ; la version installée démarre avec ses propres paramètres. Continuer ?"
+    "InstallConfirm": "Zelora Tune sera installé dans Program Files et la version installée s'ouvrira. Vos paramètres ne sont pas transférés ; la version installée démarre avec ses propres paramètres. Continuer ?"
   },
   "Dialog": {
     "ExportSettingsTitle": "Exporter les paramètres",
@@ -809,7 +812,7 @@
     "RemovedQuarantined": "« {0} » a été retiré et sauvegardé.",
     "Enabled": "« {0} » s'exécutera au démarrage.",
     "Disabled": "« {0} » ne s'exécutera plus au démarrage.",
-    "RestorePointDescription": "Zelora Tune with AI : avant la modification des éléments de démarrage",
+    "RestorePointDescription": "Zelora Tune : avant la modification des éléments de démarrage",
     "ShowOsComponents": "Afficher les composants Windows",
     "StartupSummary": "{0:N0} éléments activés sur {1:N0} · charge estimée au démarrage ~{2:N1} s",
     "StopMode": "Arrêter le mode",
@@ -860,7 +863,7 @@
     "ConfirmOne": "Désinstaller « {0} » ? Le désinstalleur du programme va s'exécuter.",
     "ConfirmMany": "Désinstaller {0:N0} programmes l'un après l'autre ? Le désinstalleur de chacun va s'exécuter.",
     "ForceConfirm": "Forcer la désinstallation de {0} ? Le désinstalleur du programme est essayé d'abord ; en cas d'échec, l'inscription est sauvegardée puis supprimée.",
-    "RestorePointDescription": "Zelora Tune with AI : avant la désinstallation forcée de {0:N0} programmes",
+    "RestorePointDescription": "Zelora Tune : avant la désinstallation forcée de {0:N0} programmes",
     "Failed": "Impossible de désinstaller « {0} ».",
     "Done": "{0:N0} programmes désinstallés.",
     "DonePartial": "{0:N0} programmes désinstallés ; {1:N0} n'ont pas pu l'être.",
@@ -927,7 +930,7 @@
     "VaultSummary": "{0:N0} sauvegardes · {1}",
     "Retention": "Les sauvegardes sont supprimées automatiquement après {0:N0} jours.",
     "QuarantineDisabled": "La quarantaine est désactivée dans les Paramètres : les éléments supprimés ne sont pas sauvegardés.",
-    "Empty": "Aucune sauvegarde pour l'instant. Les éléments de registre, les éléments de démarrage et les restes de programmes supprimés par Zelora Tune with AI apparaissent ici.",
+    "Empty": "Aucune sauvegarde pour l'instant. Les éléments de registre, les éléments de démarrage et les restes de programmes supprimés par Zelora Tune apparaissent ici.",
     "EntryDetails": "{0:N0} éléments · {1}",
     "AndMore": "… et {0:N0} de plus",
     "Operation": {
@@ -949,18 +952,18 @@
     "RestorePointsHint": "Windows peut ramener le système à l'état d'un point de restauration. Windows crée au plus un point automatique par jour.",
     "CreateRestorePoint": "Créer un point de restauration",
     "OpenSystemRestore": "Ouvrir la Restauration du système",
-    "ManualRestorePoint": "Zelora Tune with AI : point de restauration manuel",
+    "ManualRestorePoint": "Zelora Tune : point de restauration manuel",
     "RestorePointThrottled": "Windows a déjà créé un point au cours des dernières 24 heures et n'en a pas ajouté de nouveau ; le point existant vous protège.",
     "NoRestorePoints": "Aucun point de restauration trouvé."
   },
   "Startup": {
     "RequirementsTitle": "Configuration requise",
-    "WindowsTooOld": "Zelora Tune with AI nécessite Windows 10 version 2004 (build 19041) ou ultérieure. Ce PC exécute Windows {0}. Veuillez mettre Windows à jour via Windows Update.",
-    "ErrorTitle": "Zelora Tune with AI n'a pas pu démarrer",
+    "WindowsTooOld": "Zelora Tune nécessite Windows 10 version 2004 (build 19041) ou ultérieure. Ce PC exécute Windows {0}. Veuillez mettre Windows à jour via Windows Update.",
+    "ErrorTitle": "Zelora Tune n'a pas pu démarrer",
     "UntrustedDataFolder": "Le dossier de données sécurisé ({0}) appartient à un compte non administrateur. Son contenu n'est pas fiable, l'application n'a donc pas démarré. Supprimez ce dossier avec un compte administrateur puis rouvrez l'application."
   },
   "Setup": {
-    "Welcome": "Bienvenue dans Zelora Tune with AI",
+    "Welcome": "Bienvenue dans Zelora Tune",
     "Choose": "Vous pouvez installer l'application sur ce PC ou l'exécuter en mode portable, sans installation. Ce choix n'est demandé qu'une fois.",
     "InstallTitle": "Installer sur ce PC",
     "UpdateTitle": "Mettre à jour la version installée",
@@ -971,14 +974,14 @@
     "PortableTitle": "Exécuter en mode portable",
     "PortableDescription": "Rien n'est installé. Les paramètres sont conservés dans le dossier ZeloraTune.Data à côté de cet exe ; fonctionne aussi depuis une clé USB.",
     "PortableButton": "Démarrer en mode portable",
-    "ExistingInstall": "Zelora Tune with AI {0} est installé sur ce PC. S'il est ouvert, il est fermé pendant la mise à jour puis rouvert.",
+    "ExistingInstall": "Zelora Tune {0} est installé sur ce PC. S'il est ouvert, il est fermé pendant la mise à jour puis rouvert.",
     "OpenInstalled": "Ouvrir la version installée",
-    "CloseRunningApp": "Zelora Tune with AI n'a pas pu être fermé. Fermez-le (y compris son icône dans la zone de notification) puis réessayez.",
+    "CloseRunningApp": "Zelora Tune n'a pas pu être fermé. Fermez-le (y compris son icône dans la zone de notification) puis réessayez.",
     "InstallFailed": "L'installation n'a pas pu aboutir. Vérifiez qu'elle s'exécute avec les droits d'administrateur puis réessayez.",
     "PortableFolderFailed": "Impossible d'écrire dans ce dossier. Pour une utilisation portable, déplacez l'exe dans un dossier accessible en écriture (par exemple Documents ou une clé USB).",
-    "UninstallConfirm": "Supprimer Zelora Tune with AI de ce PC ?",
+    "UninstallConfirm": "Supprimer Zelora Tune de ce PC ?",
     "UninstallRemoveData": "Supprimer aussi vos paramètres, l'historique de nettoyage et les sauvegardes en quarantaine ?\n\nChoisissez Non pour reprendre là où vous en étiez si vous réinstallez.",
-    "Uninstalled": "Zelora Tune with AI a été supprimé.",
+    "Uninstalled": "Zelora Tune a été supprimé.",
     "InstallPath": "Dossier d'installation",
     "InvalidPath": "Saisissez un chemin de dossier valide (par exemple C:\\Program Files\\Zelora Tune).",
     "PathIsDriveRoot": "Impossible d'installer directement à la racine d'un lecteur ; choisissez un dossier.",
@@ -1154,7 +1157,7 @@
     "FixConfirm": "{0:N0} entrées de registre seront sauvegardées et supprimées. Continuer ?",
     "Fixed": "{0:N0} entrées corrigées. Vous pouvez annuler depuis la page Sauvegardes et restauration.",
     "FixedPartial": "{0:N0} entrées corrigées ; {1:N0} entrées n'ont pas pu l'être.",
-    "RestorePointDescription": "Zelora Tune with AI : avant le nettoyage du registre",
+    "RestorePointDescription": "Zelora Tune : avant le nettoyage du registre",
     "BackupDescription": "Nettoyage du registre ({0:N0} entrées)",
     "SafetyTitle": "Corrections sûres",
     "SafetyText": "Seules les entrées pointant à coup sûr vers des fichiers manquants sont proposées ; les clés système ne sont jamais touchées. Un point de restauration est créé et chaque entrée sauvegardée avant correction.",

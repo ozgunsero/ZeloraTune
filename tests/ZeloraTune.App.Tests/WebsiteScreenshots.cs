@@ -834,7 +834,7 @@ public sealed partial class WebsiteScreenshots
         private readonly List<RestorePointEntry> _points =
         [
             new(214, Now.AddDays(-1), "Windows Update"),
-            new(213, Now.AddDays(-6), turkish ? "Zelora Tune with AI: elle oluşturulan nokta" : "Zelora Tune with AI: manual restore point"),
+            new(213, Now.AddDays(-6), turkish ? "Zelora Tune: elle oluşturulan nokta" : "Zelora Tune: manual restore point"),
             new(212, Now.AddDays(-13), turkish ? "Northwind Office Suite kuruldu" : "Installed Northwind Office Suite"),
         ];
 

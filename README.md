@@ -1,4 +1,4 @@
-# Zelora Tune with AI
+# Zelora Tune
 
 A native PC cleanup and system optimizer for Windows (x64 / ARM64), built with .NET 10 and Avalonia UI.
 The core engine is platform-independent, so Linux and macOS support can be added later.
@@ -38,7 +38,7 @@ The core engine is platform-independent, so Linux and macOS support can be added
   fixed. System keys are protected by a hard-coded policy.
 * **Uninstaller:** batch uninstall of desktop and Store apps and a leftover scan; a step-by-step **force uninstall**
   wizard for programs whose uninstaller is missing or broken, with a review screen for every registry key it removes.
-* **Backups & restore:** everything Zelora Tune with AI removes is quarantined and can be restored with one click;
+* **Backups & restore:** everything Zelora Tune removes is quarantined and can be restored with one click;
   Windows restore points are created before risky changes.
 * **Automation:** scheduled and low-disk-space cleanups through Task Scheduler, silent, without a UAC prompt.
 * **Updates:** checks this project's GitHub releases, downloads the new version, verifies its SHA-256 checksum and
@@ -96,7 +96,7 @@ translation without rebuilding, drop a partial `{culture}.json` into `%ProgramDa
 
 ## Security
 
-Zelora Tune with AI runs with administrator rights, so it never trusts anything a non-elevated process could change:
+Zelora Tune runs with administrator rights, so it never trusts anything a non-elevated process could change:
 backups, journals and its own runtime files live in an admin-only folder, user-planted commands run with normal
 rights, and tasks that start it elevated exist only for the installed copy. Details in
 [ARCHITECTURE.md](ARCHITECTURE.md#security-model).

@@ -179,7 +179,7 @@ public class LanguageTests
         Assert.Contains(tab, texts);
         Assert.Contains(features, texts);
         Assert.Contains(developer, texts);
-        Assert.Contains("Zelora Tune with AI", texts);
+        Assert.Contains("Zelora Tune", texts);
         Assert.Contains("Sero Yazılım", texts);
         Assert.Contains(app.Localization["Nav.Uninstaller"], texts);
         Assert.Contains(texts, t => t.Contains("Apache", StringComparison.Ordinal));

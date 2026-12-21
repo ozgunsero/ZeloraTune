@@ -6,7 +6,7 @@
     "rtl": false
   },
   "App": {
-    "Title": "Zelora Tune with AI",
+    "Title": "Zelora Tune",
     "Tagline": "Bilgisayarınızı temizleyin, hızlandırın ve koruyun",
     "AdminRequired": "Bazı işlemler yönetici yetkisi gerektirir.",
     "RestartRequired": "Bu değişiklik uygulama yeniden başlatıldığında geçerli olur."
@@ -274,6 +274,9 @@
       "LanguageSystem": "Sistem dilini kullan",
       "Theme": "Tema",
       "GlassEffects": "Yarı saydam cam efektleri",
+      "WindowTransparency": "Pencere saydamlığı",
+      "WindowOpacity": "Opaklık",
+      "WindowOpacityHint": "Pencerenin arka planını saydamlaştırır; Windows'un saydamlık efektleri kapalı olsa da çalışır. Açıkken cam efektinin yerini alır.",
       "Animations": "Animasyonlar",
       "StartMinimized": "Sistem tepsisinde simge durumunda başlat",
       "MinimizeToTrayOnClose": "Pencere kapatıldığında tepside çalışmaya devam et",
@@ -592,7 +595,7 @@
     "RecycleBinFailed": "Geri Dönüşüm Kutusu boşaltılamadı."
   },
   "Tray": {
-    "Open": "Zelora Tune with AI uygulamasını aç",
+    "Open": "Zelora Tune uygulamasını aç",
     "Exit": "Çıkış"
   },
   "Module": {
@@ -612,7 +615,7 @@
       "Description": "Masaüstü ve Mağaza uygulamalarını toplu kaldırın, bozuk olanları zorla silin, geride bıraktıkları dosya ve kayıt defteri girdilerini temizleyin."
     },
     "Safety": {
-      "Description": "Geri yükleme noktalarına ve karantinadaki yedeklere göz atın; Zelora Tune with AI uygulamasının kaldırdığı her şeyi tek tıkla geri yükleyin."
+      "Description": "Geri yükleme noktalarına ve karantinadaki yedeklere göz atın; Zelora Tune uygulamasının kaldırdığı her şeyi tek tıkla geri yükleyin."
     },
     "Smart": {
       "Description": "Cihaz üzerinde çalışan yapay zekâ analiziyle benzer, bulanık ve ekran görüntüsü fotoğrafları ve unutulmuş dosyaları bulun. Hiçbir şey buluta gönderilmez ve otomatik silinmez."
@@ -630,7 +633,7 @@
   "About": {
     "Version": "Sürüm {0}",
     "Copyright": "Copyright 2026 Sero Yazılım",
-    "License": "Zelora Tune with AI, Apache Lisansı Sürüm 2.0 kapsamında lisanslanan açık kaynaklı bir yazılımdır.",
+    "License": "Zelora Tune, Apache Lisansı Sürüm 2.0 kapsamında lisanslanan açık kaynaklı bir yazılımdır.",
     "Disclaimer": "Hiçbir türde garanti veya koşul olmaksızın \"OLDUĞU GİBİ\" dağıtılır.",
     "ViewLicense": "Lisansı görüntüle",
     "ViewNotices": "Üçüncü taraf bildirimleri",
@@ -648,8 +651,8 @@
     "UpdateAvailable": "Yeni sürüm: {0}",
     "UpdateCheckFailed": "Denetlenemedi (bağlantı yok)",
     "UpdateTitle": "Güncelleme",
-    "UpdateConfirm": "Zelora Tune with AI {0} yayımlandı (yüklü sürüm: {1}). İndirilip doğrulandıktan sonra uygulama kapanır, güncellenir ve yeniden açılır. Şimdi güncellensin mi?",
-    "UpdateOpenPage": "Zelora Tune with AI {0} yayımlandı. Taşınabilir sürüm elle güncellenir: indirme sayfası tarayıcıda açılsın mı?",
+    "UpdateConfirm": "Zelora Tune {0} yayımlandı (yüklü sürüm: {1}). İndirilip doğrulandıktan sonra uygulama kapanır, güncellenir ve yeniden açılır. Şimdi güncellensin mi?",
+    "UpdateOpenPage": "Zelora Tune {0} yayımlandı. Taşınabilir sürüm elle güncellenir: indirme sayfası tarayıcıda açılsın mı?",
     "UpdateDownloading": "İndiriliyor… %{0}",
     "UpdateFailed": "Güncelleme indirilemedi veya başlatılamadı. Daha sonra yeniden deneyin.",
     "UpdateChecksumFailed": "İndirilen dosya yayımlanan SHA-256 özetiyle eşleşmiyor; güvenlik için silindi ve kurulmadı.",
@@ -661,7 +664,7 @@
     "Installation": "Kurulum türü",
     "ModeInstalled": "Kurulu",
     "ModePortable": "Taşınabilir",
-    "InstallConfirm": "Zelora Tune with AI Program Files klasörüne kurulacak ve kurulu sürüm açılacak. Ayarlarınız taşınmaz; kurulu sürüm kendi ayarlarıyla başlar. Devam edilsin mi?"
+    "InstallConfirm": "Zelora Tune Program Files klasörüne kurulacak ve kurulu sürüm açılacak. Ayarlarınız taşınmaz; kurulu sürüm kendi ayarlarıyla başlar. Devam edilsin mi?"
   },
   "Dialog": {
     "ExportSettingsTitle": "Ayarları dışa aktar",
@@ -809,7 +812,7 @@
     "RemovedQuarantined": "\"{0}\" kaldırıldı ve yedeklendi.",
     "Enabled": "\"{0}\" başlangıçta çalışacak.",
     "Disabled": "\"{0}\" başlangıçta artık çalışmayacak.",
-    "RestorePointDescription": "Zelora Tune with AI: başlangıç öğeleri değiştirilmeden önce",
+    "RestorePointDescription": "Zelora Tune: başlangıç öğeleri değiştirilmeden önce",
     "ShowOsComponents": "Windows bileşenlerini göster",
     "StartupSummary": "{0:N0} / {1:N0} öğe etkin · tahmini açılış yükü ~{2:N1} sn",
     "StopMode": "Modu durdur",
@@ -860,7 +863,7 @@
     "ConfirmOne": "\"{0}\" kaldırılsın mı? Programın kendi kaldırıcısı çalıştırılacak.",
     "ConfirmMany": "{0:N0} program sırayla kaldırılsın mı? Her birinin kendi kaldırıcısı çalıştırılacak.",
     "ForceConfirm": "Zorla kaldırılsın mı: {0}? Önce kendi kaldırıcısı denenir; başarısız olursa program kaydı yedeklenip silinir.",
-    "RestorePointDescription": "Zelora Tune with AI: {0:N0} program zorla kaldırılmadan önce",
+    "RestorePointDescription": "Zelora Tune: {0:N0} program zorla kaldırılmadan önce",
     "Failed": "\"{0}\" kaldırılamadı.",
     "Done": "{0:N0} program kaldırıldı.",
     "DonePartial": "{0:N0} program kaldırıldı; {1:N0} program kaldırılamadı.",
@@ -927,7 +930,7 @@
     "VaultSummary": "{0:N0} yedek · {1}",
     "Retention": "Yedekler {0:N0} gün sonra otomatik olarak silinir.",
     "QuarantineDisabled": "Karantina Ayarlar'da kapalı: silinen öğeler yedeklenmiyor.",
-    "Empty": "Henüz yedek yok. Zelora Tune with AI uygulamasının kaldırdığı kayıt defteri öğeleri, başlangıç girdileri ve program artıkları burada görünür.",
+    "Empty": "Henüz yedek yok. Zelora Tune uygulamasının kaldırdığı kayıt defteri öğeleri, başlangıç girdileri ve program artıkları burada görünür.",
     "EntryDetails": "{0:N0} öğe · {1}",
     "AndMore": "… ve {0:N0} öğe daha",
     "Operation": {
@@ -949,18 +952,18 @@
     "RestorePointsHint": "Windows, sistemi bir geri yükleme noktasındaki hâline döndürebilir. Windows günde en fazla bir otomatik nokta oluşturur.",
     "CreateRestorePoint": "Şimdi geri yükleme noktası oluştur",
     "OpenSystemRestore": "Sistem Geri Yükleme'yi aç",
-    "ManualRestorePoint": "Zelora Tune with AI: elle oluşturulan nokta",
+    "ManualRestorePoint": "Zelora Tune: elle oluşturulan nokta",
     "RestorePointThrottled": "Windows son 24 saat içinde zaten bir nokta oluşturduğu için yeni nokta eklemedi; mevcut nokta sizi korur.",
     "NoRestorePoints": "Geri yükleme noktası bulunamadı."
   },
   "Startup": {
     "RequirementsTitle": "Sistem gereksinimleri",
-    "WindowsTooOld": "Zelora Tune with AI, Windows 10 sürüm 2004 (derleme 19041) veya daha yenisini gerektirir. Bu bilgisayarda Windows {0} var. Lütfen Windows Update ile sisteminizi güncelleyin.",
-    "ErrorTitle": "Zelora Tune with AI başlatılamadı",
+    "WindowsTooOld": "Zelora Tune, Windows 10 sürüm 2004 (derleme 19041) veya daha yenisini gerektirir. Bu bilgisayarda Windows {0} var. Lütfen Windows Update ile sisteminizi güncelleyin.",
+    "ErrorTitle": "Zelora Tune başlatılamadı",
     "UntrustedDataFolder": "Güvenli veri klasörü ({0}) yönetici olmayan bir hesaba ait. İçeriğine güvenilemeyeceği için uygulama başlatılmadı. Klasörü bir yönetici hesabıyla silip uygulamayı yeniden açın."
   },
   "Setup": {
-    "Welcome": "Zelora Tune with AI uygulamasına hoş geldiniz",
+    "Welcome": "Zelora Tune uygulamasına hoş geldiniz",
     "Choose": "Uygulamayı bilgisayarınıza kurabilir ya da kurmadan, taşınabilir olarak çalıştırabilirsiniz. Bu seçim yalnızca bir kez sorulur.",
     "InstallTitle": "Bilgisayara kur",
     "UpdateTitle": "Kurulu sürümü güncelle",
@@ -971,14 +974,14 @@
     "PortableTitle": "Taşınabilir çalıştır",
     "PortableDescription": "Hiçbir şey kurulmaz. Ayarlar bu exe'nin yanındaki ZeloraTune.Data klasöründe tutulur; USB bellekten de çalışır.",
     "PortableButton": "Taşınabilir başlat",
-    "ExistingInstall": "Bu bilgisayarda Zelora Tune with AI {0} kurulu. Açıksa güncelleme sırasında kapatılır ve ardından yeniden açılır.",
+    "ExistingInstall": "Bu bilgisayarda Zelora Tune {0} kurulu. Açıksa güncelleme sırasında kapatılır ve ardından yeniden açılır.",
     "OpenInstalled": "Kurulu sürümü aç",
-    "CloseRunningApp": "Zelora Tune with AI kapatılamadı. Lütfen uygulamayı (sistem tepsisindeki simgesi dahil) kapatıp yeniden deneyin.",
+    "CloseRunningApp": "Zelora Tune kapatılamadı. Lütfen uygulamayı (sistem tepsisindeki simgesi dahil) kapatıp yeniden deneyin.",
     "InstallFailed": "Kurulum tamamlanamadı. Yönetici yetkisiyle çalıştırdığınızdan emin olun ve yeniden deneyin.",
     "PortableFolderFailed": "Bu klasöre yazılamıyor. Taşınabilir kullanım için exe'yi yazılabilir bir klasöre (örneğin Belgeler veya bir USB bellek) taşıyın.",
-    "UninstallConfirm": "Zelora Tune with AI bilgisayarınızdan kaldırılsın mı?",
+    "UninstallConfirm": "Zelora Tune bilgisayarınızdan kaldırılsın mı?",
     "UninstallRemoveData": "Ayarlarınız, temizlik geçmişi ve karantinadaki yedekler de silinsin mi?\n\nHayır'ı seçerseniz yeniden kurduğunuzda kaldığınız yerden devam edersiniz.",
-    "Uninstalled": "Zelora Tune with AI kaldırıldı.",
+    "Uninstalled": "Zelora Tune kaldırıldı.",
     "InstallPath": "Kurulum klasörü",
     "InvalidPath": "Geçerli bir klasör yolu girin (örneğin C:\\Program Files\\Zelora Tune).",
     "PathIsDriveRoot": "Doğrudan sürücü köküne kurulamaz; bir klasör seçin.",
@@ -1154,7 +1157,7 @@
     "FixConfirm": "{0:N0} kayıt defteri girdisi yedeklenip silinecek. Devam edilsin mi?",
     "Fixed": "{0:N0} girdi onarıldı. Yedekler ve Geri Yükleme sayfasından geri alabilirsiniz.",
     "FixedPartial": "{0:N0} girdi onarıldı; {1:N0} girdi onarılamadı.",
-    "RestorePointDescription": "Zelora Tune with AI: kayıt defteri temizliğinden önce",
+    "RestorePointDescription": "Zelora Tune: kayıt defteri temizliğinden önce",
     "BackupDescription": "Kayıt defteri temizliği ({0:N0} girdi)",
     "SafetyTitle": "Güvenli onarım",
     "SafetyText": "Yalnızca kesin olarak var olmayan dosyalara işaret eden girdiler önerilir; sistem anahtarlarına asla dokunulmaz. Onarmadan önce geri yükleme noktası oluşturulur ve her girdi yedeklenir.",
