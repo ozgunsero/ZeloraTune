@@ -175,7 +175,7 @@
                       <TextBlock Classes="muted" Text="{Binding Detail}" />
                     </StackPanel>
                     <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Height="6" MinHeight="6"
-                                 CornerRadius="3" Minimum="0" Maximum="100" Value="{Binding UsedPercent}" />
+                                 CornerRadius="0" Minimum="0" Maximum="100" Value="{Binding UsedPercent}" />
                   </Grid>
                 </DataTemplate>
               </ItemsControl.ItemTemplate>
@@ -205,7 +205,7 @@
                       </Border>
                     </Grid>
                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" IsVisible="{Binding HasLife}">
-                      <ProgressBar Minimum="0" Maximum="100" Value="{Binding LifePercent}" Height="6" MinHeight="6" CornerRadius="3" VerticalAlignment="Center" />
+                      <ProgressBar Minimum="0" Maximum="100" Value="{Binding LifePercent}" Height="6" MinHeight="6" CornerRadius="0" VerticalAlignment="Center" />
                       <TextBlock Grid.Column="1" Classes="muted" FontSize="12" Text="{Binding LifeText}" />
                     </Grid>
                     <TextBlock Classes="muted" FontSize="12" Text="{Binding DetailsText}" TextWrapping="Wrap" />

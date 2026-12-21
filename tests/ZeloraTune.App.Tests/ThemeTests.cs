@@ -75,15 +75,20 @@ public class ThemeTests
 
         var menu = app.Services.GetRequiredService<TrayController>().BuildMenu();
         Assert.Equal(
-            ["Zelora Tune with AI uygulamasını aç", "Gösterge Paneli", "Depolama Optimizasyonu", "Disk Doktoru", "Gereksiz Dosya Temizleyici", "Kayıt Defteri Temizleyici", "Kopya Dosya Bulucu",
+            ["Gösterge Paneli", "Depolama Optimizasyonu", "Disk Doktoru", "Gereksiz Dosya Temizleyici", "Kayıt Defteri Temizleyici", "Kopya Dosya Bulucu",
              "Akıllı Ayıklama", "Hız ve Başlangıç", "Sadeleştirme ve Gizlilik", "Program Kaldırıcı", "Yedekler ve Geri Yükleme", "Ayarlar", "Çıkış"],
             menu.Entries.Where(e => !e.IsSeparator).Select(e => e.Label));
+        Assert.NotNull(menu.OpenCommand); // the logo header opens the app
+        Assert.Equal("Zelora Tune with AI uygulamasını aç", menu.OpenHint);
+        Assert.False(menu.Entries[0].IsSeparator);
 
         var window = new TrayMenuWindow { DataContext = menu };
         window.Show();
         ShellFixture.Pump();
-        var surface = window.GetVisualDescendants().OfType<Border>().First(b => b.CornerRadius.TopLeft == 6);
+        var surface = window.GetVisualDescendants().OfType<Border>().First(b => b.Name == "Surface");
         Assert.Equal(Color.Parse("#24282F"), ((ISolidColorBrush)surface.Background!).Color); // Sunset Ocean surface
+        var stripe = window.GetVisualDescendants().OfType<Border>().First(b => b.Name == "AccentStripe");
+        Assert.Same(Application.Current!.FindResource(Application.Current!.ActualThemeVariant, "AccentGradientBrush"), stripe.Background); // theme accent gradient
 
         var frame = window.CaptureRenderedFrame()!;
         var directory = Path.Combine(AppContext.BaseDirectory, "TestResults", "screenshots");

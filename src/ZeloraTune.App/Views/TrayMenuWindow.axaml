@@ -14,13 +14,32 @@
         TransparencyLevelHint="Transparent">
 
   <!-- Every brush is a theme token: the menu always matches the selected theme. -->
-  <Border Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-          CornerRadius="6" Padding="6" MinWidth="250">
-    <StackPanel Spacing="2">
-      <StackPanel Orientation="Horizontal" Spacing="10" Margin="10,6,10,8">
-        <Image Source="/Assets/logo.png" Width="20" Height="20" />
-        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
-      </StackPanel>
+  <Border x:Name="Surface" Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+          CornerRadius="0" MinWidth="260">
+    <Grid ColumnDefinitions="4,*">
+      <!-- Left: the theme's accent gradient as a full-height stripe. -->
+      <Border x:Name="AccentStripe" Background="{DynamicResource AccentGradientBrush}" />
+      <!-- Right: a faint wash of the theme's glow colors behind the links. -->
+      <Border Grid.Column="1">
+        <Border.Background>
+          <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="{DynamicResource GlowColorA}" Offset="0" />
+            <GradientStop Color="Transparent" Offset="0.45" />
+            <GradientStop Color="Transparent" Offset="0.7" />
+            <GradientStop Color="{DynamicResource GlowColorB}" Offset="1" />
+          </LinearGradientBrush>
+        </Border.Background>
+      </Border>
+    <StackPanel Grid.Column="1" Spacing="2" Margin="6">
+      <!-- The logo header is the link that opens the app. -->
+      <Button x:Name="OpenApp" Classes="tray" Command="{Binding OpenCommand}" Cursor="Hand"
+              ToolTip.Tip="{Binding OpenHint}" AutomationProperties.Name="{Binding OpenHint}"
+              HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Padding="10,8" Margin="0,0,0,4">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Image Source="/Assets/logo.png" Width="20" Height="20" />
+          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
       <Border Height="1" Background="{DynamicResource CardBorderBrush}" Margin="4,0,4,4" />
 
       <ItemsControl ItemsSource="{Binding Entries}">
@@ -41,5 +60,6 @@
         </ItemsControl.ItemTemplate>
       </ItemsControl>
     </StackPanel>
+    </Grid>
   </Border>
 </Window>

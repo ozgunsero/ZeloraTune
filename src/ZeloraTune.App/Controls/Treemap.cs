@@ -93,7 +93,7 @@ public sealed class Treemap : Control
                 _ => FolderPalette[index % FolderPalette.Length],
             };
             var brush = new SolidColorBrush(color, i == _hover ? 1.0 : 0.82);
-            context.DrawRectangle(brush, null, new RoundedRect(inner, 6));
+            context.DrawRectangle(brush, null, inner);
 
             if (inner.Width < 56 || inner.Height < 30)
                 continue;

@@ -62,7 +62,7 @@
     <Setter Property="Background" Value="Transparent" />
     <Setter Property="BorderThickness" Value="0" />
     <Setter Property="Padding" Value="10,7" />
-    <Setter Property="CornerRadius" Value="4" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
   </Style>
   <Style Selector="Button.tray:pointerover /template/ ContentPresenter#PART_ContentPresenter">
@@ -76,7 +76,7 @@
   <!-- Theme picker tiles -->
   <Style Selector="ListBox.themes ListBoxItem">
     <Setter Property="Padding" Value="6" />
-    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="ListBox.themes ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
@@ -96,13 +96,27 @@
     <Setter Property="Background" Value="{DynamicResource CardBrush}" />
     <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
     <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="Padding" Value="20" />
+    <Setter Property="RenderTransform" Value="translateY(0px)" />
+    <!-- A transparent shadow at rest, so the hover shadow can fade in (a transition needs one shadow at each end). -->
+    <Setter Property="BoxShadow" Value="0 0 1 0 #00000000" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+        <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <!-- Hover: the card lifts a little and casts a soft shadow. -->
+  <Style Selector="Border.card:pointerover">
+    <Setter Property="RenderTransform" Value="translateY(-3px)" />
+    <Setter Property="BoxShadow" Value="0 8 22 0 #38000000" />
   </Style>
 
   <Style Selector="Border.badge">
     <Setter Property="Background" Value="{DynamicResource BadgeBrush}" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="Padding" Value="8,2" />
   </Style>
   <Style Selector="Border.badge TextBlock">
@@ -169,7 +183,7 @@
     <Setter Property="HorizontalContentAlignment" Value="Stretch" />
     <Setter Property="Padding" Value="12,10" />
     <Setter Property="Margin" Value="0,2" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
     <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
@@ -242,7 +256,7 @@
   <!-- Brand header (About, setup): a dark field in both themes, so its text is white. -->
   <Style Selector="Border.hero">
     <Setter Property="Background" Value="{StaticResource BrandHeroBrush}" />
-    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="ClipToBounds" Value="True" />
   </Style>
   <Style Selector="Border.badge.hero">
@@ -262,7 +276,7 @@
     <Setter Property="MinHeight" Value="38" />
     <Setter Property="Padding" Value="12,8" />
     <Setter Property="Margin" Value="0,0,0,2" />
-    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CornerRadius" Value="0" />
     <Setter Property="FontSize" Value="13.5" />
     <Setter Property="FontWeight" Value="Normal" />
     <Setter Property="Background" Value="Transparent" />
@@ -292,7 +306,7 @@
   <!-- Compact density inside settings -->
   <Style Selector="TabControl.sections Border.card">
     <Setter Property="Padding" Value="18,14" />
-    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="CornerRadius" Value="0" />
   </Style>
   <Style Selector="TabControl.sections Grid.setting">
     <Setter Property="MinHeight" Value="34" />

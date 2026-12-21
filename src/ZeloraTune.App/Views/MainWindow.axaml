@@ -63,7 +63,7 @@
       </Border>
 
       <!-- Sidebar -->
-      <Border Grid.Row="1" Classes="sidebar" Classes.collapsed="{Binding !IsPaneExpanded}" CornerRadius="0,10,0,0">
+      <Border Grid.Row="1" Classes="sidebar" Classes.collapsed="{Binding !IsPaneExpanded}" CornerRadius="0">
         <DockPanel Margin="0,8,0,12">
           <Button DockPanel.Dock="Top" Command="{Binding TogglePaneCommand}" Background="Transparent"
                   Margin="14,0,0,8" Padding="10" HorizontalAlignment="Left"

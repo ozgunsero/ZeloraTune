@@ -9,7 +9,7 @@
 
   <UserControl.Styles>
     <Style Selector="ToggleButton.chip">
-      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="CornerRadius" Value="0" />
       <Setter Property="Padding" Value="10,3" />
       <Setter Property="FontSize" Value="12" />
       <Setter Property="Margin" Value="0" />

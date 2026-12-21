@@ -116,7 +116,7 @@
               <ItemsControl.ItemTemplate>
                 <DataTemplate x:DataType="s:AboutFeatureViewModel">
                   <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
-                    <Border Width="34" Height="34" CornerRadius="6" Background="{DynamicResource BadgeBrush}" VerticalAlignment="Top">
+                    <Border Width="34" Height="34" CornerRadius="0" Background="{DynamicResource BadgeBrush}" VerticalAlignment="Top">
                       <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" Width="17" Height="17" HorizontalAlignment="Center" />
                     </Border>
                     <StackPanel Grid.Column="1" Spacing="2">

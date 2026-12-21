@@ -15,7 +15,7 @@
                Foreground="{DynamicResource TextSecondaryBrush}" />
 
     <Border x:Name="LongTextHost" Grid.Row="1" IsVisible="False" Width="720" Height="480"
-            CornerRadius="6" Background="{DynamicResource SurfaceInsetBrush}"
+            CornerRadius="0" Background="{DynamicResource SurfaceInsetBrush}"
             BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
       <ScrollViewer HorizontalScrollBarVisibility="Auto">
         <SelectableTextBlock x:Name="LongText" Margin="16" FontFamily="Cascadia Mono, Consolas, monospace"

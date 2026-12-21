@@ -13,7 +13,11 @@ All notable changes to Zelora Tune with AI are documented here. The project foll
 
 ### Changed
 
-- **Tighter corners.** Cards, buttons, inputs, menus, dialogs and badges across the app use smaller corner radii.
+- **Square corners.** Cards, buttons, inputs, menus, dialogs, badges and the storage treemap have square corners.
+- **Cards lift on hover.** Pointing at a card raises it slightly and casts a soft shadow.
+- **New tray menu.** The right-click menu of the tray icon has a stripe in the theme's accent gradient on the left
+  and the links on the right, over a faint wash of the theme's colors; both follow the selected theme. The logo
+  header opens the app, in place of the separate "Open" row.
 
 ## [2.0.0.1] - 2026-12-21
 

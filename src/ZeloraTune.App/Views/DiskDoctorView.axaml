@@ -27,7 +27,7 @@
     <Style Selector="Border.swatch">
       <Setter Property="Width" Value="11" />
       <Setter Property="Height" Value="11" />
-      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="CornerRadius" Value="0" />
       <Setter Property="VerticalAlignment" Value="Center" />
     </Style>
   </UserControl.Styles>

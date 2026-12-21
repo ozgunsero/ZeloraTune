@@ -68,8 +68,8 @@
   <Thickness x:Key="ExpanderHeaderPadding">0,0,8,0</Thickness>
 
   <!-- Fluent control corners: slightly tighter than the defaults (4 / 8) to match the app's lower radii. -->
-  <CornerRadius x:Key="ControlCornerRadius">3</CornerRadius>
-  <CornerRadius x:Key="OverlayCornerRadius">6</CornerRadius>
+  <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
+  <CornerRadius x:Key="OverlayCornerRadius">0</CornerRadius>
 
   <!--
     Brand colors from the logo: cyan #1DD0FA, blue #0373FD, violet #8553EF, magenta #ED4494, green #1AF5AC.

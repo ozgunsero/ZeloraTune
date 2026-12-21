@@ -42,7 +42,7 @@
                   </Border>
                 </Grid>
                 <TextBlock Classes="muted" Text="{Binding Hardware}" TextTrimming="CharacterEllipsis" />
-                <ProgressBar Minimum="0" Maximum="100" Value="{Binding UsedPercent}" Height="6" MinHeight="6" CornerRadius="3" />
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding UsedPercent}" Height="6" MinHeight="6" CornerRadius="0" />
                 <TextBlock Classes="muted" Text="{Binding CapacityText}" />
                 <TextBlock Text="{Binding RecommendationText}" TextWrapping="Wrap" FontSize="12.5" />
                 <StackPanel Orientation="Horizontal" Spacing="8">

@@ -26,7 +26,11 @@ public sealed record TrayMenuEntry(string Label, Geometry? Icon, bool IsIconFill
 }
 
 /// <summary>Content of the tray menu, built fresh (current language) each time it opens.</summary>
-public sealed record TrayMenu(string Title, IReadOnlyList<TrayMenuEntry> Entries);
+/// <param name="Title">App name shown in the header.</param>
+/// <param name="Entries">The links below the header.</param>
+/// <param name="OpenCommand">The header itself is a link: it opens the app window.</param>
+/// <param name="OpenHint">Tooltip and accessible name of the header link.</param>
+public sealed record TrayMenu(string Title, IReadOnlyList<TrayMenuEntry> Entries, ICommand? OpenCommand = null, string? OpenHint = null);
 
 /// <summary>
 /// Notification-area icon. Left click opens the app; right click opens a menu drawn by the app itself — not the
@@ -77,18 +81,14 @@ public sealed class TrayController : IDisposable
     /// <summary>The menu as it would open now (current language).</summary>
     public TrayMenu BuildMenu()
     {
-        var entries = new List<TrayMenuEntry>
-        {
-            new(_localization["Tray.Open"], null, false, Run(() => _showPage?.Invoke(null)), IsBold: true),
-            TrayMenuEntry.Separator,
-        };
+        var entries = new List<TrayMenuEntry>();
         foreach (var (key, icon) in Pages)
             entries.Add(new(_localization[$"Nav.{key}"], StreamGeometry.Parse(icon), IconData.IsFilled(icon), Run(() => _showPage?.Invoke(key))));
         entries.Add(TrayMenuEntry.Separator);
         entries.Add(new(_localization["Nav.Settings"], StreamGeometry.Parse(IconData.Settings), IconData.IsFilled(IconData.Settings), Run(() => _showPage?.Invoke("Settings"))));
         entries.Add(TrayMenuEntry.Separator);
         entries.Add(new(_localization["Tray.Exit"], null, false, Run(() => _exit?.Invoke())));
-        return new TrayMenu(_localization["App.Title"], entries);
+        return new TrayMenu(_localization["App.Title"], entries, Run(() => _showPage?.Invoke(null)), _localization["Tray.Open"]);
     }
 
     private RelayCommand Run(Action action) => new(() =>

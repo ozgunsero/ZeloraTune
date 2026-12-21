@@ -1,7 +1,13 @@
 // Copyright 2026 Sero Yazılım
 // SPDX-License-Identifier: Apache-2.0
 
+using Avalonia;
+using Avalonia.Animation;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+
+using Avalonia.Media.Transformation;
+using Avalonia.VisualTree;
 using Microsoft.Extensions.DependencyInjection;
 using ZeloraTune.App.ViewModels.Performance;
 using ZeloraTune.Core.Common;
@@ -79,6 +85,26 @@ public class StartupSortTests
         await ShellTests.WaitUntilAsync(app, () => startup.Changes.Count == 1, TimeSpan.FromSeconds(5));
 
         Assert.Equal(before, page.VisibleEntries.Select(e => e.Name));
+    }
+
+    [AvaloniaFact]
+    public async Task Cards_have_square_corners_and_lift_on_hover()
+    {
+        await using var app = await ShellFixture.StartAsync("tr-TR", configure: s => s.AddSingleton<IPlatformStartupManager>(new FakeStartup()));
+        app.Shell.Navigate("Performance");
+        ShellFixture.Pump();
+        var card = app.Window.GetVisualDescendants().OfType<Border>().First(b => b.Classes.Contains("card") && b.IsVisible);
+
+        Assert.Equal(new CornerRadius(0), card.CornerRadius);
+        Assert.Contains(card.Transitions!, t => t is TransformOperationsTransition);
+        Assert.True(card.BoxShadow.Count == 1, "rest shadow: " + card.BoxShadow);
+
+        // The lift animates (transitions checked above); measure the end state without the animation clock.
+        card.Transitions = null;
+        ((IPseudoClasses)card.Classes).Add(":pointerover");
+        ShellFixture.Pump();
+        Assert.True(card.RenderTransform is TransformOperations t && t.Value.M32 <= -2.99, "lift: " + card.RenderTransform);
+        Assert.True(card.BoxShadow.Count == 1 && card.BoxShadow[0].Color.A > 0, "hover shadow: " + card.BoxShadow);
     }
 
     private sealed class FakeStartup : IPlatformStartupManager
