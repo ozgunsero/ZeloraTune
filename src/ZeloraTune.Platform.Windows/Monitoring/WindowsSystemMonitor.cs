@@ -10,7 +10,8 @@ namespace ZeloraTune.Platform.Windows.Monitoring;
 
 /// <summary>
 /// CPU from <c>GetSystemTimes</c> deltas, RAM from <c>GlobalMemoryStatusEx</c>, capacity from <see cref="DriveInfo"/>,
-/// and per-volume active time from the PDH counter <c>\LogicalDisk(X:)\% Idle Time</c>.
+/// per-volume active time from the PDH counter <c>\LogicalDisk(X:)\% Idle Time</c>, and GPU load from
+/// <c>\GPU Engine(*)\Utilization Percentage</c> (<see cref="GpuSampler"/>).
 /// Cheap enough to sample every 250 ms.
 /// </summary>
 public sealed class WindowsSystemMonitor(TimeProvider timeProvider) : IPlatformSystemMonitor
@@ -23,6 +24,7 @@ public sealed class WindowsSystemMonitor(TimeProvider timeProvider) : IPlatformS
 
         var cpu = new CpuSampler();
         using var disks = new DiskActivitySampler();
+        using var gpu = new GpuSampler();
         cpu.Sample();
         disks.Sample(FixedVolumes());
 
@@ -32,14 +34,14 @@ public sealed class WindowsSystemMonitor(TimeProvider timeProvider) : IPlatformS
         using var timer = new PeriodicTimer(interval, timeProvider);
         while (true)
         {
-            yield return TakeSnapshot(cpu, disks);
+            yield return TakeSnapshot(cpu, disks, gpu);
 
             if (!await TickAsync(timer, cancellationToken).ConfigureAwait(false))
                 yield break;
         }
     }
 
-    private SystemSnapshot TakeSnapshot(CpuSampler cpu, DiskActivitySampler disks)
+    private SystemSnapshot TakeSnapshot(CpuSampler cpu, DiskActivitySampler disks, GpuSampler gpu)
     {
         var memory = NativeMethods.MemoryStatusEx.Create();
         long total = 0, used = 0;
@@ -68,7 +70,7 @@ public sealed class WindowsSystemMonitor(TimeProvider timeProvider) : IPlatformS
             }
         }
 
-        return new SystemSnapshot(timeProvider.GetUtcNow(), cpu.Sample(), total, used, usage);
+        return new SystemSnapshot(timeProvider.GetUtcNow(), cpu.Sample(), total, used, usage) { GpuPercent = gpu.Sample() };
     }
 
     private static List<DriveInfo> FixedVolumes()

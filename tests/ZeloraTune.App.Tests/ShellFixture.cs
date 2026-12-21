@@ -132,7 +132,8 @@ internal sealed class ShellFixture : IAsyncDisposable
                 [
                     new VolumeUsage(system, 1000L << 30, 412L << 30, 7),
                     new VolumeUsage(@"D:\", 2000L << 30, 1550L << 30, 1),
-                ]));
+                ])
+            { GpuPercent = 76 + 8 * Math.Sin(i / 5.0) });
         }
 
         Pump();

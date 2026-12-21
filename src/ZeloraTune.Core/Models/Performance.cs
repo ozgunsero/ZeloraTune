@@ -58,6 +58,9 @@ public sealed record SystemSnapshot(
     IReadOnlyList<VolumeUsage> Volumes)
 {
     public double MemoryUsedFraction => MemoryTotalBytes > 0 ? (double)MemoryUsedBytes / MemoryTotalBytes : 0;
+
+    /// <summary>GPU load 0–100 (busiest engine), or <c>null</c> when the platform cannot read it.</summary>
+    public double? GpuPercent { get; init; }
 }
 
 public sealed record VolumeUsage(string RootPath, long TotalBytes, long FreeBytes, double? ActiveTimePercent);

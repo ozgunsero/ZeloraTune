@@ -99,17 +99,18 @@
     <GradientStop Color="#001DD0FA" Offset="1" />
   </RadialGradientBrush>
 
-  <LinearGradientBrush x:Key="CpuGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#0373FD" Offset="0" />
-    <GradientStop Color="#1DD0FA" Offset="1" />
+  <!-- Level colors of the CPU, memory and disk gauges; the same in every theme. -->
+  <LinearGradientBrush x:Key="GaugeGoodBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#16A34A" Offset="0" />
+    <GradientStop Color="#34D399" Offset="1" />
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="MemoryGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#6D3FE0" Offset="0" />
-    <GradientStop Color="#B08CFF" Offset="1" />
+  <LinearGradientBrush x:Key="GaugeFairBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#EAB308" Offset="0" />
+    <GradientStop Color="#FDE047" Offset="1" />
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="DiskGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#0FB487" Offset="0" />
-    <GradientStop Color="#1AF5AC" Offset="1" />
+  <LinearGradientBrush x:Key="GaugePoorBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#DC2626" Offset="0" />
+    <GradientStop Color="#F87171" Offset="1" />
   </LinearGradientBrush>
 
   <SolidColorBrush x:Key="CpuLineBrush" Color="#1DD0FA" />

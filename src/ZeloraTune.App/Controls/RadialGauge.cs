@@ -28,9 +28,53 @@ public sealed class RadialGauge : Control
     public static readonly StyledProperty<IBrush?> ValueBrushProperty =
         AvaloniaProperty.Register<RadialGauge, IBrush?>(nameof(ValueBrush));
 
+    /// <summary>From this value on the gauge reads <c>:fair</c> (below it, <c>:good</c>).</summary>
+    public static readonly StyledProperty<double> FairThresholdProperty =
+        AvaloniaProperty.Register<RadialGauge, double>(nameof(FairThreshold), 70);
+
+    /// <summary>From this value on the gauge reads <c>:poor</c>.</summary>
+    public static readonly StyledProperty<double> PoorThresholdProperty =
+        AvaloniaProperty.Register<RadialGauge, double>(nameof(PoorThreshold), 90);
+
     static RadialGauge()
     {
         AffectsRender<RadialGauge>(ValueProperty, StrokeThicknessProperty, TrackBrushProperty, ValueBrushProperty);
+    }
+
+    public RadialGauge() => UpdateLevel();
+
+    public double FairThreshold
+    {
+        get => GetValue(FairThresholdProperty);
+        set => SetValue(FairThresholdProperty, value);
+    }
+
+    public double PoorThreshold
+    {
+        get => GetValue(PoorThresholdProperty);
+        set => SetValue(PoorThresholdProperty, value);
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == ValueProperty || change.Property == FairThresholdProperty || change.Property == PoorThresholdProperty)
+            UpdateLevel();
+    }
+
+    /// <summary>
+    /// <c>:good</c>, <c>:fair</c> or <c>:poor</c> by <see cref="Value"/>, so a style can color the arc by level
+    /// (the Dashboard's CPU, memory and disk gauges: green, yellow, red).
+    /// </summary>
+    private void UpdateLevel()
+    {
+        // The label shows a whole percent: judge the level by that same number, so "70 %" is never green.
+        var value = Math.Round(Value, MidpointRounding.AwayFromZero);
+        var poor = value >= PoorThreshold;
+        var fair = !poor && value >= FairThreshold;
+        PseudoClasses.Set(":poor", poor);
+        PseudoClasses.Set(":fair", fair);
+        PseudoClasses.Set(":good", !poor && !fair);
     }
 
     /// <summary>0–100.</summary>

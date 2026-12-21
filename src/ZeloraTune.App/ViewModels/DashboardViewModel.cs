@@ -29,6 +29,7 @@ public sealed partial class DashboardViewModel : LocalizedViewModelBase, IActiva
     private readonly ICleanupHistory _history;
     private readonly IUiDispatcher _dispatcher;
     private readonly Queue<double> _cpuHistory = new(HistoryLength);
+    private readonly Queue<double> _gpuHistory = new(HistoryLength);
     private readonly Queue<double> _memoryHistory = new(HistoryLength);
     private readonly string _systemRoot = Path.GetPathRoot(Environment.SystemDirectory) ?? @"C:\";
     private CancellationTokenSource? _sampling;
@@ -92,6 +93,16 @@ public sealed partial class DashboardViewModel : LocalizedViewModelBase, IActiva
     public partial double DiskPercent { get; set; }
 
     [ObservableProperty]
+    public partial double GpuPercent { get; set; }
+
+    /// <summary>False when the platform reports no GPU load (no GPU counters).</summary>
+    [ObservableProperty]
+    public partial bool HasGpuUsage { get; set; }
+
+    [ObservableProperty]
+    public partial IReadOnlyList<double> GpuHistory { get; set; } = [];
+
+    [ObservableProperty]
     public partial IReadOnlyList<double> CpuHistory { get; set; } = [];
 
     [ObservableProperty]
@@ -115,6 +126,13 @@ public sealed partial class DashboardViewModel : LocalizedViewModelBase, IActiva
     public string MemoryText => Percent(MemoryPercent);
 
     public string DiskText => Percent(DiskPercent);
+
+    public string GpuText => HasGpuUsage ? Percent(GpuPercent) : "–";
+
+    /// <summary>The first graphics adapter's name once hardware info is in, or why there is no reading.</summary>
+    public string GpuDetail => !HasGpuUsage && HasData
+        ? T("Dashboard.GpuUnavailable")
+        : _hardware is { Gpus.Count: > 0 } h ? h.Gpus[0].Name : string.Empty;
 
     public string MemoryDetail => _last is null
         ? string.Empty
@@ -188,7 +206,12 @@ public sealed partial class DashboardViewModel : LocalizedViewModelBase, IActiva
         var system = snapshot.Volumes.FirstOrDefault(IsSystemVolume);
         DiskPercent = system is null || system.TotalBytes == 0 ? 0 : Math.Round(100d * (system.TotalBytes - system.FreeBytes) / system.TotalBytes, 1);
 
+        HasGpuUsage = snapshot.GpuPercent is not null;
+        GpuPercent = Math.Round(snapshot.GpuPercent ?? 0, 1);
+
         CpuHistory = Push(_cpuHistory, CpuPercent);
+        if (HasGpuUsage)
+            GpuHistory = Push(_gpuHistory, GpuPercent);
         MemoryHistory = Push(_memoryHistory, MemoryPercent);
         SyncVolumes(snapshot.Volumes);
         HasData = true;
@@ -236,6 +259,8 @@ public sealed partial class DashboardViewModel : LocalizedViewModelBase, IActiva
         OnPropertyChanged(nameof(DiskText));
         OnPropertyChanged(nameof(MemoryDetail));
         OnPropertyChanged(nameof(DiskDetail));
+        OnPropertyChanged(nameof(GpuText));
+        OnPropertyChanged(nameof(GpuDetail));
     }
 
     private async Task LoadLastCleanupAsync()

@@ -13,6 +13,7 @@ internal static partial class NativeMethods
 
     public const uint PdhFmtDouble = 0x00000200;
     public const uint PdhFmtNoCap100 = 0x00008000;
+    public const uint PdhFmtNoScale = 0x00001000;
     public const uint ErrorSuccess = 0;
 
     /// <summary>Times are FILETIME values (100 ns units). Kernel time includes idle time.</summary>
@@ -39,6 +40,15 @@ internal static partial class NativeMethods
 
     [LibraryImport(Pdh)]
     public static partial uint PdhCloseQuery(nint query);
+
+    public const uint PdhMoreData = 0x800007D2;
+
+    /// <summary>
+    /// Every instance of a wildcard counter. <paramref name="itemBuffer"/> receives <c>PDH_FMT_COUNTERVALUE_ITEM_W</c>
+    /// entries (name pointer, then a <see cref="PdhFmtCounterValue"/>); call once with 0 to learn the size.
+    /// </summary>
+    [LibraryImport(Pdh, EntryPoint = "PdhGetFormattedCounterArrayW")]
+    public static partial uint PdhGetFormattedCounterArray(nint counter, uint format, ref uint bufferSize, out uint itemCount, nint itemBuffer);
 
     [StructLayout(LayoutKind.Sequential)]
     public struct MemoryStatusEx

@@ -25,18 +25,6 @@
     <GradientStop Color="#10B981" Offset="0" />
     <GradientStop Color="#F59E0B" Offset="1" />
   </LinearGradientBrush>
-  <LinearGradientBrush x:Key="CpuGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#059669" Offset="0" />
-    <GradientStop Color="#34D399" Offset="1" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="MemoryGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#D97706" Offset="0" />
-    <GradientStop Color="#FBBF24" Offset="1" />
-  </LinearGradientBrush>
-  <LinearGradientBrush x:Key="DiskGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
-    <GradientStop Color="#4D7C0F" Offset="0" />
-    <GradientStop Color="#A3E635" Offset="1" />
-  </LinearGradientBrush>
   <LinearGradientBrush x:Key="CpuFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
     <GradientStop Color="#5534D399" Offset="0" />
     <GradientStop Color="#0034D399" Offset="1" />

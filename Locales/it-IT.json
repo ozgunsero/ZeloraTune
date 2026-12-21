@@ -89,6 +89,8 @@
     "Cpu": "CPU",
     "Memory": "Memoria",
     "Disk": "Disco",
+    "Gpu": "GPU",
+    "GpuUnavailable": "Utilizzo non disponibile",
     "HealthScore": "Indice di salute",
     "QuickScan": "Analisi rapida",
     "BoostNow": "Accelera ora",

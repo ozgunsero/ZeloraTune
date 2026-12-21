@@ -52,7 +52,6 @@ public static class SystemPalette
 
         // Accent surfaces carry white text: both stops keep at least 4.5:1 against white.
         d["AccentGradientBrush"] = Gradient(new RelativePoint(0, 0, RelativeUnit.Relative), new RelativePoint(1, 1, RelativeUnit.Relative), a.OnWhite, a.OnWhiteDeep);
-        d["CpuGaugeBrush"] = Gradient(new RelativePoint(0, 1, RelativeUnit.Relative), new RelativePoint(1, 0, RelativeUnit.Relative), a.Dark, a.Light);
         Brush("CpuLineBrush", dark ? a.Light : a.Base);
         d["CpuFillBrush"] = Gradient(new RelativePoint(0.5, 0, RelativeUnit.Relative), new RelativePoint(0.5, 1, RelativeUnit.Relative),
             WithAlpha(dark ? a.Light : a.Base, 0x55), WithAlpha(dark ? a.Light : a.Base, 0x00));

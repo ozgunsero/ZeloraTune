@@ -328,6 +328,16 @@
     <Setter Property="TrackBrush" Value="{DynamicResource GaugeTrackBrush}" />
     <Setter Property="StrokeThickness" Value="12" />
   </Style>
+  <!-- Load gauges (CPU, memory, disk): the arc's color tells the level, not the theme. -->
+  <Style Selector="controls|RadialGauge.level:good">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugeGoodBrush}" />
+  </Style>
+  <Style Selector="controls|RadialGauge.level:fair">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugeFairBrush}" />
+  </Style>
+  <Style Selector="controls|RadialGauge.level:poor">
+    <Setter Property="ValueBrush" Value="{StaticResource GaugePoorBrush}" />
+  </Style>
 
   <!-- Motion: only when the root carries the "motion" class (Settings → Animations). -->
   <Style Selector=".motion controls|RadialGauge">

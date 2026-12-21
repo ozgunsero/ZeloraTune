@@ -89,6 +89,8 @@
     "Cpu": "CPU",
     "Memory": "Arbeitsspeicher",
     "Disk": "Datenträger",
+    "Gpu": "GPU",
+    "GpuUnavailable": "Auslastung nicht verfügbar",
     "HealthScore": "Zustandswert",
     "QuickScan": "Schnellscan",
     "BoostNow": "Jetzt beschleunigen",

@@ -89,6 +89,8 @@
     "Cpu": "İşlemci",
     "Memory": "Bellek",
     "Disk": "Disk",
+    "Gpu": "GPU",
+    "GpuUnavailable": "Kullanım okunamadı",
     "HealthScore": "Sağlık puanı",
     "QuickScan": "Hızlı tarama",
     "BoostNow": "Şimdi hızlandır",

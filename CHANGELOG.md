@@ -2,6 +2,20 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.4] - 2026-12-22
+
+### Added
+
+- **GPU gauge.** The Dashboard shows the graphics card's load next to CPU, memory and disk, with its name and a
+  history line. The load is the busiest GPU engine, the way Task Manager reports it; when Windows exposes no GPU
+  counters the gauge says so.
+
+### Changed
+
+- **Gauges show the level by color.** The CPU, memory, disk and GPU gauges are green when the load is fine, yellow
+  when it gets high and red when it is critical, in every theme: CPU, memory and GPU turn yellow from 70 % and disk
+  from 80 %, and all of them turn red from 90 %. The system health score keeps the theme's accent.
+
 ## [2.0.0.3] - 2026-12-22
 
 ### Changed

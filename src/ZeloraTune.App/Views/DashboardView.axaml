@@ -78,14 +78,14 @@
         </Grid>
       </Border>
 
-      <!-- Live metrics: secondary, one compact row (CPU · memory · disk · boot). -->
-      <UniformGrid Columns="4" ColumnSpacing="16">
+      <!-- Live metrics: secondary, one compact row (CPU · memory · disk · GPU · boot). -->
+      <UniformGrid Columns="5" ColumnSpacing="16">
         <!-- CPU -->
         <Border Classes="card">
           <Grid RowDefinitions="Auto,Auto,Auto,Auto">
             <TextBlock Classes="label" Text="{l:Loc Dashboard.Cpu}" />
             <Panel Grid.Row="1" Width="128" Height="128" Margin="0,10">
-              <controls:RadialGauge Value="{Binding CpuPercent}" ValueBrush="{DynamicResource CpuGaugeBrush}" />
+              <controls:RadialGauge Classes="level" Value="{Binding CpuPercent}" />
               <TextBlock Classes="metric" Text="{Binding CpuText}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
             <TextBlock Grid.Row="2" Classes="muted" Text="{Binding CpuDetail}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
@@ -100,7 +100,7 @@
           <Grid RowDefinitions="Auto,Auto,Auto,Auto">
             <TextBlock Classes="label" Text="{l:Loc Dashboard.Memory}" />
             <Panel Grid.Row="1" Width="128" Height="128" Margin="0,10">
-              <controls:RadialGauge Value="{Binding MemoryPercent}" ValueBrush="{DynamicResource MemoryGaugeBrush}" />
+              <controls:RadialGauge Classes="level" Value="{Binding MemoryPercent}" />
               <TextBlock Classes="metric" Text="{Binding MemoryText}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
             <TextBlock Grid.Row="2" Classes="muted" Text="{Binding MemoryDetail}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
@@ -115,10 +115,25 @@
           <Grid RowDefinitions="Auto,Auto,Auto,*">
             <TextBlock Classes="label" Text="{l:Loc Dashboard.Disk}" />
             <Panel Grid.Row="1" Width="128" Height="128" Margin="0,10">
-              <controls:RadialGauge Value="{Binding DiskPercent}" ValueBrush="{DynamicResource DiskGaugeBrush}" />
+              <controls:RadialGauge Classes="level" Value="{Binding DiskPercent}" FairThreshold="80" />
               <TextBlock Classes="metric" Text="{Binding DiskText}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
             </Panel>
             <TextBlock Grid.Row="2" Classes="muted" Text="{Binding DiskDetail}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+          </Grid>
+        </Border>
+
+        <!-- GPU -->
+        <Border Classes="card">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+            <TextBlock Classes="label" Text="{l:Loc Dashboard.Gpu}" />
+            <Panel Grid.Row="1" Width="128" Height="128" Margin="0,10">
+              <controls:RadialGauge Classes="level" Value="{Binding GpuPercent}" />
+              <TextBlock Classes="metric" Text="{Binding GpuText}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding GpuDetail}" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <controls:Sparkline Grid.Row="3" Height="36" Margin="0,12,0,0" Values="{Binding GpuHistory}" IsVisible="{Binding HasGpuUsage}"
+                                Capacity="{x:Static vm:DashboardViewModel.HistoryLength}"
+                                Stroke="{DynamicResource CpuLineBrush}" Fill="{DynamicResource CpuFillBrush}" />
           </Grid>
         </Border>
 

@@ -341,6 +341,7 @@ public sealed partial class DashboardViewModel
     private void SyncHardware()
     {
         var h = _hardware!;
+        OnPropertyChanged(nameof(GpuDetail));
         HardwareRows.Clear();
         if (string.Join(' ', new[] { h.Manufacturer, h.Model }.Where(x => x is not null)) is { Length: > 0 } device)
             HardwareRows.Add(new InfoRowViewModel("Dashboard.Hardware.Device", Localization, new LocalizedMessage("Dashboard.Hardware.Plain", device)));
