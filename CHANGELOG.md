@@ -2,6 +2,18 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.7.0.4] - 2026-12-21
+
+### Changed
+
+- **Updating closes and reopens the running app.** The setup screen ("Update"), a silent `--install` and the in-app
+  GitHub update now close every running copy of the installed app: the window, the tray icon, copies in other users'
+  sessions and a running scheduled cleanup. Each copy is first asked to exit the way the tray's "Exit" does, so game or
+  work mode restores the services it stopped and unsaved settings are written. A copy still running after 30 seconds
+  is ended. The new version opens when the update is done. Before, the setup screen asked you to close the app yourself,
+  and an in-app update failed silently while another copy was open. The exit request is specific to the installed
+  executable's path, so a portable copy elsewhere is left alone. Only administrators can send it.
+
 ## [1.7.0.3] - 2026-12-21
 
 ### Security

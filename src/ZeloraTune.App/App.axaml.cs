@@ -95,7 +95,13 @@ public partial class App : Application
             // A quiet look for a newer GitHub release shortly after start (asks before installing anything).
             _ = services.GetRequiredService<SettingsViewModel>().CheckForUpdatesInBackgroundAsync(TimeSpan.FromSeconds(20));
             if (s_instance is not null)
+            {
                 s_instance.ActivationRequested += (_, _) => Dispatcher.UIThread.Post(() => ShowPage(null));
+#if !ZELORA_LINUX
+                // An installer is updating this copy: exit cleanly (services restored, settings saved).
+                s_instance.ExitRequested += (_, _) => Dispatcher.UIThread.Post(Exit);
+#endif
+            }
 
             if (!s_startHidden || !services.GetRequiredService<TrayController>().CanHide)
                 ShowPage(null);

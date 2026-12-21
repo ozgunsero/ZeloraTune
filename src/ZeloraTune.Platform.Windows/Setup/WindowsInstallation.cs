@@ -144,7 +144,8 @@ public sealed partial class WindowsInstallation(
         var desktopShortcut = options.DesktopShortcut;
         if (string.Equals(ExecutablePath, target, StringComparison.OrdinalIgnoreCase))
             return target;
-        if (IsRunning(target))
+        // Running copies (window, tray, other sessions, a scheduled cleanup) are asked to exit, then ended.
+        if (!RunningCopies.Close(target))
             throw new InvalidOperationException("The installed copy is running.");
 
         // Program Files already lets only administrators write. Any other folder gets the same protection, the
@@ -309,27 +310,6 @@ public sealed partial class WindowsInstallation(
             CreateNoWindow = true,
             WorkingDirectory = Environment.SystemDirectory,
         })?.Dispose();
-    }
-
-    private static bool IsRunning(string executable)
-    {
-        foreach (var process in Process.GetProcessesByName(Path.GetFileNameWithoutExtension(executable)))
-        {
-            using (process)
-            {
-                try
-                {
-                    if (process.Id != Environment.ProcessId &&
-                        string.Equals(process.MainModule?.FileName, executable, StringComparison.OrdinalIgnoreCase))
-                        return true;
-                }
-                catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
-                {
-                }
-            }
-        }
-
-        return false;
     }
 
     private static RegistryKey? OpenUninstallKey(bool writable) => Registry.LocalMachine.OpenSubKey(UninstallKey, writable);

@@ -193,13 +193,19 @@ internal static partial class Program
         return 0;
     }
 
-    /// <summary>Silent install for scripted deployment: <c>ZeloraTune.exe --install [--install-dir=…] [--desktop-shortcut]</c>.</summary>
+    /// <summary>
+    /// Silent install for scripted deployment: <c>ZeloraTune.exe --install [--install-dir=…] [--desktop-shortcut]</c>.
+    /// A running installed copy is closed first and, when it was open in this session (or with <c>--launch</c>), the
+    /// new version is started afterwards.
+    /// </summary>
     private static int RunInstall(bool desktopShortcut, string? directory, bool launch = false)
     {
         using var services = BuildServices(InstallationMode.Installed);
         try
         {
             var installation = services.GetRequiredService<IPlatformInstallation>();
+            // A copy open in this session is closed by the install (see RunningCopies) and opened again afterwards.
+            launch |= installation.FindInstalled() is { } existing && RunningCopies.AnyRunningInThisSession(existing.ExecutablePath);
             var installed = installation.InstallAsync(new InstallOptions(directory ?? installation.DefaultInstallDirectory, desktopShortcut)).GetAwaiter().GetResult();
             if (launch)
                 Process.Start(new ProcessStartInfo(installed) { UseShellExecute = false, WorkingDirectory = Path.GetDirectoryName(installed) })?.Dispose();
