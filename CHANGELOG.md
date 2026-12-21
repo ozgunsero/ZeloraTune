@@ -2,6 +2,17 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.3] - 2026-12-22
+
+### Changed
+
+- **Clearer Dashboard.** System health is the one featured panel at the top, full width, with a larger score and its
+  suggestions. CPU, memory, disk and start-up/uptime sit below it in one compact row, and the reference panels
+  (drives, disk health, temperatures, network, cleanup summary, hardware, security) follow under "System details".
+- **Calmer window background.** The colored glows behind the window are gone; the theme's colors stay in the accent.
+- **Borderless cards.** Cards no longer have an outline; they stand apart from the window by their surface tone and a
+  soft shadow.
+
 ## [2.0.0.2] - 2026-12-21
 
 ### Added

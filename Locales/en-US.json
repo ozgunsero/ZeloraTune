@@ -84,6 +84,7 @@
     }
   },
   "Dashboard": {
+    "Details": "System details",
     "Title": "System Health",
     "Cpu": "CPU",
     "Memory": "Memory",

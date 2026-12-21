@@ -11,7 +11,7 @@
       <SolidColorBrush x:Key="WindowSolidBrush" Color="#0A0D1E" />
       <SolidColorBrush x:Key="WindowGlassBrush" Color="#B30A0D1E" />
       <SolidColorBrush x:Key="SidebarBrush" Color="#0AFFFFFF" />
-      <SolidColorBrush x:Key="CardBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="CardBrush" Color="#14FFFFFF" />
       <SolidColorBrush x:Key="CardBorderBrush" Color="#1AFFFFFF" />
       <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#12162B" />
       <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#0C0F21" />
@@ -34,7 +34,7 @@
       <SolidColorBrush x:Key="WindowSolidBrush" Color="#F4F4FB" />
       <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3F4F4FB" />
       <SolidColorBrush x:Key="SidebarBrush" Color="#80FFFFFF" />
-      <SolidColorBrush x:Key="CardBrush" Color="#B8FFFFFF" />
+      <SolidColorBrush x:Key="CardBrush" Color="#FFFFFFFF" />
       <SolidColorBrush x:Key="CardBorderBrush" Color="#14150F3A" />
       <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#FFFFFF" />
       <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#F6F5FC" />

@@ -84,6 +84,7 @@
     }
   },
   "Dashboard": {
+    "Details": "Systemdetails",
     "Title": "Systemzustand",
     "Cpu": "CPU",
     "Memory": "Arbeitsspeicher",

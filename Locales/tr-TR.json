@@ -84,6 +84,7 @@
     }
   },
   "Dashboard": {
+    "Details": "Sistem ayrıntıları",
     "Title": "Sistem Sağlığı",
     "Cpu": "İşlemci",
     "Memory": "Bellek",

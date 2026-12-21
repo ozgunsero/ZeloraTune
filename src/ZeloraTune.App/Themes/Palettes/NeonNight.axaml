@@ -5,7 +5,7 @@
   <SolidColorBrush x:Key="WindowSolidBrush" Color="#120B1F" />
   <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3120B1F" />
   <SolidColorBrush x:Key="SidebarBrush" Color="#0CFFFFFF" />
-  <SolidColorBrush x:Key="CardBrush" Color="#12FFFFFF" />
+  <SolidColorBrush x:Key="CardBrush" Color="#17FFFFFF" />
   <SolidColorBrush x:Key="CardBorderBrush" Color="#22FFFFFF" />
   <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#1B1230" />
   <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#0D0817" />

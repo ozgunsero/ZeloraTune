@@ -84,6 +84,7 @@
     }
   },
   "Dashboard": {
+    "Details": "Dettagli di sistema",
     "Title": "Stato del sistema",
     "Cpu": "CPU",
     "Memory": "Memoria",
