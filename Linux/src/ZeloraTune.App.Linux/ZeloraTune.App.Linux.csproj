@@ -1,0 +1,105 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The Linux desktop app. The UI (views, view models, controls, themes, assets) is the very same source as the
+    Windows app in src/ZeloraTune.App, compiled here against plain net10.0 with ZELORA_LINUX defined. Only the
+    OS-bound host files are replaced by the Linux versions in this folder: Program, composition root, start-up
+    security, embedded content, tray icon (StatusNotifierItem over D-Bus), single-instance guard and shell integration.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ZeloraTune.App</RootNamespace>
+    <!-- avares://ZeloraTune/… resource URIs and the window class (StartupWMClass) depend on this name. -->
+    <AssemblyName>ZeloraTune</AssemblyName>
+    <DefineConstants>$(DefineConstants);ZELORA_LINUX</DefineConstants>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Same rationale as the Windows app: UI code resumes on the UI thread; XAML types are public. -->
+    <NoWarn>$(NoWarn);CA2007;CA1515</NoWarn>
+    <AppSource>$(MSBuildThisFileDirectory)..\..\..\src\ZeloraTune.App\</AppSource>
+    <RepoRoot>$(MSBuildThisFileDirectory)..\..\..\</RepoRoot>
+  </PropertyGroup>
+
+  <!-- Packages (tar.gz, .deb, .rpm, PKGBUILD) ship a self-contained, multi-file folder (/usr/lib/zeloratune). -->
+  <PropertyGroup Condition="'$(InstallLayout)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- The portable download is one executable. -->
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <Target Name="RemoveSymbolsFromRelease" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishSingleFile)' == 'true' Or '$(InstallLayout)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml'" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="AddContentToInstallLayout" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(InstallLayout)' == 'true'">
+    <ItemGroup>
+      <_InstallLocale Include="$(RepoRoot)Locales\*.json" />
+      <_InstallLinuxLocale Include="$(MSBuildThisFileDirectory)..\..\Locales\*.json" />
+      <_InstallLicense Include="$(RepoRoot)LICENSE;$(RepoRoot)NOTICE;$(RepoRoot)THIRD-PARTY-NOTICES.txt" />
+      <ResolvedFileToPublish Include="@(_InstallLocale->'%(FullPath)')" RelativePath="Locales/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(_InstallLinuxLocale->'%(FullPath)')" RelativePath="Locales.Linux/%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(_InstallLicense->'%(FullPath)')" RelativePath="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Shared UI source. -->
+  <ItemGroup>
+    <Compile Include="$(AppSource)**\*.cs"
+             Exclude="$(AppSource)obj\**;$(AppSource)bin\**;$(AppSource)Program.cs;$(AppSource)Composition\AppServices.cs;$(AppSource)Hosting\SecureStartup.cs;$(AppSource)Hosting\AppContent.cs;$(AppSource)Hosting\TrayController.cs;$(AppSource)Hosting\SingleInstanceGuard.cs;$(AppSource)Services\ShellService.cs"
+             Link="Shared\%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaXaml Include="$(AppSource)**\*.axaml" Exclude="$(AppSource)obj\**;$(AppSource)bin\**" Link="%(RecursiveDir)%(Filename)%(Extension)" />
+    <AvaloniaResource Include="$(AppSource)Assets\**" Link="Assets\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Translations and license texts: next to the build output, and embedded for the single executable. -->
+  <ItemGroup>
+    <Content Include="$(RepoRoot)LICENSE;$(RepoRoot)NOTICE;$(RepoRoot)THIRD-PARTY-NOTICES.txt" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="$(MSBuildThisFileDirectory)..\..\Locales\*.json" Link="Locales.Linux\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="$(AppSource)Assets\logo.png" Link="zeloratune.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="$(RepoRoot)Locales\*.json" LogicalName="Content/Locales/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)..\..\Locales\*.json" LogicalName="Content/Locales.Linux/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(RepoRoot)LICENSE" LogicalName="Content/LICENSE" />
+    <EmbeddedResource Include="$(RepoRoot)NOTICE" LogicalName="Content/NOTICE" />
+    <EmbeddedResource Include="$(RepoRoot)THIRD-PARTY-NOTICES.txt" LogicalName="Content/THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(RepoRoot)src\ZeloraTune.Core\ZeloraTune.Core.csproj" />
+    <ProjectReference Include="$(RepoRoot)src\ZeloraTune.Infrastructure\ZeloraTune.Infrastructure.csproj" />
+    <ProjectReference Include="..\ZeloraTune.Platform.Linux\ZeloraTune.Platform.Linux.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.Versioning.SupportedOSPlatformAttribute">
+      <_Parameter1>linux</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

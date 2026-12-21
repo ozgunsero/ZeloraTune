@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Portable (OS-independent) implementations: localization, settings, exclusion policy. -->
+  <PropertyGroup>
+    <RootNamespace>ZeloraTune.Infrastructure</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraTune.Core\ZeloraTune.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.13" />
+    <PackageReference Include="System.IO.Hashing" Version="10.0.13" />
+    <PackageReference Include="Blake3" Version="3.0.2" />
+    <!-- Same version Avalonia ships (its native libraries come with the app): image decoding for smart cleanup. -->
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+  </ItemGroup>
+
+  <!-- Locale dictionaries ship next to the executable of every project that references this one. -->
+  <ItemGroup>
+    <Content Include="..\..\Locales\*.json" Link="Locales\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ZeloraTune.Tests" />
+  </ItemGroup>
+
+</Project>

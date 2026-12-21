@@ -1,0 +1,254 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:ZeloraTune.App.Controls">
+
+  <!-- Typography -->
+  <Style Selector="TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.h1">
+    <Setter Property="FontSize" Value="26" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.h2">
+    <Setter Property="FontSize" Value="17" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.label">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.metric">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontFeatures" Value="+tnum" />
+  </Style>
+
+  <!-- Stroke icons -->
+  <Style Selector="Path.icon">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="StrokeThickness" Value="1.7" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="Stroke" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Status dots (security rows) -->
+  <Style Selector="Ellipse.status">
+    <Setter Property="Fill" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Ellipse.status.good">
+    <Setter Property="Fill" Value="#22C55E" />
+  </Style>
+  <Style Selector="Ellipse.status.warning">
+    <Setter Property="Fill" Value="{DynamicResource WarningForegroundBrush}" />
+  </Style>
+  <Style Selector="Ellipse.status.bad">
+    <Setter Property="Fill" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+
+  <!-- Themed tray menu rows -->
+  <Style Selector="Button.tray">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="10,7" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.tray:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.tray:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+  </Style>
+
+  <!-- Theme picker tiles -->
+  <Style Selector="ListBox.themes ListBoxItem">
+    <Setter Property="Padding" Value="6" />
+    <Setter Property="CornerRadius" Value="12" />
+  </Style>
+  <Style Selector="ListBox.themes ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+
+  <!-- Filled icons (module icons): same size, painted with Fill instead of Stroke -->
+  <Style Selector="Path.icon.filled">
+    <Setter Property="Stroke" Value="{x:Null}" />
+    <Setter Property="StrokeThickness" Value="0" />
+    <Setter Property="Fill" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- Glass card -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="16" />
+    <Setter Property="Padding" Value="20" />
+  </Style>
+
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{DynamicResource BadgeBrush}" />
+    <Setter Property="CornerRadius" Value="999" />
+    <Setter Property="Padding" Value="8,2" />
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource BadgeForegroundBrush}" />
+    <Setter Property="FontSize" Value="11.5" />
+    <Setter Property="FontWeight" Value="Medium" />
+  </Style>
+
+  <!-- Risk badges -->
+  <Style Selector="Border.badge.moderate">
+    <Setter Property="Background" Value="#33F59E0B" />
+  </Style>
+  <Style Selector="Border.badge.moderate TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.badge.high">
+    <Setter Property="Background" Value="#33EF4444" />
+  </Style>
+  <Style Selector="Border.badge.high TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+  <!-- Safe (emerald) and neutral (muted) badges -->
+  <Style Selector="Border.badge.safe">
+    <Setter Property="Background" Value="#2E10B981" />
+  </Style>
+  <Style Selector="Border.badge.safe TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.badge.neutral">
+    <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+  </Style>
+  <Style Selector="Border.badge.neutral TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.warning">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource WarningForegroundBrush}" />
+  </Style>
+
+  <!-- Sidebar -->
+  <Style Selector="Border.sidebar">
+    <Setter Property="Width" Value="264" />
+    <Setter Property="Background" Value="{DynamicResource SidebarBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,1,0" />
+  </Style>
+  <Style Selector="Border.sidebar.collapsed">
+    <Setter Property="Width" Value="68" />
+  </Style>
+  <Style Selector="Border.sidebar.collapsed TextBlock.nav-label">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <Style Selector="ListBox.nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="10,4" />
+  </Style>
+  <!-- Long translations (FR/IT/DE) trim with an ellipsis; the item tooltip shows the full title. -->
+  <Style Selector="TextBlock.nav-label">
+    <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Margin" Value="0,2" />
+    <Setter Property="CornerRadius" Value="10" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavHoverBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource NavSelectedBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected Path.icon">
+    <Setter Property="Stroke" Value="{DynamicResource AccentGradientBrush}" />
+  </Style>
+  <Style Selector="ListBox.nav ListBoxItem:selected Path.icon.filled">
+    <Setter Property="Fill" Value="{DynamicResource AccentGradientBrush}" />
+  </Style>
+
+  <!-- Settings rows -->
+  <Style Selector="Grid.setting">
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+  <Style Selector="Grid.setting > TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Margin" Value="0,0,16,0" />
+  </Style>
+  <Style Selector="Grid.setting > :is(Control)">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Grid.setting ComboBox">
+    <Setter Property="MinWidth" Value="240" />
+  </Style>
+  <Style Selector="Grid.setting NumericUpDown">
+    <Setter Property="Width" Value="160" />
+  </Style>
+  <Style Selector="Separator.row">
+    <Setter Property="Margin" Value="0,6" />
+    <Setter Property="Background" Value="{DynamicResource CardBorderBrush}" />
+  </Style>
+
+  <!-- Gauges -->
+  <Style Selector="controls|RadialGauge">
+    <Setter Property="TrackBrush" Value="{DynamicResource GaugeTrackBrush}" />
+    <Setter Property="StrokeThickness" Value="12" />
+  </Style>
+
+  <!-- Motion: only when the root carries the "motion" class (Settings → Animations). -->
+  <Style Selector=".motion controls|RadialGauge">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Value" Duration="0:0:0.5" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector=".motion Border.sidebar">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Width" Duration="0:0:0.2" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector=".motion ProgressBar">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Value" Duration="0:0:0.4" Easing="CubicEaseOut" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Foreground" Value="White" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource AccentGradientBrush}" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.accent Path.icon">
+    <Setter Property="Stroke" Value="White" />
+  </Style>
+  <Style Selector="Button.accent Path.icon.filled">
+    <Setter Property="Fill" Value="White" />
+  </Style>
+</Styles>

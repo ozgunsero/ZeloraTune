@@ -1,0 +1,238 @@
+{
+  "_meta": {
+    "culture": "it-IT",
+    "displayName": "Italian",
+    "nativeName": "Italiano",
+    "rtl": false
+  },
+  "_note": "Linux overlay: loaded after Locales/it-IT.json; overrides key by key. Generated; keep keys identical in every language.",
+  "About": {
+    "InstallConfirm": "Zelora Tune with AI verrà installato per questo utente in ~/.local/share/zeloratune, aggiunto al menu delle applicazioni e verrà aperta la versione installata. Le impostazioni non vengono spostate. Continuare?"
+  },
+  "App": {
+    "AdminRequired": "Alcune operazioni richiedono i diritti di amministratore (root); verrà chiesta la password."
+  },
+  "Backups": {
+    "CreateRestorePoint": "Crea snapshot ora",
+    "Empty": "Ancora nessun backup. Qui compaiono voci di avvio, servizi e residui di programmi rimossi da Zelora Tune with AI.",
+    "ManualRestorePoint": "Zelora Tune with AI: snapshot manuale",
+    "NoRestorePoints": "Nessuno snapshot trovato.",
+    "OpenSystemRestore": "Apri lo strumento di snapshot",
+    "RestorePoints": "Snapshot di sistema",
+    "RestorePointsHint": "Timeshift o Snapper possono riportare il sistema allo stato di uno snapshot. Il ripristino si fa nella finestra dello strumento o dal menu di avvio."
+  },
+  "Dashboard": {
+    "Boot": {
+      "Unavailable": "Impossibile leggere il tempo di avvio (manca systemd-analyze)."
+    },
+    "Disks": {
+      "NoCounters": "Nessun dato S.M.A.R.T. dettagliato (UDisks2 non è attivo o l'unità non li fornisce)."
+    },
+    "Elevated": "root",
+    "NotElevated": "Utente standard (chiede la password quando serve)",
+    "Security": {
+      "Antivirus": "Protezione (AppArmor / SELinux)",
+      "RestorePoint": "Ultimo snapshot di sistema",
+      "Uac": "Richiesta privilegi (polkit / sudo)",
+      "Updates": "Aggiornamenti di sistema"
+    },
+    "Temps": {
+      "CpuMissing": "Il kernel non segnala la temperatura del processore su questa scheda madre.",
+      "None": "Questo PC non segnala temperature al kernel (hwmon). Installare lm-sensors può aiutare."
+    }
+  },
+  "Enums": {
+    "DeletionMethod": {
+      "RecycleBin": "Sposta nel cestino"
+    }
+  },
+  "Files": {
+    "RecycleAborted": "L'operazione sul cestino è stata annullata.",
+    "RecycleFailed": "Impossibile spostare nel cestino: {0}"
+  },
+  "Force": {
+    "Intro2": "• Poi vengono analizzate le cartelle di impostazioni, dati e cache (~/.config, ~/.local/share, ~/.cache, ~/.var/app, ~/snap) e le voci di avvio e di menu.",
+    "Intro3": "• Nulla viene eliminato subito: esamini ciò che è stato trovato e scegli cosa rimuovere.",
+    "ReviewSummary": "Trovate {0:N0} registrazioni, {1:N0} file e cartelle ({2}), {3:N0} servizi e voci di avvio",
+    "SafetyNote": "Tutto ciò che viene rimosso viene prima salvato (facoltativamente anche con uno snapshot di sistema); si ripristina con un clic dalla pagina Backup e ripristino."
+  },
+  "Health": {
+    "Issue": {
+      "AntivirusOff": "La protezione AppArmor/SELinux non è attiva.",
+      "AntivirusOutdated": "Le definizioni dei virus di ClamAV non sono aggiornate (freshclam).",
+      "Startup": "{0:N0} elementi si avviano all'avvio o all'accesso ({1:N0} ad alto impatto).",
+      "UacOff": "La richiesta di privilegi è disattivata (sudo non chiede la password).",
+      "UpdatesOld": "L'ultimo aggiornamento di sistema è stato installato {0:N0} giorni fa."
+    }
+  },
+  "Junk": {
+    "Category": {
+      "CargoCache": {
+        "Description": "Archivi dei crate Rust e checkout git scaricati; riscaricati quando servono.",
+        "Name": "Cache di Cargo"
+      },
+      "CoreDumps": {
+        "Description": "Dump conservati da systemd-coredump e apport (/var/lib/systemd/coredump, /var/crash).",
+        "Name": "Dump degli arresti anomali"
+      },
+      "FlatpakUnused": {
+        "Description": "Runtime ed estensioni Flatpak che nessuna app usa più.",
+        "Name": "Runtime Flatpak inutilizzati"
+      },
+      "GoCache": {
+        "Description": "Output intermedio del compilatore Go; ricreato alla prossima compilazione.",
+        "Name": "Cache di compilazione Go"
+      },
+      "Journal": {
+        "Description": "Voci del journal di systemd più vecchie di due settimane. Gli errori precedenti non saranno più consultabili.",
+        "Name": "Journal di sistema"
+      },
+      "LinuxAppLogs": {
+        "Description": "File di log più vecchi di una settimana lasciati dalle app in ~/.config e ~/.local/state.",
+        "Name": "Log delle app"
+      },
+      "LinuxCrashReports": {
+        "Description": "Rapporti di arresto raccolti da ABRT, apport e Sentry nella cartella home.",
+        "Name": "Rapporti di arresto delle app"
+      },
+      "LinuxFontCache": {
+        "Description": "La cache di fontconfig; ricreata al prossimo avvio.",
+        "Name": "Cache dei caratteri"
+      },
+      "LinuxNuGetCache": {
+        "Description": "Cache HTTP dei pacchetti .NET scaricati; riscaricati quando servono.",
+        "Name": "Cache di NuGet"
+      },
+      "LinuxThumbnails": {
+        "Description": "Anteprime del file manager (~/.cache/thumbnails); ricreate quando servono.",
+        "Name": "Cache delle miniature"
+      },
+      "LinuxTrash": {
+        "Description": "File eliminati in attesa nel cestino (tutte le unità). Non recuperabili dopo lo svuotamento.",
+        "Name": "Cestino"
+      },
+      "LinuxUserTemp": {
+        "Description": "I tuoi file in /tmp e /var/tmp lasciati da almeno un giorno.",
+        "Name": "File temporanei"
+      },
+      "OrphanPackages": {
+        "Description": "Pacchetti installati solo come dipendenze che nessun programma usa più. Controlla l'elenco prima di rimuovere.",
+        "Name": "Pacchetti non necessari"
+      },
+      "PackageCache": {
+        "Description": "Pacchetti scaricati che il gestore (apt, dnf, pacman, zypper) conserva dopo l'installazione.",
+        "Name": "Cache dei pacchetti"
+      },
+      "ShaderCache": {
+        "Description": "Shader compilati dei driver Mesa e NVIDIA; i giochi li ricompilano al primo avvio.",
+        "Name": "Cache degli shader"
+      },
+      "SnapRevisions": {
+        "Description": "Vecchie revisioni disattivate che snap conserva per il ripristino.",
+        "Name": "Vecchie revisioni snap"
+      },
+      "YarnCache": {
+        "Description": "Pacchetti JavaScript scaricati; riscaricati quando servono.",
+        "Name": "Cache di Yarn"
+      }
+    },
+    "EmptyingRecycleBin": "Svuotamento del cestino…",
+    "NeedsAdmin": "Questa categoria richiede i diritti di amministratore (root); durante la pulizia verrà chiesta la password.",
+    "RecycleBinFailed": "Impossibile svuotare completamente il cestino."
+  },
+  "Linux": {
+    "AppImageNoUninstaller": "Le AppImage non vengono installate, sono singoli file. Usa la disinstallazione forzata per rimuovere il file e la voce di menu.",
+    "AuthorizationDenied": "L'autorizzazione è stata annullata o negata; non è stato modificato nulla.",
+    "NoAuthenticationAgent": "Impossibile mostrare la richiesta della password: in questa sessione non è in esecuzione alcun agente di autenticazione polkit (ad es. WSL o una sessione senza ambiente desktop). Non è stato modificato nulla.",
+    "Cleaning": {
+      "CrashDumps": "Eliminazione dei dump degli arresti anomali…",
+      "FlatpakUnused": "Rimozione dei runtime Flatpak inutilizzati…",
+      "Journal": "Riduzione del journal di sistema…",
+      "OrphanPackages": "Rimozione dei pacchetti non necessari…",
+      "PackageCache": "Pulizia della cache dei pacchetti…",
+      "SnapRevisions": "Rimozione delle vecchie revisioni snap…",
+      "Trash": "Svuotamento del cestino…"
+    },
+    "HelperFailed": "Lo strumento di sistema non è riuscito (codice {0}).",
+    "HelperMissing": "Serve l'assistente di Zelora Tune. Installa l'app dal pacchetto della tua distribuzione (.deb, .rpm o AUR).",
+    "NoDisplay": "Zelora Tune with AI richiede una sessione grafica (X11 o Wayland). Da terminale: ZeloraTune --diagnose o --scheduled-clean.",
+    "NoSnapshotTool": "Nessuno strumento di snapshot installato. Installa Timeshift o Snapper per gli snapshot di sistema.",
+    "RemovalWouldBreakSystem": "Non rimosso: il gestore pacchetti avrebbe rimosso anche pacchetti essenziali del sistema o del desktop.",
+    "SnapshotNotConfigured": "{0} non è ancora configurato. Apri {0} una volta e completa la configurazione.",
+    "UnsupportedFileSystem": "I volumi {0} non vengono ottimizzati su Linux (solo ext4, btrfs, xfs e f2fs)."
+  },
+  "Messages": {
+    "RestorePointCreated": "Snapshot di sistema creato.",
+    "RestorePointFailed": "Impossibile creare uno snapshot di sistema: {0}"
+  },
+  "Module": {
+    "Safety": {
+      "Description": "Sfoglia gli snapshot di sistema e i backup in quarantena e ripristina con un clic tutto ciò che Zelora Tune with AI ha rimosso."
+    },
+    "Uninstaller": {
+      "Description": "Rimuovi pacchetti e app Flatpak, Snap e AppImage, insieme alle cartelle di impostazioni e cache che lasciano."
+    }
+  },
+  "Performance": {
+    "ProtectedHint": "Il desktop o la rete ha bisogno di questo servizio; non può essere disattivato qui.",
+    "ShowOsComponents": "Mostra i componenti di sistema e del desktop"
+  },
+  "Progress": {
+    "Stage": {
+      "CreatingRestorePoint": "Creazione di uno snapshot di sistema…"
+    }
+  },
+  "Safety": {
+    "RestorePointUnsupported": "Snapshot non disponibili: Timeshift o Snapper non è installato, oppure l'app non è stata installata da un pacchetto."
+  },
+  "Settings": {
+    "InstalledOnly": "Disponibile solo nella versione installata: l'app deve essere eseguita da una cartella che altri utenti non possono modificare (pacchetto o ~/.local/share).",
+    "Safety": {
+      "Quarantine": "Esegui il backup di file, voci di avvio e servizi rimossi",
+      "RestorePointForceUninstall": "Crea uno snapshot di sistema prima delle disinstallazioni forzate",
+      "RestorePointRegistry": "Crea uno snapshot di sistema prima delle modifiche rischiose (Timeshift / Snapper)"
+    },
+    "Smart": {
+      "InstallerAgeHint": "File .deb, .rpm, .AppImage, .run, .iso ed .exe in Download non aperti né modificati da questo numero di giorni.",
+      "Intro": "Questi valori stabiliscono cosa suggerisce la pulizia intelligente. Nulla viene rimosso da solo; i suggerimenti finiscono nel cestino solo dopo la conferma."
+    }
+  },
+  "Setup": {
+    "InstallDescription": "Installato per questo utente (predefinito: ~/.local/share/zeloratune) e aggiunto al menu delle applicazioni; non servono diritti root. Per un'installazione di sistema con aggiornamenti automatici usa il pacchetto della tua distribuzione (.deb, .rpm, AUR).",
+    "InstallFailed": "Impossibile completare l'installazione. Assicurati di poter scrivere nella cartella di destinazione e riprova.",
+    "InvalidPath": "Inserisci un percorso di cartella valido (ad esempio ~/.local/share/zeloratune/app).",
+    "PathIsDriveRoot": "Impossibile installare direttamente nella radice o nella home stessa; scegli una sottocartella.",
+    "PathIsSystemFolder": "Impossibile installare nelle cartelle di sistema (/usr, /etc, /var…); scegli una cartella nella tua home.",
+    "PathNotLocal": "Installabile solo su un file system Linux locale (non rete, FAT, exFAT o NTFS)."
+  },
+  "Smart": {
+    "RemoveConfirm": "{0:N0} elementi ({1}) verranno spostati nel cestino. Continuare?",
+    "RemoveHint": "Gli elementi selezionati vanno nel cestino e puoi ripristinarli in qualsiasi momento dal file manager.",
+    "Removed": "{0:N0} elementi spostati nel cestino · {1} liberati."
+  },
+  "Startup": {
+    "UntrustedDataFolder": "La cartella dati privata ({0}) appartiene a un altro utente o è scrivibile da altri. Il contenuto non è affidabile, quindi l'app non è stata avviata. Elimina la cartella e riapri l'app."
+  },
+  "Storage": {
+    "DeleteConfirm": "Spostare {0} ({1}) nel cestino?",
+    "DeleteToRecycleBin": "Sposta nel cestino",
+    "Deleted": "{0} è stato spostato nel cestino.",
+    "HotspotHint": "Queste cartelle contengono moltissimi file minuscoli. Consumano inode e rallentano le scansioni; valuta di archiviarli o pulirli.",
+    "OptimizeFailed": "Ottimizzazione non riuscita (codice {0}).",
+    "Recommendation": {
+      "UnsupportedFileSystem": "I volumi {0} non vengono ottimizzati su Linux."
+    }
+  },
+  "Uninstaller": {
+    "ConfirmMany": "Disinstallare {0:N0} programmi uno dopo l'altro? Verrà usato il gestore pacchetti; potrebbe essere chiesta la password.",
+    "ConfirmOne": "Disinstallare \"{0}\"? Verrà usato il gestore pacchetti; potrebbe essere chiesta la password.",
+    "ForceHint": "Rimuove passo passo un programma che il gestore pacchetti non riesce a rimuovere (o una AppImage): il programma e impostazioni, cache, voci di avvio e di menu lasciati vengono analizzati, poi salvati ed eliminati dopo la conferma.",
+    "Kind": {
+      "AppImage": "AppImage",
+      "Flatpak": "Flatpak",
+      "Package": "Pacchetto",
+      "Snap": "Snap"
+    },
+    "ShowSystem": "Mostra tutti i pacchetti (inclusi i componenti di sistema)"
+  }
+}

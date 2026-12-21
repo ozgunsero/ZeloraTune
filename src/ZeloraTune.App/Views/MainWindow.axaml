@@ -1,0 +1,124 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ZeloraTune.App.ViewModels"
+        xmlns:l="using:ZeloraTune.App.Localization"
+        x:Class="ZeloraTune.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Icon="/Assets/zeloratune.ico"
+        Width="1280" Height="820" MinWidth="980" MinHeight="660"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="44"
+        FlowDirection="{Binding FlowDirection}"
+        Background="Transparent">
+
+  <Panel>
+    <!-- Base layer: solid, or translucent over Mica/Acrylic (set from code-behind). -->
+    <Border x:Name="BackdropLayer" Background="{DynamicResource WindowSolidBrush}" />
+
+    <!-- Ambient brand glow. -->
+    <Panel IsHitTestVisible="False" ClipToBounds="True">
+      <Border Width="720" Height="720" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-320,-260,0">
+        <Border.Background>
+          <RadialGradientBrush>
+            <GradientStop Color="{DynamicResource GlowColorA}" Offset="0" />
+            <GradientStop Color="Transparent" Offset="1" />
+          </RadialGradientBrush>
+        </Border.Background>
+      </Border>
+      <Border Width="820" Height="820" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-200,0,0,-420">
+        <Border.Background>
+          <RadialGradientBrush>
+            <GradientStop Color="{DynamicResource GlowColorB}" Offset="0" />
+            <GradientStop Color="Transparent" Offset="1" />
+          </RadialGradientBrush>
+        </Border.Background>
+      </Border>
+    </Panel>
+
+    <Grid x:Name="Root" RowDefinitions="44,*" ColumnDefinitions="Auto,*">
+
+      <!--
+        Title bar (drag area). Windows keeps its caption buttons on the right even for RTL UIs,
+        so this row never mirrors; otherwise the title would slide under minimize/maximize/close.
+      -->
+      <Border x:Name="TitleBar" Grid.ColumnSpan="2" Background="Transparent" FlowDirection="LeftToRight">
+        <Panel>
+          <!-- Logo + app name. Avalonia's own drawn title text is hidden in code-behind so the two never overlap. -->
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="18,0" VerticalAlignment="Center" IsHitTestVisible="False">
+            <Image Source="/Assets/logo.png" Width="20" Height="20" />
+            <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </StackPanel>
+          <!-- Full screen hides the caption buttons, so offer the way back where they were (Esc and F11 work too). -->
+          <Button x:Name="ExitFullScreenButton" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0"
+                  Padding="12,5" Click="OnExitFullScreenClick" ToolTip.Tip="{l:Loc Window.ExitFullScreenHint}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Classes="icon" Data="M9,4 V9 H4 M15,4 V9 H20 M9,20 V15 H4 M15,20 V15 H20" Width="14" Height="14" />
+              <TextBlock Text="{l:Loc Window.ExitFullScreen}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+        </Panel>
+      </Border>
+
+      <!-- Sidebar -->
+      <Border Grid.Row="1" Classes="sidebar" Classes.collapsed="{Binding !IsPaneExpanded}" CornerRadius="0,16,0,0">
+        <DockPanel Margin="0,8,0,12">
+          <Button DockPanel.Dock="Top" Command="{Binding TogglePaneCommand}" Background="Transparent"
+                  Margin="14,0,0,8" Padding="10" HorizontalAlignment="Left"
+                  ToolTip.Tip="{l:Loc Nav.TogglePane}">
+            <Path Classes="icon" Data="{Binding MenuIcon}" />
+          </Button>
+
+          <ListBox DockPanel.Dock="Bottom" Classes="nav" ItemsSource="{Binding FooterItems}"
+                   SelectedItem="{Binding SelectedFooterItem}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:NavItemViewModel">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" ToolTip.Tip="{Binding Title}">
+                  <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" />
+                  <TextBlock Grid.Column="1" Classes="nav-label" Text="{Binding Title}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+
+          <ListBox Classes="nav" ItemsSource="{Binding PrimaryItems}" SelectedItem="{Binding SelectedItem}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:NavItemViewModel">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14" ToolTip.Tip="{Binding Title}">
+                  <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" />
+                  <TextBlock Grid.Column="1" Classes="nav-label" Text="{Binding Title}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Page host -->
+      <DockPanel Grid.Row="1" Grid.Column="1">
+        <!-- Shown above every page after a system-wide change that needs a restart -->
+        <Border DockPanel.Dock="Top" Classes="card restart-banner" DataContext="{Binding Restart}" x:DataType="vm:RestartBannerViewModel" IsVisible="{Binding IsVisible}"
+                Margin="28,8,28,0" Padding="16,10">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+            <Path Classes="icon" Data="{x:Static vm:IconData.Info}" Width="20" Height="20" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+              <TextBlock Text="{l:Loc Restart.Title}" FontWeight="SemiBold" />
+              <TextBlock Classes="muted" Text="{l:Loc Restart.Text}" TextWrapping="Wrap" IsVisible="{Binding IsIdle}" />
+              <TextBlock Classes="muted" Text="{Binding ReasonsText}" TextWrapping="Wrap" FontSize="12" IsVisible="{Binding IsIdle}" />
+              <TextBlock Classes="warning" Text="{Binding CountdownText}" IsVisible="{Binding IsScheduled}" />
+              <TextBlock Classes="warning" Text="{Binding StatusText}" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button Content="{l:Loc Restart.Later}" Command="{Binding LaterCommand}" IsVisible="{Binding IsIdle}" Padding="14,8" />
+              <Button Classes="accent" Content="{l:Loc Restart.Now}" Command="{Binding RestartNowCommand}" IsVisible="{Binding IsIdle}" Padding="16,8" />
+              <Button Classes="accent" Content="{l:Loc Restart.Cancel}" Command="{Binding CancelCommand}" IsVisible="{Binding IsScheduled}" Padding="16,8" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <TransitioningContentControl x:Name="PageHost" Content="{Binding CurrentPage}" />
+      </DockPanel>
+    </Grid>
+  </Panel>
+</Window>

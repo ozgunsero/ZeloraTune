@@ -1,0 +1,1919 @@
+{
+  "_meta": {
+    "culture": "tr-TR",
+    "displayName": "Turkish",
+    "nativeName": "Türkçe",
+    "rtl": false
+  },
+  "App": {
+    "Title": "Zelora Tune with AI",
+    "Tagline": "Bilgisayarınızı temizleyin, hızlandırın ve koruyun",
+    "AdminRequired": "Bazı işlemler yönetici yetkisi gerektirir.",
+    "RestartRequired": "Bu değişiklik uygulama yeniden başlatıldığında geçerli olur."
+  },
+  "Nav": {
+    "Dashboard": "Gösterge Paneli",
+    "Storage": "Depolama Optimizasyonu",
+    "Junk": "Gereksiz Dosya Temizleyici",
+    "Duplicates": "Kopya Dosya Bulucu",
+    "Performance": "Hız ve Başlangıç",
+    "Uninstaller": "Program Kaldırıcı",
+    "Safety": "Yedekler ve Geri Yükleme",
+    "Settings": "Ayarlar",
+    "TogglePane": "Gezinme panelini daralt veya genişlet",
+    "Smart": "Akıllı Ayıklama",
+    "Registry": "Kayıt Defteri Temizleyici",
+    "Debloat": "Sadeleştirme ve Gizlilik",
+    "DiskDoctor": "Disk Doktoru"
+  },
+  "Common": {
+    "Scan": "Tara",
+    "Rescan": "Yeniden tara",
+    "Clean": "Temizle",
+    "Cancel": "İptal",
+    "Apply": "Uygula",
+    "Save": "Kaydet",
+    "Reset": "Sıfırla",
+    "ResetSection": "Bu bölümü sıfırla",
+    "Add": "Ekle",
+    "Remove": "Kaldır",
+    "Browse": "Gözat…",
+    "Close": "Kapat",
+    "Yes": "Evet",
+    "No": "Hayır",
+    "Enabled": "Açık",
+    "Disabled": "Kapalı",
+    "SelectAll": "Tümünü seç",
+    "SelectNone": "Seçimi kaldır",
+    "Details": "Ayrıntılar",
+    "Restore": "Geri yükle",
+    "Delete": "Sil",
+    "Export": "Dışa aktar…",
+    "Import": "İçe aktar…",
+    "Loading": "Yükleniyor…",
+    "NoItems": "Gösterilecek öğe yok.",
+    "Total": "Toplam",
+    "Size": "Boyut",
+    "Name": "Ad",
+    "Path": "Konum",
+    "Modified": "Değiştirilme",
+    "ErrorDetail": "Hata: {0}",
+    "DurationMinutes": "{0} dk {1} sn",
+    "DurationSeconds": "{0} sn"
+  },
+  "Units": {
+    "Byte": "B",
+    "KB": "KB",
+    "MB": "MB",
+    "GB": "GB",
+    "TB": "TB",
+    "PB": "PB",
+    "EB": "EB"
+  },
+  "Plural": {
+    "Files": {
+      "zero": "Dosya yok",
+      "one": "{0:N0} dosya",
+      "other": "{0:N0} dosya"
+    },
+    "Items": {
+      "zero": "Öğe yok",
+      "one": "{0:N0} öğe",
+      "other": "{0:N0} öğe"
+    }
+  },
+  "Dashboard": {
+    "Title": "Sistem Sağlığı",
+    "Cpu": "İşlemci",
+    "Memory": "Bellek",
+    "Disk": "Disk",
+    "HealthScore": "Sağlık puanı",
+    "QuickScan": "Hızlı tarama",
+    "BoostNow": "Şimdi hızlandır",
+    "LastCleanup": "Son temizlik: {0}",
+    "NeverCleaned": "Henüz temizlik yapılmadı",
+    "ReclaimableSpace": "{0} alan kazanılabilir",
+    "MemoryUsage": "{1} belleğin {0} kadarı kullanımda",
+    "DiskFree": "{1} alanın {0} kadarı boş",
+    "Elevated": "Yönetici",
+    "NotElevated": "Standart kullanıcı",
+    "LogicalProcessors": "{0} mantıksal işlemci",
+    "DiskActive": "{0:P0} etkin",
+    "SystemDrive": "Sistem",
+    "Drives": "Sürücüler",
+    "SystemInfo": "Sistem",
+    "Os": "İşletim sistemi",
+    "Architecture": "Mimari",
+    "Privileges": "Yetkiler",
+    "LastCleanupDetail": "{0} · {1} boşaltıldı ({2})",
+    "Source": {
+      "JunkCleaner": "Gereksiz dosyalar",
+      "DuplicateFinder": "Kopya dosyalar",
+      "Scheduled": "Zamanlanmış",
+      "Uninstaller": "Program kaldırıcı",
+      "StorageAnalyzer": "Depolama",
+      "SmartCleanup": "Akıllı ayıklama",
+      "RegistryCleaner": "Kayıt defteri"
+    },
+    "Boot": {
+      "Title": "Açılış ve çalışma süresi",
+      "LastBoot": "Son açılış süresi",
+      "Uptime": "Çalışma süresi",
+      "Seconds": "{0:N1} sn",
+      "UptimeValue": "{0:N0} gün {1:N0} sa {2:N0} dk",
+      "Since": "{0} tarihinden beri açık",
+      "History": "Son {0:N0} açılışın ortalaması {1:N1} sn",
+      "Unavailable": "Açılış süreleri yalnızca yönetici yetkisiyle okunabilir.",
+      "RestartHint": "Bilgisayar uzun süredir açık. Yeniden başlatmak güncellemeleri tamamlar ve belleği tazeler."
+    },
+    "Disks": {
+      "Title": "Disk sağlığı",
+      "Type": {
+        "Unknown": "Disk",
+        "Hdd": "HDD",
+        "Ssd": "SSD",
+        "Nvme": "NVMe SSD",
+        "Removable": "Çıkarılabilir",
+        "Network": "Ağ",
+        "Virtual": "Sanal"
+      },
+      "External": "Harici",
+      "Status": {
+        "Unknown": "Bilinmiyor",
+        "Healthy": "Sağlıklı",
+        "Warning": "Uyarı",
+        "Unhealthy": "Kritik"
+      },
+      "Life": "Kalan ömür {0:P0}",
+      "PowerOn": "{0:N0} saat çalıştı",
+      "Errors": "{0:N0} düzeltilemeyen hata",
+      "NoCounters": "Ayrıntılı S.M.A.R.T. verisi yok (yönetici yetkisi gerekir ya da disk bildirmiyor)."
+    },
+    "Temps": {
+      "Title": "Sıcaklıklar",
+      "Value": "{0:N0} °C",
+      "Source": {
+        "Cpu": "İşlemci",
+        "Gpu": "Ekran kartı",
+        "Disk": "Disk"
+      },
+      "None": "Bu bilgisayar Windows'a sıcaklık bildirmiyor.",
+      "CpuMissing": "İşlemci sıcaklığı bu anakartta Windows tarafından bildirilmiyor."
+    },
+    "Network": {
+      "Title": "Ağ",
+      "Download": "İndirme",
+      "Upload": "Yükleme",
+      "None": "Etkin bir ağ bağlantısı yok.",
+      "LinkSpeed": "{0}/s bağlantı",
+      "Kind": {
+        "Ethernet": "Ethernet",
+        "WiFi": "Wi-Fi",
+        "Cellular": "Mobil veri",
+        "Other": "Ağ"
+      }
+    },
+    "Cleanup": {
+      "Title": "Temizlik özeti",
+      "Total": "Toplam {0} alan kazanıldı",
+      "Count": "{0:N0} temizlik · {1:N0} öğe kaldırıldı",
+      "Empty": "Henüz temizlik yapılmadı. Hızlı taramayla başlayın."
+    },
+    "Hardware": {
+      "Title": "Donanım ve sistem",
+      "Device": "Cihaz",
+      "Cpu": "İşlemci",
+      "Gpu": "Ekran kartı",
+      "Memory": "Bellek",
+      "Board": "Anakart",
+      "Bios": "BIOS",
+      "Plain": "{0}",
+      "CpuValue": "{0} · {1:N0} çekirdek / {2:N0} iş parçacığı",
+      "GpuValue": "{0} · {1} · sürücü {2}",
+      "GpuValueNoMemory": "{0} · sürücü {1}",
+      "MemoryValue": "{0} · {1:N0}/{2:N0} yuva dolu · {3:N0} MHz",
+      "MemoryValueNoSlots": "{0} · {1:N0} modül · {2:N0} MHz",
+      "BiosValue": "{0} · {1:d}"
+    },
+    "Security": {
+      "Title": "Güvenlik",
+      "Antivirus": "Antivirüs",
+      "Firewall": "Güvenlik duvarı",
+      "Uac": "Kullanıcı Hesabı Denetimi",
+      "SecureBoot": "Güvenli Önyükleme",
+      "Updates": "Windows Update",
+      "RestorePoint": "Son geri yükleme noktası",
+      "On": "Açık",
+      "Off": "Kapalı",
+      "Unknown": "Bilinmiyor",
+      "AvNone": "Bulunamadı",
+      "AvActive": "{0} · etkin",
+      "AvOff": "{0} · kapalı",
+      "AvOutdated": "{0} · tanımlar eski",
+      "UpdatesDaysAgo": "{0:N0} gün önce güncellendi",
+      "RebootPending": "Yeniden başlatma bekliyor",
+      "DaysAgo": "{0:N0} gün önce",
+      "None": "Yok"
+    }
+  },
+  "Progress": {
+    "Stage": {
+      "Preparing": "Hazırlanıyor…",
+      "Enumerating": "Dosyalar listeleniyor…",
+      "Scanning": "{0} taranıyor…",
+      "GroupingBySize": "Dosyalar boyuta göre gruplanıyor…",
+      "PartialHashing": "Dosya parmak izleri karşılaştırılıyor…",
+      "FullHashing": "Kopyalar doğrulanıyor…",
+      "Cleaning": "Temizleniyor…",
+      "Optimizing": "Sürücü optimize ediliyor…",
+      "CreatingRestorePoint": "Geri yükleme noktası oluşturuluyor…",
+      "BackingUp": "Yedekleniyor…",
+      "Uninstalling": "{0} kaldırılıyor…",
+      "SearchingLeftovers": "Artık dosyalar aranıyor…",
+      "Completed": "Tamamlandı"
+    },
+    "ItemsOfTotal": "{0:N0} / {1:N0}"
+  },
+  "Messages": {
+    "CleanCompleted": "Temizlik tamamlandı. {0} alan boşaltıldı.",
+    "CleanPartial": "Temizlik uyarılarla tamamlandı. {0} boşaltıldı, {1:N0} öğe atlandı.",
+    "LockedSkipped": "{0}, {1} tarafından kullanıldığı için atlandı.",
+    "ScheduledForReboot": "{0} bir sonraki yeniden başlatmada silinecek.",
+    "AccessDenied": "Erişim reddedildi: {0}",
+    "OperationCancelled": "İşlem iptal edildi.",
+    "RestorePointCreated": "Geri yükleme noktası oluşturuldu.",
+    "RestorePointFailed": "Geri yükleme noktası oluşturulamadı: {0}",
+    "QuarantineRestored": "Yedek başarıyla geri yüklendi.",
+    "SettingsSaved": "Ayarlar kaydedildi.",
+    "SettingsImportFailed": "Ayar dosyası içe aktarılamadı.",
+    "LanguageChanged": "Dil {0} olarak değiştirildi.",
+    "SettingsExported": "Ayarlar dışa aktarıldı.",
+    "SettingsImported": "Ayarlar içe aktarıldı.",
+    "SettingsSaveFailed": "Ayarlar kaydedilemedi."
+  },
+  "Settings": {
+    "Title": "Ayarlar",
+    "Sections": {
+      "General": "Genel ve Görünüm",
+      "JunkCleaner": "Tarama ve Temizlik Kuralları",
+      "DuplicateFinder": "Kopya Dosya Bulucu",
+      "Storage": "Depolama",
+      "Booster": "Performans Hızlandırıcı",
+      "Exclusions": "Hariç Tutulanlar",
+      "Safety": "Güvenlik ve Yedekler",
+      "Automation": "Otomasyon ve Zamanlama",
+      "About": "Hakkında ve Lisanslar",
+      "SmartCleanup": "Akıllı Temizleme Ölçütleri"
+    },
+    "General": {
+      "Language": "Dil",
+      "LanguageSystem": "Sistem dilini kullan",
+      "Theme": "Tema",
+      "GlassEffects": "Yarı saydam cam efektleri",
+      "Animations": "Animasyonlar",
+      "StartMinimized": "Sistem tepsisinde simge durumunda başlat",
+      "MinimizeToTrayOnClose": "Pencere kapatıldığında tepside çalışmaya devam et",
+      "LaunchAtStartup": "Oturum açtığımda başlat",
+      "HardwareAcceleration": "Donanım hızlandırma",
+      "Notifications": "Bildirimleri göster",
+      "CheckForUpdates": "Güncellemeleri otomatik denetle (GitHub)",
+      "MonitorInterval": "Gösterge paneli yenileme aralığı (ms)"
+    },
+    "JunkCleaner": {
+      "Categories": "Temizlenecek kategoriler",
+      "TempMinAge": "Yalnızca şu süreden eski geçici dosyaları sil (saat)",
+      "TempMinSize": "En küçük geçici dosya boyutu (KB)",
+      "DeveloperCaches": "Geliştirici önbelleklerini dahil et (npm, NuGet, pip)",
+      "BrowserCookies": "Tarayıcı çerezlerini temizle",
+      "BrowserHistory": "Tarama geçmişini temizle",
+      "PreservePasswords": "Kayıtlı parolalara asla dokunma",
+      "PreserveBookmarks": "Yer imlerine asla dokunma",
+      "LockedFilePolicy": "Dosya kullanımdaysa",
+      "DeletionMethod": "Silme yöntemi",
+      "ConfirmBeforeCleaning": "Temizlemeden önce onay iste"
+    },
+    "DuplicateFinder": {
+      "HashAlgorithm": "Doğrulama özeti (hash)",
+      "MinSize": "Şu boyuttan küçük dosyaları yok say (bayt)",
+      "MaxSize": "Şu boyuttan büyük dosyaları yok say (MB, 0 = sınırsız)",
+      "PartialBlock": "Parmak izi blok boyutu (bayt)",
+      "IgnoredExtensions": "Yok sayılan dosya uzantıları",
+      "IncludeHidden": "Gizli dosyaları dahil et",
+      "FollowLinks": "Sembolik bağlantıları ve bağlantı noktalarını izle",
+      "SmartSelect": "Varsayılan akıllı seçim kuralı",
+      "DeletionMethod": "Kopyaları kaldırma yöntemi",
+      "BackupFolder": "Yedek klasörü",
+      "Parallelism": "Paralel iş parçacığı (0 = otomatik)"
+    },
+    "Storage": {
+      "LargeFileThreshold": "Büyük dosya eşiği (MB)",
+      "MicroFileMax": "Mikro dosya boyut sınırı (KB)",
+      "HotspotCount": "En az bu kadar mikro dosya içeren klasörleri işaretle",
+      "IncludeHidden": "Analize gizli dosyaları dahil et",
+      "AutoOptimize": "Sürücüleri otomatik optimize et (SSD için TRIM, HDD için birleştirme)"
+    },
+    "Booster": {
+      "MinWorkingSet": "Yalnızca şu miktardan fazla bellek kullanan işlemleri kırp (MB)",
+      "GameModeServices": "Oyun Modunda duraklatılan hizmetler",
+      "WorkModeServices": "Çalışma Modunda duraklatılan hizmetler",
+      "UseDefaults": "Önerilen listeyi kullan",
+      "ShowStartupImpact": "Başlangıç etkisi tahminlerini göster",
+      "GameModeApps": "Oyun modunda kapatılan uygulamalar (işlem adı)"
+    },
+    "Exclusions": {
+      "Description": "Burada listelenen öğeler asla temizlenmez, kaldırılmaz, kırpılmaz veya duraklatılmaz.",
+      "Folders": "Korunan klasörler",
+      "Extensions": "Korunan dosya uzantıları",
+      "RegistryKeys": "Korunan kayıt defteri anahtarları",
+      "Processes": "Korunan işlemler",
+      "AddPlaceholder": "Bir değer yazıp Enter'a basın"
+    },
+    "Safety": {
+      "RestorePointRegistry": "Kayıt defteri değişikliklerinden önce geri yükleme noktası oluştur",
+      "RestorePointForceUninstall": "Zorla kaldırmadan önce geri yükleme noktası oluştur",
+      "Quarantine": "Silinen kayıt defteri anahtarlarını ve dosyaları yedekle",
+      "Retention": "Şu süreden eski yedekleri sil (gün)",
+      "ShredAlgorithm": "Güvenli silme yöntemi"
+    },
+    "Automation": {
+      "Enabled": "Zamanlanmış sessiz temizlik çalıştır",
+      "Frequency": "Sıklık",
+      "Time": "Saat",
+      "DayOfWeek": "Haftanın günü",
+      "DayOfMonth": "Ayın günü",
+      "LowDiskTrigger": "Boş alan şu değerin altına düştüğünde de temizle",
+      "LowDiskThreshold": "Boş alan eşiği (GB)",
+      "OnlyWhenIdle": "Yalnızca bilgisayar boştayken",
+      "OnlyOnAcPower": "Yalnızca prize takılıyken",
+      "Notify": "Zamanlanmış temizlikten sonra bildir"
+    },
+    "ResetAllConfirm": "Tüm ayarlar varsayılan değerlerine döndürülsün mü?",
+    "ResetAll": "Tümünü sıfırla",
+    "Tabs": {
+      "Settings": "Ayarlar",
+      "About": "Hakkında"
+    },
+    "InstalledOnly": "Bu özellik yalnızca kurulu sürümde kullanılabilir: uygulamayı yönetici yetkisiyle soru sormadan başlattığı için exe'nin korumalı bir klasörde (Program Files) olması gerekir.",
+    "GameMode": {
+      "Title": "Oyun modu",
+      "Description": "Tek tıkla açın: arka plandaki önemsiz uygulamalar (bulut eşitleme, mesajlaşma, telefon bağlantısı, uzaktan erişim, güncelleyiciler) kapatılır, dizin oluşturma, telemetri, yazdırma gibi gereksiz hizmetler durdurulur ve bellek boşaltılır. Discord, tarayıcılar ve oyun donanımı yazılımları açık kalır. Kapattığınızda hepsi yeniden açılır.",
+      "Off": "Kapalı",
+      "Starting": "Oyun modu açılıyor…",
+      "Stopping": "Uygulamalar ve hizmetler yeniden açılıyor…",
+      "Active": "Açık · {0:N0} hizmet durduruldu, {1:N0} uygulama kapatıldı, {2} bellek boşaltıldı",
+      "ClosedApps": "Kapatılan uygulamalar: {0}",
+      "WorkModeActive": "Çalışma modu açık. Oyun modunu açmak için önce Hız ve Başlangıç sayfasından çalışma modunu durdurun.",
+      "Failed": "Oyun modu değiştirilemedi. Ayrıntılar için yeniden deneyin.",
+      "FailedDetail": "Oyun modu değiştirilemedi: {0}"
+    },
+    "Smart": {
+      "Intro": "Akıllı Temizleme'nin neyi öneri olarak göstereceğine bu değerler karar verir. Hiçbir şey kendiliğinden silinmez; öneriler yalnızca sizin onayınızla Geri Dönüşüm Kutusu'na taşınır.",
+      "ForgottenTitle": "Unutulmuş dosyalar",
+      "InstallerAge": "Eski kurulum dosyası (gün)",
+      "InstallerAgeHint": "İndirilenler'deki .exe, .msi, .msix, .appx, .iso ve .img dosyaları bu kadar gündür açılmadıysa ve değişmediyse.",
+      "ArchiveAge": "Eski arşiv (gün)",
+      "ArchiveAgeHint": "İndirilenler'deki .zip, .rar, .7z, .tar, .gz ve .xz dosyaları bu kadar gündür kullanılmadıysa.",
+      "PartialAge": "Yarım kalmış indirme (gün)",
+      "PartialAgeHint": ".crdownload, .part, .partial gibi yarım indirmeler bu kadar günden eskiyse (0 = hemen).",
+      "UnusedAge": "Kullanılmayan büyük dosya (gün)",
+      "UnusedAgeHint": "Taranan klasörlerdeki büyük dosyalar bu kadar gündür açılmadıysa ve değişmediyse.",
+      "LargeFileMb": "Büyük dosya sınırı (MB)",
+      "BuildAge": "Eski proje derleme çıktısı (gün)",
+      "BuildAgeHint": "node_modules, bin, obj, target, build, __pycache__, .venv… klasörleri, projenin kaynak dosyaları bu kadar gündür değişmediyse.",
+      "BuildMinMb": "En küçük derleme klasörü (MB)",
+      "PicturesTitle": "Resimler",
+      "Similarity": "Benzerlik toleransı",
+      "SimilarityHint": "Düşük değer yalnızca neredeyse aynı resimleri gruplar; yüksek değer daha farklı çekimleri de benzer sayar (1–20).",
+      "Blur": "Bulanıklık eşiği",
+      "BlurHint": "Keskinlik puanı bu değerin altındaki resimler bulanık sayılır; yükseltmek daha çok resmi işaretler (5–500).",
+      "Screenshot": "Ekran görüntüsü güveni (%)",
+      "ScreenshotHint": "Bir resmin ekran görüntüsü olarak önerilmesi için gereken en düşük güven (30–100)."
+    }
+  },
+  "Enums": {
+    "AppTheme": {
+      "System": "Sistem",
+      "Light": "Açık",
+      "Dark": "Koyu",
+      "SunsetOcean": "Gün Batımı Okyanusu",
+      "Forest": "Orman",
+      "NeonNight": "Neon Gece",
+      "Sakura": "Sakura",
+      "Nordic": "Kuzey"
+    },
+    "LockedFilePolicy": {
+      "Skip": "Atla ve devam et",
+      "ScheduleDeleteOnReboot": "Bir sonraki yeniden başlatmada sil",
+      "TerminateOwnerThenDelete": "Kullanan programı kapat, sonra sil"
+    },
+    "DeletionMethod": {
+      "RecycleBin": "Geri Dönüşüm Kutusu'na taşı",
+      "Permanent": "Kalıcı olarak sil",
+      "Shred": "Parçala (kurtarılamaz)",
+      "MoveToFolder": "Yedek klasörüne taşı"
+    },
+    "ShredAlgorithm": {
+      "ZeroFill": "Sıfırla doldurma (1 geçiş)",
+      "Random": "Rastgele veri (1 geçiş)",
+      "DoD522022M": "DoD 5220.22-M (3 geçiş + doğrulama)"
+    },
+    "HashAlgorithmKind": {
+      "XxHash64": "xxHash128 (en hızlı)",
+      "Sha256": "SHA-256 (kriptografik)",
+      "Blake3": "BLAKE3 (hızlı kriptografik)"
+    },
+    "SmartSelectRule": {
+      "KeepNewest": "En yeni kopyayı tut",
+      "KeepOldest": "En eski kopyayı tut",
+      "KeepShortestPath": "En kısa yoldaki kopyayı tut",
+      "KeepLongestPath": "En uzun yoldaki kopyayı tut",
+      "KeepFirstInPreferredFolder": "Tercih ettiğim klasördeki kopyayı tut"
+    },
+    "ScheduleFrequency": {
+      "Daily": "Günlük",
+      "Weekly": "Haftalık",
+      "Monthly": "Aylık"
+    },
+    "JunkRisk": {
+      "Safe": "Güvenli",
+      "Moderate": "Gözden geçirin",
+      "High": "Dikkat"
+    },
+    "DriveMediaType": {
+      "Unknown": "Bilinmiyor",
+      "Hdd": "Sabit disk (HDD)",
+      "Ssd": "Katı hal sürücüsü (SSD)",
+      "Nvme": "NVMe SSD",
+      "Removable": "Çıkarılabilir",
+      "Network": "Ağ",
+      "Virtual": "Sanal"
+    },
+    "StartupImpact": {
+      "NotMeasured": "Ölçülmedi",
+      "None": "Yok",
+      "Low": "Düşük",
+      "Medium": "Orta",
+      "High": "Yüksek"
+    },
+    "DatePreset": {
+      "Any": "Herhangi bir tarih",
+      "Last7Days": "Son 7 gün",
+      "Last30Days": "Son 30 gün",
+      "OlderThan30Days": "30 günden eski",
+      "OlderThan90Days": "90 günden eski",
+      "OlderThan180Days": "6 aydan eski",
+      "OlderThan365Days": "1 yıldan eski",
+      "Custom": "Özel aralık…"
+    },
+    "CheckStateFilter": {
+      "All": "Tümü",
+      "Checked": "Yalnızca seçili olanlar",
+      "Unchecked": "Yalnızca seçili olmayanlar"
+    },
+    "SizeUnit": {
+      "KB": "KB",
+      "MB": "MB",
+      "GB": "GB"
+    }
+  },
+  "Junk": {
+    "Groups": {
+      "System": "Sistem",
+      "Browser": "Tarayıcılar",
+      "Application": "Uygulamalar",
+      "Developer": "Geliştirici araçları"
+    },
+    "Category": {
+      "UserTemp": {
+        "Name": "Kullanıcı geçici dosyaları",
+        "Description": "Programların %TEMP% klasörünüzde bıraktığı dosyalar."
+      },
+      "WindowsTemp": {
+        "Name": "Windows geçici dosyaları",
+        "Description": "C:\\Windows\\Temp içindeki sistem geneli geçici dosyalar."
+      },
+      "Prefetch": {
+        "Name": "Prefetch verileri",
+        "Description": "Windows'un otomatik olarak yeniden oluşturduğu başlatma izleri. Bazı uygulamaların ilk açılışı yavaşlayabilir."
+      },
+      "UpdateCache": {
+        "Name": "Windows Update önbelleği",
+        "Description": "SoftwareDistribution\\Download içindeki önceden yüklenmiş güncelleme paketleri."
+      },
+      "MemoryDumps": {
+        "Name": "Bellek dökümleri",
+        "Description": "Sistem veya uygulama çökmelerinden sonra oluşturulan döküm (.dmp) dosyaları."
+      },
+      "ErrorReports": {
+        "Name": "Hata raporları",
+        "Description": "Windows Hata Raporlama (WER) kuyrukları ve arşivleri."
+      },
+      "ThumbnailCache": {
+        "Name": "Küçük resim önbelleği",
+        "Description": "Gezgin küçük resim veritabanları; gerektiğinde yeniden oluşturulur."
+      },
+      "FontCache": {
+        "Name": "Yazı tipi önbelleği",
+        "Description": "Yazı tipi işleme önbelleği; yeniden başlatmadan sonra yeniden oluşturulur."
+      },
+      "DeliveryOptimization": {
+        "Name": "Teslim İyileştirme dosyaları",
+        "Description": "Diğer bilgisayarlarla paylaşmak için önbelleğe alınan güncelleme parçaları."
+      },
+      "WindowsOld": {
+        "Name": "Önceki Windows kurulumu",
+        "Description": "Windows.old klasörü. Silinirse önceki sürüme geri dönmek mümkün olmaz."
+      },
+      "BrowserCache": {
+        "Name": "{0} önbelleği",
+        "Description": "Tüm {0} profilleri için önbelleğe alınmış sayfalar, betikler ve görseller."
+      },
+      "BrowserCodeCache": {
+        "Name": "{0} kod ve GPU önbelleği",
+        "Description": "{0} için derlenmiş betik ve gölgelendirici önbellekleri."
+      },
+      "BrowserCookies": {
+        "Name": "{0} çerezleri",
+        "Description": "{0} içindeki web sitelerinde oturumunuz kapatılır."
+      },
+      "BrowserSessions": {
+        "Name": "{0} oturum ve geçmiş kayıtları",
+        "Description": "{0} için oturum geri yükleme verileri ve tarama geçmişi."
+      },
+      "AppLogs": {
+        "Name": "Uygulama günlükleri",
+        "Description": "Yüklü uygulamaların bıraktığı eski günlük dosyaları."
+      },
+      "AppCrashDumps": {
+        "Name": "Uygulama çökme dökümleri",
+        "Description": "Yerel uygulama verilerinizde saklanan çökme dökümleri."
+      },
+      "NpmCache": {
+        "Name": "npm önbelleği",
+        "Description": "İndirilmiş Node.js paketleri; gerektiğinde yeniden indirilir."
+      },
+      "NuGetCache": {
+        "Name": "NuGet önbelleği",
+        "Description": "İndirilmiş .NET paketleri; gerektiğinde yeniden indirilir."
+      },
+      "PipCache": {
+        "Name": "pip önbelleği",
+        "Description": "İndirilmiş Python paketleri; gerektiğinde yeniden indirilir."
+      },
+      "BrowserPasswords": {
+        "Name": "{0} kayıtlı parolaları",
+        "Description": "{0} içinde kayıtlı tüm parolaları kalıcı olarak siler."
+      },
+      "BrowserBookmarks": {
+        "Name": "{0} yer imleri",
+        "Description": "{0} içindeki tüm yer imlerini kalıcı olarak siler."
+      },
+      "RecycleBin": {
+        "Name": "Geri Dönüşüm Kutusu",
+        "Description": "Sildiğiniz ve Geri Dönüşüm Kutusu'nda bekleyen dosyalar (tüm sürücüler). Boşaltıldıktan sonra geri alınamaz."
+      },
+      "InternetCache": {
+        "Description": "Internet Explorer'ın, eski Edge'in ve onu kullanan uygulamaların internet önbelleği (INetCache)."
+      }
+    },
+    "BrowserRunning": "{0} açık; kilitli dosyaları atlanacak. En iyi sonuç için tarayıcıyı kapatın.",
+    "CleanConfirm": "Seçili {1:N0} kategorideki {0} veri silinsin mi?",
+    "CleanProgress": "{0:N0} / {1:N0} öğe temizlendi · {2}",
+    "DiskCleanupFailed": "Disk Temizleme bu öğeyi kaldıramadı (kod {0}).",
+    "NeedsAdmin": "Bu kategori yönetici izni gerektirir.",
+    "NotScanned": "Ne kadar alan kazanabileceğinizi görmek için tarayın",
+    "PartiallyInaccessible": "Bazı konumlar okunamadı.",
+    "Problems": "Kaldırılamayan öğeler",
+    "RunningDiskCleanup": "Windows Disk Temizleme çalıştırılıyor…",
+    "ScanProgress": "{0:N0} / {1:N0} kategori tarandı",
+    "SelectRecommended": "Önerilenleri seç",
+    "SelectedSummary": "{0} temizlenebilir · {1:N0} kategori seçili",
+    "EmptyingRecycleBin": "Geri Dönüşüm Kutusu boşaltılıyor…",
+    "RecycleBinFailed": "Geri Dönüşüm Kutusu boşaltılamadı."
+  },
+  "Tray": {
+    "Open": "Zelora Tune with AI uygulamasını aç",
+    "Exit": "Çıkış"
+  },
+  "Module": {
+    "Storage": {
+      "Description": "Sürücülerinizi neyin doldurduğunu görün, büyük dosyaları ve mikro dosya yoğunluklarını bulun, her disk için doğru optimizasyonu çalıştırın (SSD için TRIM, HDD için birleştirme)."
+    },
+    "Junk": {
+      "Description": "Parolalarınızı ve yer imlerinizi koruyarak geçici dosyaları, önbellekleri, çökme dökümlerini, güncelleme artıklarını ve tarayıcı verilerini güvenle temizleyin."
+    },
+    "Duplicates": {
+      "Description": "Üç aşamalı özet (hash) hattıyla birebir aynı dosyaları bulun, fazla kopyaları akıllı seçim kurallarıyla kaldırın."
+    },
+    "Performance": {
+      "Description": "Başlangıç programlarını yönetin, açılışa etkilerini görün ve tek tıkla Hızlandır ya da Oyun/Çalışma moduyla bellek boşaltın."
+    },
+    "Uninstaller": {
+      "Description": "Masaüstü ve Mağaza uygulamalarını toplu kaldırın, bozuk olanları zorla silin, geride bıraktıkları dosya ve kayıt defteri girdilerini temizleyin."
+    },
+    "Safety": {
+      "Description": "Geri yükleme noktalarına ve karantinadaki yedeklere göz atın; Zelora Tune with AI uygulamasının kaldırdığı her şeyi tek tıkla geri yükleyin."
+    },
+    "Smart": {
+      "Description": "Cihaz üzerinde çalışan yapay zekâ analiziyle benzer, bulanık ve ekran görüntüsü fotoğrafları ve unutulmuş dosyaları bulun. Hiçbir şey buluta gönderilmez ve otomatik silinmez."
+    },
+    "Registry": {
+      "Description": "Silinmiş programlardan kalan ve artık var olmayan dosyaları gösteren hatalı kayıt defteri girdilerini bulun; yedekleyerek güvenle onarın."
+    },
+    "Debloat": {
+      "Description": "Telemetriyi, reklamları ve önerileri kapatın; Copilot, Recall ve pencere öğeleri gibi istemediğiniz özellikleri devre dışı bırakın, önceden yüklü uygulamaları kaldırın. Her ayarın gerçek durumu görünür ve tek tıkla Windows varsayılanına döner."
+    },
+    "DiskDoctor": {
+      "Description": "Disklerinizin S.M.A.R.T. ve NVMe sağlık bilgisini okuyun, önbelleği atlayan salt okunur yüzey taramasıyla yavaş ve kötü sektörleri canlı sektör haritasında görün, hasarlı dosyalardaki okunabilir veriyi kurtarın ve sabit disklerde kötü sektörleri onarın."
+    }
+  },
+  "About": {
+    "Version": "Sürüm {0}",
+    "Copyright": "Copyright 2026 Sero Yazılım",
+    "License": "Zelora Tune with AI, Apache Lisansı Sürüm 2.0 kapsamında lisanslanan açık kaynaklı bir yazılımdır.",
+    "Disclaimer": "Hiçbir türde garanti veya koşul olmaksızın \"OLDUĞU GİBİ\" dağıtılır.",
+    "ViewLicense": "Lisansı görüntüle",
+    "ViewNotices": "Üçüncü taraf bildirimleri",
+    "FileMissing": "Dosya uygulama klasöründe bulunamadı.",
+    "Features": "Neler yapabilir?",
+    "Details": "Uygulama bilgileri",
+    "Developer": "Geliştirici",
+    "DeveloperName": "Sero Yazılım",
+    "VersionLabel": "Sürüm",
+    "Updates": "Güncellemeler",
+    "CheckForUpdates": "Güncellemeleri denetle",
+    "UpdateNow": "Güncelle",
+    "UpdateChecking": "Denetleniyor…",
+    "UpToDate": "Güncel",
+    "UpdateAvailable": "Yeni sürüm: {0}",
+    "UpdateCheckFailed": "Denetlenemedi (bağlantı yok)",
+    "UpdateTitle": "Güncelleme",
+    "UpdateConfirm": "Zelora Tune with AI {0} yayımlandı (yüklü sürüm: {1}). İndirilip doğrulandıktan sonra uygulama kapanır, güncellenir ve yeniden açılır. Şimdi güncellensin mi?",
+    "UpdateOpenPage": "Zelora Tune with AI {0} yayımlandı. Taşınabilir sürüm elle güncellenir: indirme sayfası tarayıcıda açılsın mı?",
+    "UpdateDownloading": "İndiriliyor… %{0}",
+    "UpdateFailed": "Güncelleme indirilemedi veya başlatılamadı. Daha sonra yeniden deneyin.",
+    "UpdateChecksumFailed": "İndirilen dosya yayımlanan SHA-256 özetiyle eşleşmiyor; güvenlik için silindi ve kurulmadı.",
+    "LicenseLabel": "Lisans",
+    "Runtime": "Çalışma ortamı",
+    "DataFolder": "Veri klasörü",
+    "OpenFolder": "Klasörü aç",
+    "Legal": "Lisans ve yasal bilgiler",
+    "Installation": "Kurulum türü",
+    "ModeInstalled": "Kurulu",
+    "ModePortable": "Taşınabilir",
+    "InstallConfirm": "Zelora Tune with AI Program Files klasörüne kurulacak ve kurulu sürüm açılacak. Ayarlarınız taşınmaz; kurulu sürüm kendi ayarlarıyla başlar. Devam edilsin mi?"
+  },
+  "Dialog": {
+    "ExportSettingsTitle": "Ayarları dışa aktar",
+    "ImportSettingsTitle": "Ayarları içe aktar",
+    "JsonFiles": "JSON dosyaları"
+  },
+  "Safety": {
+    "AlreadyExists": "Hedefte zaten bir öğe var; üzerine yazılmadı.",
+    "PartiallyRestored": "Geri yüklendi; zaten var olan {0:N0} dosyanın üzerine yazılmadı.",
+    "ItemsRemaining": "{0:N0} öğe kaldırılamadı.",
+    "NoHandler": "Bu öğe türü için yedekleme desteği yok.",
+    "Excluded": "Hariç tutma listeniz nedeniyle atlandı.",
+    "BackupFailed": "Yedeklenemediği için silinmedi.",
+    "RestorePointUnsupported": "Bu sistemde geri yükleme noktası oluşturulamıyor.",
+    "InvalidRegistryPath": "Geçersiz kayıt defteri yolu.",
+    "RebootRequired": "Geri yüklendi; yeniden başlatmadan sonra etkin olur.",
+    "SystemProtectionOff": "Sistem Koruması kapalı olduğu için geri yükleme noktası oluşturulamadı.",
+    "RestorePointDiskFull": "Geri yükleme noktası için yeterli disk alanı yok.",
+    "Protected": "Korunan bir sistem konumu; dokunulmadı."
+  },
+  "Files": {
+    "RecycleAborted": "Geri Dönüşüm Kutusu işlemi iptal edildi.",
+    "RecycleFailed": "Geri Dönüşüm Kutusu'na taşınamadı (kod {0}).",
+    "ShredVerifyFailed": "Güvenli silme doğrulaması başarısız oldu; dosya silinmedi.",
+    "MovedTo": "{0} konumuna taşındı.",
+    "Outcome": {
+      "Succeeded": "Tamamlandı",
+      "Skipped": "Atlandı",
+      "Excluded": "Hariç tutuldu",
+      "Locked": "Kullanımda",
+      "ScheduledForReboot": "Yeniden başlatmada silinecek",
+      "AccessDenied": "Erişim reddedildi",
+      "NotFound": "Bulunamadı",
+      "Failed": "Başarısız"
+    },
+    "ShredLinked": "Bu dosya başka bir dosyaya bağlantı (kısayol veya sabit bağlantı) olduğu için güvenli silinmedi; aksi hâlde diğer dosyanın içeriği yok olurdu."
+  },
+  "Storage": {
+    "Refresh": "Yenile",
+    "LocalDisk": "Yerel Disk",
+    "Analyze": "Analiz et",
+    "Analyzer": "Disk alanı analizi",
+    "Analyzing": "Parçalanma analiz ediliyor…",
+    "Retrimming": "TRIM uygulanıyor…",
+    "Defragmenting": "Birleştiriliyor…",
+    "Optimize": {
+      "Retrim": "Optimize et (TRIM)",
+      "Defragment": "Birleştir"
+    },
+    "Recommendation": {
+      "None": "Bu sürücü türü için optimizasyon gerekmiyor.",
+      "Retrim": "Önerilen: TRIM. SSD ömrünü korumak için birleştirme yapılmaz.",
+      "Defragment": "Önerilen: birleştirme. Sabit diskin okuma/yazma hızını geri kazandırır.",
+      "UnsupportedFileSystem": "{0} dosya sisteminde Windows optimizasyonu desteklenmiyor."
+    },
+    "DefragConfirm": "Birleştirme, sürücünün boyutuna ve doluluğuna göre saatler sürebilir. Devam edilsin mi?",
+    "DefragDone": "Birleştirme tamamlandı: parçalanma {0:P1} → {1:P1}",
+    "OptimizeDone": "Optimizasyon tamamlandı ({0}).",
+    "OptimizeFailed": "Optimizasyon başarısız oldu (kod {0}). Uygulamanın yönetici olarak çalıştığından emin olun.",
+    "FragmentationResult": "Parçalanma: {0:P1} · {1:N0} parçalı dosya",
+    "ChooseFolder": "Klasör seç…",
+    "Scanning": "{0:N0} dosya taranıyor · {1}",
+    "ScanSummary": "{0} · {1:N0} dosya · {2:N1} sn'de tarandı",
+    "Inaccessible": "{0:N0} klasöre erişilemedi",
+    "Up": "Üst klasör",
+    "Tabs": {
+      "Overview": "Genel bakış",
+      "LargeFiles": "Büyük dosyalar",
+      "Hotspots": "Mikro dosya yoğunlukları"
+    },
+    "Columns": {
+      "Share": "Pay",
+      "Files": "Dosya",
+      "AverageSize": "Ortalama boyut"
+    },
+    "SmallFiles": "{0:N0} küçük dosya",
+    "MoreItems": "{0:N0} öğe daha",
+    "Reveal": "Konumu aç",
+    "DeleteToRecycleBin": "Geri Dönüşüm Kutusu'na taşı",
+    "DeleteConfirm": "{0} ({1}) Geri Dönüşüm Kutusu'na taşınsın mı?",
+    "Deleted": "{0} Geri Dönüşüm Kutusu'na taşındı.",
+    "EmptyState": "Bir sürücü veya klasör seçip Tara'ya basın.",
+    "HotspotHint": "Bu klasörlerde çok sayıda küçük dosya var. Bu durum NTFS'de MFT'yi büyütür ve taramaları yavaşlatır; arşivlemeyi veya temizlemeyi düşünün."
+  },
+  "Duplicates": {
+    "AddFolder": "Klasör ekle…",
+    "ApplySmartSelect": "Akıllı seçimi uygula",
+    "BackupFolderMissing": "Yedek klasörüne taşımak için önce Ayarlar'dan bir yedek klasörü seçin.",
+    "Filter": "Tür",
+    "Folders": "Taranacak klasörler",
+    "GroupHeader": "{0:N0} kopya · her biri {1} · {2}",
+    "KeepOne": "Her gruptan en az bir kopya korunmalıdır.",
+    "Marked": "{0:N0} dosya kaldırılmak üzere işaretli ({1})",
+    "NoResults": "Kopya dosya bulmak için klasörleri seçip tarayın",
+    "PreferredFolder": "Tercih edilen klasör…",
+    "Preview": "Önizleme",
+    "PreviewHint": "Önizlemek için bir dosyaya tıklayın.",
+    "Remove": "İşaretlileri kaldır",
+    "RemoveConfirm": "{0:N0} dosya ({1}) kaldırılsın mı? Yöntem: {2}",
+    "Removed": "{0:N0} dosya kaldırıldı, {1} alan boşaltıldı.",
+    "RemovedPartial": "{0:N0} dosya kaldırıldı ({1}); {2:N0} dosya kaldırılamadı.",
+    "SmartSelect": "Akıllı seçim",
+    "StageCount": "{0} {1:N0}",
+    "StageProgress": "{0} {1:N0} / {2:N0}",
+    "Summary": "{0:N0} kopya grubu · {1} israf edilen alan",
+    "Wasted": "{0} kazanılabilir",
+    "Kind": {
+      "All": "Tümü",
+      "Photo": "Fotoğraflar",
+      "Video": "Videolar",
+      "Audio": "Ses",
+      "Document": "Belgeler",
+      "Archive": "Arşivler",
+      "Other": "Diğer"
+    }
+  },
+  "Performance": {
+    "BoostHint": "Arka plandaki boşta süreçlerin bellek kullanımını kırpar. Hiçbir program kapatılmaz; gerektiğinde bellek geri yüklenir.",
+    "BoostResult": "{0} bellek {1:N0} süreçten serbest bırakıldı.",
+    "Delay": "~{0:N1} sn",
+    "ImpactNote": "Etki ve süreler, programın boyutu ve türüne göre yapılan tahminlerdir.",
+    "Location": "{0} · {1}",
+    "Modes": "Oyun ve Çalışma modu",
+    "ModesHint": "Etkin olduğu sürece gereksiz arka plan hizmetlerini durdurur. Durdurduğunuzda veya uygulama yeniden açıldığında hepsi geri başlatılır.",
+    "ModeActive": "{0} etkin · {1:N0} hizmet duraklatıldı",
+    "ModeInactive": "Hiçbir mod etkin değil",
+    "ModeStopped": "Mod durduruldu; hizmetler yeniden başlatıldı.",
+    "Mode": {
+      "Quick": "Hızlı",
+      "Game": "Oyun modu",
+      "Work": "Çalışma modu"
+    },
+    "Protected": "Korunan",
+    "RemoveConfirm": "\"{0}\" başlangıçtan kaldırılsın mı? Yedeklenir ve Yedekler sayfasından geri yüklenebilir.",
+    "RemoveFailed": "\"{0}\" kaldırılamadı.",
+    "Removed": "\"{0}\" kaldırıldı.",
+    "RemovedQuarantined": "\"{0}\" kaldırıldı ve yedeklendi.",
+    "Enabled": "\"{0}\" başlangıçta çalışacak.",
+    "Disabled": "\"{0}\" başlangıçta artık çalışmayacak.",
+    "RestorePointDescription": "Zelora Tune with AI: başlangıç öğeleri değiştirilmeden önce",
+    "ShowOsComponents": "Windows bileşenlerini göster",
+    "StartupSummary": "{0:N0} / {1:N0} öğe etkin · tahmini açılış yükü ~{2:N1} sn",
+    "StopMode": "Modu durdur",
+    "Tabs": {
+      "Startup": "Başlangıç",
+      "Booster": "Hızlandırıcı"
+    },
+    "TopProcesses": "En çok bellek kullanan süreçler",
+    "UnknownPublisher": "Bilinmeyen yayıncı",
+    "LocationKind": {
+      "RegistryRun": "Kayıt defteri (Run)",
+      "RegistryRunOnce": "Kayıt defteri (RunOnce)",
+      "StartupFolder": "Başlangıç klasörü",
+      "ScheduledTask": "Zamanlanmış görev",
+      "Service": "Hizmet",
+      "LaunchAgent": "Launch Agent",
+      "LaunchDaemon": "Launch Daemon",
+      "SystemdUnit": "systemd birimi",
+      "XdgAutostart": "Otomatik başlatma",
+      "StoreApp": "Store uygulaması"
+    },
+    "Scope": {
+      "CurrentUser": "Bu kullanıcı",
+      "AllUsers": "Tüm kullanıcılar"
+    },
+    "GameModeFromSettings": "Oyun modu açık. Ayarlar sayfasından kapatabilirsiniz.",
+    "WorkModeHint": "Etkin olduğu sürece arama dizini ve eşitleme gibi işleri bozmadan gereksiz hizmetleri durdurur. Oyun modu Ayarlar sayfasındadır.",
+    "ProtectedHint": "Bu girişin sahibi olan yazılım (ör. bir antivirüsün kendini koruması) yönetici dahil herkesin değiştirmesini engelliyor. Yalnızca o yazılımın kendi ayarlarından kapatılabilir.",
+    "ToggleProtected": "\"{0}\" değiştirilemedi: sahibi olan yazılım bu girişi koruyor. Bu yazılımın kendi ayarlarından kapatabilirsiniz.",
+    "TaskManagerNote": "Bu liste Görev Yöneticisi'nin Başlangıç uygulamaları listesiyle aynıdır. Gizlice başlayan hizmetler ve zamanlanmış görevler Sadeleştirme ve Gizlilik sayfasındadır."
+  },
+  "Uninstaller": {
+    "Sort": {
+      "Name": "Ada göre",
+      "Size": "Boyuta göre",
+      "InstallDate": "Kurulum tarihine göre",
+      "Publisher": "Yayıncıya göre"
+    },
+    "Summary": "{0:N0} program · toplam {1}",
+    "Selected": "{0:N0} seçili ({1})",
+    "Search": "Program veya yayıncı ara…",
+    "ShowSystem": "Sistem bileşenlerini göster",
+    "Silent": "Sessiz kaldır",
+    "SilentHint": "Destekleyen programlar soru sormadan kaldırılır.",
+    "Uninstall": "Seçilenleri kaldır",
+    "ForceUninstall": "Zorla kaldır",
+    "ForceHint": "Kaldırıcısı eksik ya da çalışmayan tek bir programı adım adım kaldırır: program ve bıraktığı kayıt defteri anahtarları, dosyalar ve hizmetler taranır, siz inceleyip onayladıktan sonra yedeklenerek silinir.",
+    "ConfirmOne": "\"{0}\" kaldırılsın mı? Programın kendi kaldırıcısı çalıştırılacak.",
+    "ConfirmMany": "{0:N0} program sırayla kaldırılsın mı? Her birinin kendi kaldırıcısı çalıştırılacak.",
+    "ForceConfirm": "Zorla kaldırılsın mı: {0}? Önce kendi kaldırıcısı denenir; başarısız olursa program kaydı yedeklenip silinir.",
+    "RestorePointDescription": "Zelora Tune with AI: {0:N0} program zorla kaldırılmadan önce",
+    "Failed": "\"{0}\" kaldırılamadı.",
+    "Done": "{0:N0} program kaldırıldı.",
+    "DonePartial": "{0:N0} program kaldırıldı; {1:N0} program kaldırılamadı.",
+    "NoUninstaller": "Bu programın bir kaldırıcısı yok. Zorla kaldırmayı deneyin.",
+    "UninstallerMissing": "Programın kaldırıcısı bulunamadı. Zorla kaldırmayı deneyin.",
+    "RebootRequired": "Kaldırma işleminin tamamlanması için bilgisayarı yeniden başlatın.",
+    "StillInstalled": "Kaldırıcı tamamlandı (kod {0}) ancak program hâlâ kurulu görünüyor.",
+    "Kind": {
+      "Desktop": "Masaüstü",
+      "Store": "Mağaza"
+    },
+    "Leftovers": "Artık öğeler",
+    "LeftoversHint": "Yalnızca yüksek güvenle eşleşenler önceden seçilidir. Silinen her şey yedeklenir.",
+    "LeftoverSummary": "{0:N0} öğe bulundu · {1:N0} seçili ({2})",
+    "RemoveLeftovers": "Seçilen artıkları sil",
+    "RemoveLeftoversConfirm": "{0:N0} artık öğe ({1}) silinsin mi? Yedekler sayfasından geri yüklenebilir.",
+    "LeftoversOf": "Artıklar: {0}",
+    "LeftoversRemoved": "{0:N0} artık öğe silindi ({1}).",
+    "LeftoversQuarantined": "{0:N0} artık öğe silindi ve yedeklendi ({1}).",
+    "LeftoversPartial": "{0:N0} artık öğe silindi; {1:N0} öğe atlandı.",
+    "Dismiss": "Kapat",
+    "Confidence": {
+      "Low": "Düşük",
+      "Medium": "Orta",
+      "High": "Yüksek"
+    },
+    "ArtifactKind": {
+      "File": "Dosya",
+      "Directory": "Klasör",
+      "RegistryKey": "Kayıt defteri anahtarı",
+      "RegistryValue": "Kayıt defteri değeri",
+      "Service": "Hizmet",
+      "ScheduledTask": "Zamanlanmış görev",
+      "FirewallRule": "Güvenlik duvarı kuralı",
+      "StartupEntry": "Başlangıç öğesi"
+    },
+    "UnsafeElevation": "Güvenlik nedeniyle yönetici yetkisiyle çalıştırılmadı: kaldırıcı ({0}) normal kullanıcıların değiştirebildiği bir klasörde. İsterseniz kendiniz çalıştırabilirsiniz.",
+    "ForceDone": "{0} zorla kaldırıldı.",
+    "TryForce": "Kaldırılamayan program için programı seçip “Zorla kaldır”ı kullanabilirsiniz."
+  },
+  "Leftover": {
+    "Reason": {
+      "Registration": "Programın kaldırma kaydı",
+      "InstallFolder": "Programın kurulum klasörü",
+      "NameMatch": "Adı programla eşleşiyor: {0}",
+      "PublisherFolder": "Başka program kullanmayan yayıncı klasörü: {0}",
+      "SimilarName": "Adı programa benziyor: {0}",
+      "Shortcut": "Programa ait kısayol",
+      "PointsToInstallFolder": "Kurulum klasörünü gösteriyor",
+      "FirewallRule": "Programa ait güvenlik duvarı kuralı",
+      "ComClass": "Programın kaydettiği COM bileşeni",
+      "StartupEntry": "Programa ait başlangıç öğesi",
+      "InstallerRegistration": "Windows Installer kaydı",
+      "AppPath": "Program yolu kaydı (App Paths)",
+      "FileType": "Dosya türü / “Birlikte aç” kaydı",
+      "ContextMenu": "Sağ tık menüsü komutu",
+      "SharedDll": "Paylaşılan DLL kaydı",
+      "MuiCache": "Program adı önbelleği",
+      "AppData": "Uygulama verileri"
+    }
+  },
+  "Backups": {
+    "Vault": "Karantinadaki yedekler",
+    "VaultSummary": "{0:N0} yedek · {1}",
+    "Retention": "Yedekler {0:N0} gün sonra otomatik olarak silinir.",
+    "QuarantineDisabled": "Karantina Ayarlar'da kapalı: silinen öğeler yedeklenmiyor.",
+    "Empty": "Henüz yedek yok. Zelora Tune with AI uygulamasının kaldırdığı kayıt defteri öğeleri, başlangıç girdileri ve program artıkları burada görünür.",
+    "EntryDetails": "{0:N0} öğe · {1}",
+    "AndMore": "… ve {0:N0} öğe daha",
+    "Operation": {
+      "RegistryCleanup": "Kayıt defteri",
+      "ForceUninstall": "Zorla kaldırma",
+      "LeftoverRemoval": "Program artıkları",
+      "StartupChange": "Başlangıç",
+      "ServiceChange": "Hizmet",
+      "SystemTweaks": "Windows ayarları"
+    },
+    "RestoreConfirm": "\"{0}\" geri yüklensin mi? {1:N0} öğe eski yerine konacak.",
+    "Restoring": "Geri yükleniyor…",
+    "RestorePartial": "{0:N0} öğe geri yüklendi; {1:N0} öğe geri yüklenemedi. Yedek saklanıyor.",
+    "DeleteConfirm": "\"{0}\" yedeği kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "DeleteAll": "Tümünü sil",
+    "DeleteAllConfirm": "{0:N0} yedeğin tamamı kalıcı olarak silinsin mi? Bu işlem geri alınamaz.",
+    "Deleted": "{0:N0} yedek silindi.",
+    "RestorePoints": "Sistem geri yükleme noktaları",
+    "RestorePointsHint": "Windows, sistemi bir geri yükleme noktasındaki hâline döndürebilir. Windows günde en fazla bir otomatik nokta oluşturur.",
+    "CreateRestorePoint": "Şimdi geri yükleme noktası oluştur",
+    "OpenSystemRestore": "Sistem Geri Yükleme'yi aç",
+    "ManualRestorePoint": "Zelora Tune with AI: elle oluşturulan nokta",
+    "RestorePointThrottled": "Windows son 24 saat içinde zaten bir nokta oluşturduğu için yeni nokta eklemedi; mevcut nokta sizi korur.",
+    "NoRestorePoints": "Geri yükleme noktası bulunamadı."
+  },
+  "Startup": {
+    "RequirementsTitle": "Sistem gereksinimleri",
+    "WindowsTooOld": "Zelora Tune with AI, Windows 10 sürüm 2004 (derleme 19041) veya daha yenisini gerektirir. Bu bilgisayarda Windows {0} var. Lütfen Windows Update ile sisteminizi güncelleyin.",
+    "ErrorTitle": "Zelora Tune with AI başlatılamadı",
+    "UntrustedDataFolder": "Güvenli veri klasörü ({0}) yönetici olmayan bir hesaba ait. İçeriğine güvenilemeyeceği için uygulama başlatılmadı. Klasörü bir yönetici hesabıyla silip uygulamayı yeniden açın."
+  },
+  "Setup": {
+    "Welcome": "Zelora Tune with AI uygulamasına hoş geldiniz",
+    "Choose": "Uygulamayı bilgisayarınıza kurabilir ya da kurmadan, taşınabilir olarak çalıştırabilirsiniz. Bu seçim yalnızca bir kez sorulur.",
+    "InstallTitle": "Bilgisayara kur",
+    "UpdateTitle": "Kurulu sürümü güncelle",
+    "InstallButton": "Kur",
+    "UpdateButton": "{0} → {1} güncelle",
+    "InstallDescription": "Seçtiğiniz klasöre (varsayılan: Program Files) kurulur, Başlat menüsüne ve \"Uygulamalar ve özellikler\" listesine eklenir. Zamanlanmış temizlik ve oturum açılışında başlatma yalnızca kurulu sürümde kullanılabilir.",
+    "DesktopShortcut": "Masaüstü kısayolu oluştur",
+    "PortableTitle": "Taşınabilir çalıştır",
+    "PortableDescription": "Hiçbir şey kurulmaz. Ayarlar bu exe'nin yanındaki ZeloraTune.Data klasöründe tutulur; USB bellekten de çalışır.",
+    "PortableButton": "Taşınabilir başlat",
+    "ExistingInstall": "Bu bilgisayarda Zelora Tune with AI {0} kurulu.",
+    "OpenInstalled": "Kurulu sürümü aç",
+    "CloseRunningApp": "Zelora Tune with AI şu anda açık. Lütfen önce uygulamayı (sistem tepsisindeki simgesi dahil) kapatıp yeniden deneyin.",
+    "InstallFailed": "Kurulum tamamlanamadı. Yönetici yetkisiyle çalıştırdığınızdan emin olun ve yeniden deneyin.",
+    "PortableFolderFailed": "Bu klasöre yazılamıyor. Taşınabilir kullanım için exe'yi yazılabilir bir klasöre (örneğin Belgeler veya bir USB bellek) taşıyın.",
+    "UninstallConfirm": "Zelora Tune with AI bilgisayarınızdan kaldırılsın mı?",
+    "UninstallRemoveData": "Ayarlarınız, temizlik geçmişi ve karantinadaki yedekler de silinsin mi?\n\nHayır'ı seçerseniz yeniden kurduğunuzda kaldığınız yerden devam edersiniz.",
+    "Uninstalled": "Zelora Tune with AI kaldırıldı.",
+    "InstallPath": "Kurulum klasörü",
+    "InvalidPath": "Geçerli bir klasör yolu girin (örneğin C:\\Program Files\\Zelora Tune).",
+    "PathIsDriveRoot": "Doğrudan sürücü köküne kurulamaz; bir klasör seçin.",
+    "PathIsSystemFolder": "Windows veya Program Files klasörünün kendisine kurulamaz; içinde bir alt klasör seçin.",
+    "PathNotLocal": "Yalnızca bu bilgisayardaki sabit bir sürücüye kurulabilir.",
+    "ThemeHint": "Uygulama bu temayla açılır; istediğiniz zaman Ayarlar'dan değiştirebilirsiniz."
+  },
+  "Health": {
+    "Title": "Sistem sağlığı",
+    "Grade": {
+      "Excellent": "Mükemmel",
+      "Good": "İyi",
+      "Fair": "Orta",
+      "Poor": "Zayıf"
+    },
+    "Evaluating": "Değerlendiriliyor…",
+    "AllGood": "Her şey yolunda; yapılacak bir şey yok.",
+    "IssueCount": "{0:N0} öneri puanınızı yükseltebilir.",
+    "Refresh": "Yeniden değerlendir",
+    "Fix": "Düzelt",
+    "Issue": {
+      "DiskSpaceCritical": "Sistem sürücüsünde yalnızca {0:P0} boş alan kaldı.",
+      "DiskSpaceLow": "Sistem sürücüsündeki boş alan {0:P0}; %10'un altına düştü.",
+      "Junk": "{0} gereksiz dosya güvenle temizlenebilir.",
+      "Startup": "Başlangıçta {0:N0} program açılıyor ({1:N0} tanesi yüksek etkili).",
+      "BootSlow": "Son açılış {0:N0} saniye sürdü; bu oldukça yavaş.",
+      "BootModerate": "Son açılış {0:N0} saniye sürdü.",
+      "DiskFailing": "{0} diski arıza belirtileri gösteriyor. Verilerinizi hemen yedekleyin!",
+      "DiskWarning": "{0} diski uyarı veriyor; verilerinizi yedekleyin.",
+      "DiskWorn": "{0} SSD'sinin kalan ömrü %{1}.",
+      "AntivirusOff": "Etkin bir antivirüs koruması yok.",
+      "AntivirusOutdated": "Antivirüs tanımları güncel değil.",
+      "FirewallOff": "Güvenlik duvarı kapalı.",
+      "UacOff": "Kullanıcı Hesabı Denetimi (UAC) kapalı.",
+      "RebootPending": "Güncellemelerin tamamlanması için yeniden başlatma bekleniyor.",
+      "UpdatesOld": "Son Windows güncellemesi {0:N0} gün önce yüklendi.",
+      "Uptime": "Bilgisayar {0:N0} gündür yeniden başlatılmadı.",
+      "NeverCleaned": "Henüz hiç temizlik yapılmadı.",
+      "CleanupOverdue": "Son temizlik {0:N0} gün önce yapıldı."
+    }
+  },
+  "Smart": {
+    "Stage": {
+      "Collecting": "Dosyalar toplanıyor",
+      "Analyzing": "Görseller analiz ediliyor",
+      "Forgotten": "Unutulmuş dosyalar aranıyor"
+    },
+    "NotScanned": "Klasörlerinizi tarayarak öneri alın",
+    "Summary": "{0:N0} görsel analiz edildi · önerilerle {1} boşaltılabilir",
+    "Marked": "{0:N0} öğe işaretli · {1}",
+    "Remove": "İşaretlileri kaldır",
+    "RemoveHint": "İşaretli öğeler Geri Dönüşüm Kutusu'na taşınır; istediğiniz zaman geri alabilirsiniz.",
+    "RemoveConfirm": "{0:N0} öğe ({1}) Geri Dönüşüm Kutusu'na taşınacak. Devam edilsin mi?",
+    "Removed": "{0:N0} öğe Geri Dönüşüm Kutusu'na taşındı · {1} boşaltıldı.",
+    "Tile": {
+      "Similar": "{0:N0} grup · {1}",
+      "Files": "{0:N0} öğe · {1}"
+    },
+    "PrivacyTitle": "Gizlilik",
+    "PrivacyText": "Tüm analiz bu bilgisayarda yapılır; hiçbir dosya veya içerik dışarı gönderilmez. Uygulama yalnızca öneri sunar, siz onaylamadan hiçbir şey silinmez.",
+    "Review": "Önerileri gözden geçir",
+    "MarkSuggestions": "Önerileri işaretle",
+    "MarkHint": "Açık sekmedeki öneriler işaretlenir. Benzer fotoğraflarda her gruptan en iyi kare korunur.",
+    "IntroTitle": "Yapay zekâ destekli akıllı ayıklama",
+    "IntroText": "Seçtiğiniz klasörler cihaz üzerinde analiz edilir ve muhtemelen ihtiyacınız olmayan dosyalar önerilir:",
+    "IntroSimilar": "• Benzer fotoğraflar: seri çekimler, yeniden boyutlandırılmış veya düzenlenmiş kopyalar; her gruptan en net ve en büyük kare önerilir.",
+    "IntroForgotten": "• Unutulmuş dosyalar: eski kurulum dosyaları, yarım kalmış indirmeler, \"(1)\" kopyaları, eski arşivler, aylardır dokunulmamış proje derleme klasörleri.",
+    "IntroBlurry": "• Bulanık fotoğraflar: odak dışı ya da sarsıntılı kareler.",
+    "IntroScreenshots": "• Ekran görüntüleri: ad, klasör, ekran çözünürlüğü ve görsel yapıdan tanınır.",
+    "Tabs": {
+      "Similar": "Benzer fotoğraflar",
+      "Forgotten": "Unutulmuş dosyalar",
+      "Blurry": "Bulanık",
+      "Screenshots": "Ekran görüntüleri"
+    },
+    "Empty": "Bu kategoride öneri yok.",
+    "GroupHeader": "{0} benzer fotoğraf",
+    "GroupReclaim": "{0} boşaltılabilir",
+    "Best": "En iyi",
+    "Flag": {
+      "Blurry": "Bulanık · %{0} emin",
+      "Screenshot": "Ekran görüntüsü · %{0} emin"
+    },
+    "Reason": {
+      "OldInstaller": "Eski kurulum dosyası",
+      "PartialDownload": "Yarım kalmış indirme",
+      "DuplicateDownload": "Tekrar indirilmiş kopya",
+      "LargeUnused": "Uzun süredir kullanılmayan büyük dosya",
+      "StaleBuildOutput": "Eski proje derleme çıktısı",
+      "OldArchive": "Eski arşiv"
+    },
+    "LastUsed": "Son kullanım: {0}",
+    "CriteriaTitle": "Öneri ölçütleri",
+    "CriteriaHint": "Neyin \"eski\" sayılacağını siz belirleyin; değişiklikler bir sonraki taramada geçerli olur.",
+    "Rule": {
+      "OldInstaller": "{0} gündür kullanılmadı · ölçüt: İndirilenler'de {1}+ gün",
+      "OldArchive": "{0} gündür kullanılmadı · ölçüt: İndirilenler'de {1}+ gün",
+      "PartialDownload": "{0} gündür yarım · ölçüt: {1}+ gün",
+      "LargeUnused": "{0} gündür kullanılmadı · ölçüt: {2}+ ve {1}+ gün",
+      "StaleBuildOutput": "Proje {0} gündür değişmedi · ölçüt: {1}+ gün",
+      "DuplicateDownload": "Aynı klasörde aynı ad ve boyutta asıl dosya var"
+    }
+  },
+  "Force": {
+    "Title": "Zorla kaldır: {0}",
+    "Description": "Kaldırıcısı eksik ya da çalışmayan programlar için: program ve geride bıraktığı her şey taranır, incelemenizden sonra yedeklenerek silinir.",
+    "Step": {
+      "Prepare": "1 · Hazırlık",
+      "Analyze": "2 · Analiz",
+      "Review": "3 · İnceleme",
+      "Result": "4 · Sonuç"
+    },
+    "IntroTitle": "Nasıl çalışır?",
+    "Intro1": "• İsterseniz önce programın kendi kaldırıcısı çalıştırılır.",
+    "Intro2": "• Ardından kaldırma kaydı, Windows Installer kayıtları, kayıt defteri anahtarları ve değerleri, dosyalar, hizmetler, zamanlanmış görevler ve güvenlik duvarı kuralları taranır.",
+    "Intro3": "• Hiçbir şey hemen silinmez: bulunanları sekmeler halinde inceler, silinecekleri siz seçersiniz. Kayıt defteri anahtarlarının içeriğini silmeden önce görebilirsiniz.",
+    "RunUninstallerFirst": "Önce programın kendi kaldırıcısını dene",
+    "RunUninstallerFirstHint": "Önerilir. Kaldırıcı çalışmazsa ya da programı kaldıramazsa analiz yine yapılır.",
+    "SafetyNote": "Silmeden önce geri yükleme noktası oluşturulur ve silinen her şey yedeklenir; Yedekler ve Geri Yükleme sayfasından tek tıkla geri alınabilir.",
+    "Start": "Analizi başlat",
+    "RunningUninstaller": "Programın kendi kaldırıcısı çalıştırılıyor…",
+    "Analyzing": "Program ve izleri taranıyor…",
+    "EndingProcesses": "Çalışan işlemler sonlandırılıyor…",
+    "Tab": {
+      "Registry": "Kayıt defteri ({0:N0})",
+      "Files": "Dosyalar ve klasörler ({0:N0})",
+      "Other": "Hizmetler ve diğerleri ({0:N0})"
+    },
+    "ReviewSummary": "{0:N0} kayıt defteri girdisi, {1:N0} dosya ve klasör ({2}), {3:N0} hizmet, görev ve kural bulundu",
+    "Selected": "{0:N0} öğe seçili · {1}",
+    "Processes": "Programın klasöründen çalışan işlemler: {0}",
+    "EndProcesses": "Silmeden önce bu işlemleri sonlandır",
+    "EmptyTab": "Bu sekmede öğe yok.",
+    "Remove": "Seçilenleri kaldır",
+    "Confirm": "{0} için seçili {1:N0} öğe yedeklenip silinecek. Devam edilsin mi?",
+    "BackupDescription": "Zorla kaldırma: {0}",
+    "ProcessNotEnded": "İşlem sonlandırılamadı: {0}",
+    "Outcome": {
+      "Succeeded": "kaldırıldı",
+      "Skipped": "atlandı",
+      "Excluded": "korunuyor",
+      "Locked": "kullanımda",
+      "ScheduledForReboot": "yeniden başlatmada silinecek",
+      "AccessDenied": "erişim reddedildi",
+      "NotFound": "bulunamadı",
+      "Failed": "silinemedi"
+    },
+    "Done": "{0:N0} öğe kaldırıldı · {1} boşaltıldı.",
+    "DonePartial": "{0:N0} öğe kaldırıldı; {1:N0} öğe kaldırılamadı.",
+    "NothingLeft": "Program kaldırıldı ve geride hiçbir iz kalmadı.",
+    "NothingFound": "Bu program için kaldırılacak bir şey bulunamadı.",
+    "DoneTitle": "Program kaldırıldı",
+    "DonePartialTitle": "Program tamamen kaldırılamadı",
+    "RestoreHint": "Kaldırılan her şey Yedekler ve Geri Yükleme sayfasından geri yüklenebilir.",
+    "Problems": "Kaldırılamayanlar",
+    "LockedHint": "Bazı dosyalar kullanımda olduğu için silinemedi. Bilgisayar yeniden başlatıldığında silinebilirler.",
+    "DeleteOnRestart": "Yeniden başlatmada sil",
+    "RebootScheduled": "Kalan öğeler bir sonraki yeniden başlatmada silinecek ({0:N0}).",
+    "Finish": "Bitti",
+    "DoneCount": "{0:N0} öğe kaldırıldı."
+  },
+  "Registry": {
+    "Stage": {
+      "Scanning": "Taranıyor: {0}"
+    },
+    "NotScanned": "Hatalı girdileri bulmak için kayıt defterini tarayın",
+    "Clean": "Kayıt defterinde sorun bulunamadı",
+    "CleanHint": "Seçili kategorilerde var olmayan dosyalara işaret eden bir girdi yok.",
+    "Summary": "{0:N0} sorun bulundu · {1:N0} seçili",
+    "AllIssues": "Tüm sorunlar",
+    "Fix": "Seçilenleri onar",
+    "FixHint": "Seçili girdiler önce yedeklenir, sonra silinir.",
+    "FixConfirm": "{0:N0} kayıt defteri girdisi yedeklenip silinecek. Devam edilsin mi?",
+    "Fixed": "{0:N0} girdi onarıldı. Yedekler ve Geri Yükleme sayfasından geri alabilirsiniz.",
+    "FixedPartial": "{0:N0} girdi onarıldı; {1:N0} girdi onarılamadı.",
+    "RestorePointDescription": "Zelora Tune with AI: kayıt defteri temizliğinden önce",
+    "BackupDescription": "Kayıt defteri temizliği ({0:N0} girdi)",
+    "SafetyTitle": "Güvenli onarım",
+    "SafetyText": "Yalnızca kesin olarak var olmayan dosyalara işaret eden girdiler önerilir; sistem anahtarlarına asla dokunulmaz. Onarmadan önce geri yükleme noktası oluşturulur ve her girdi yedeklenir.",
+    "IntroTitle": "Kayıt defteri temizliği",
+    "IntroText": "Programlar kaldırıldığında kayıt defterinde artık var olmayan dosyalara işaret eden girdiler kalabilir. Bu girdiler şunlardır:",
+    "Intro1": "• Silinmiş programların kayıtları, başlangıç girdileri, dosya türleri ve güvenlik duvarı kuralları.",
+    "Intro2": "• Eksik paylaşılan DLL'ler, program yolları ve klasör kayıtları.",
+    "Intro3": "• İleri düzey kategoriler (COM, hizmetler, dosya türleri) varsayılan olarak seçili değildir.",
+    "Risk": {
+      "Safe": "Güvenli",
+      "Moderate": "Gözden geçirin",
+      "High": "İleri düzey"
+    },
+    "Category": {
+      "SharedDlls": {
+        "Name": "Eksik paylaşılan DLL'ler",
+        "Description": "Artık var olmayan DLL'lerin paylaşım sayaçları."
+      },
+      "ObsoleteSoftware": {
+        "Name": "Eski yazılım kayıtları",
+        "Description": "Kaldırıcısı ve klasörü silinmiş programların “Uygulamalar ve özellikler” kayıtları."
+      },
+      "AppPaths": {
+        "Name": "Program yolları",
+        "Description": "Silinmiş programların App Paths kayıtları."
+      },
+      "StartupEntries": {
+        "Name": "Başlangıç girdileri",
+        "Description": "Oturum açılırken var olmayan bir programı başlatmaya çalışan girdiler."
+      },
+      "MuiCache": {
+        "Name": "Program adı önbelleği",
+        "Description": "Gezginin silinmiş programlar için sakladığı ad önbelleği."
+      },
+      "InstallerFolders": {
+        "Name": "Installer klasörleri",
+        "Description": "Windows Installer'ın artık var olmayan klasör kayıtları."
+      },
+      "FirewallRules": {
+        "Name": "Güvenlik duvarı kuralları",
+        "Description": "Silinmiş programlar için kalan güvenlik duvarı kuralları."
+      },
+      "FileAssociations": {
+        "Name": "Dosya türleri",
+        "Description": "Bütün komutları silinmiş bir programı açan dosya türü ve “Birlikte aç” kayıtları."
+      },
+      "ComClasses": {
+        "Name": "COM / ActiveX bileşenleri",
+        "Description": "Sunucu dosyası silinmiş COM sınıfları. Sistem bileşenleri hariçtir."
+      },
+      "Services": {
+        "Name": "Eksik dosyalı hizmetler",
+        "Description": "Program dosyası silinmiş hizmetler (sürücüler ve sistem hizmetleri hariç)."
+      }
+    },
+    "Problem": {
+      "MissingFile": "Dosya bulunamadı: {0}",
+      "MissingFolder": "Klasör bulunamadı: {0}",
+      "MissingProgram": "Program bulunamadı: {0}",
+      "ObsoleteSoftware": "Artık yüklü olmayan program: {0}",
+      "FirewallRule": "Silinmiş programın kuralı: {0} ({1})"
+    },
+    "Preview": {
+      "Title": "Anahtar içeriği",
+      "Hint": "Silinmeden önce içeriğini görmek için bir kayıt defteri öğesi seçin.",
+      "Missing": "Bu anahtar artık yok.",
+      "WholeKey": "Anahtarın tamamı, {0:N0} alt anahtarıyla birlikte silinecek.",
+      "OneValue": "Yalnızca kırmızıyla işaretli değer silinecek.",
+      "More": "İlk {0} değer gösteriliyor.",
+      "Default": "(Varsayılan)",
+      "OpenInEditor": "Kayıt Defteri Düzenleyicisi'nde aç",
+      "NoValues": "Bu anahtarda değer yok.",
+      "WholeKeyOnly": "Anahtarın tamamı silinecek."
+    },
+    "FixConfirmHidden": "Bunların {0:N0} tanesi şu an listede görünmüyor (başka bir kategoride ya da filtre dışında).",
+    "KeptForUnticked": "İçinde işaretini kaldırdığınız girdiler bulunan {0:N0} anahtar silinmeyecek.",
+    "FixedKept": "{0:N0} girdi onarıldı; işaretsiz girdileri içeren {1:N0} anahtar korundu."
+  },
+  "Filter": {
+    "Search": "Ara…",
+    "Filters": "Filtreler",
+    "FiltersActive": "Filtreler ({0})",
+    "Result": "{0} / {1} gösteriliyor",
+    "Size": "Boyut",
+    "Min": "En az",
+    "Max": "En çok",
+    "From": "Başlangıç",
+    "To": "Bitiş",
+    "CheckState": "Seçim durumu",
+    "Clear": "Filtreleri temizle",
+    "SortBy": "Sıralama ölçütü",
+    "Direction": "Sıralama yönü (artan / azalan)",
+    "Date": {
+      "Modified": "Değiştirilme tarihi",
+      "LastUsed": "Son kullanım",
+      "Installed": "Kurulum tarihi",
+      "Created": "Oluşturulma tarihi"
+    },
+    "Group": {
+      "Reason": "Neden",
+      "Copies": "Kopya sayısı",
+      "Impact": "Etki",
+      "Location": "Konum",
+      "Scope": "Kapsam",
+      "Risk": "Risk",
+      "Findings": "Tarama sonucu",
+      "Hive": "Kök anahtar",
+      "Kind": "Tür",
+      "FileType": "Dosya türü",
+      "AppKind": "Uygulama türü",
+      "Architecture": "Mimari",
+      "Confidence": "Güven",
+      "Operation": "İşlem",
+      "Category": "Kategori"
+    },
+    "Copies": {
+      "Two": "2 kopya",
+      "Few": "3–5 kopya",
+      "Many": "6 ve üzeri"
+    },
+    "Findings": {
+      "Found": "Bir şey bulunan",
+      "Empty": "Boş olan"
+    },
+    "Hive": {
+      "HKLM": "HKLM (makine)",
+      "HKCU": "HKCU (kullanıcı)",
+      "HKCR": "HKCR (sınıflar)",
+      "HKU": "HKU (tüm kullanıcılar)",
+      "SVC": "Hizmet"
+    },
+    "Arch": {
+      "X64": "64 bit (x64)",
+      "X86": "32 bit (x86)",
+      "Arm64": "ARM64"
+    },
+    "Sort": {
+      "Default": "Varsayılan sıra",
+      "Name": "Ad",
+      "Size": "Boyut",
+      "FileSize": "Dosya boyutu",
+      "Date": "Tarih",
+      "LastUsed": "Son kullanım",
+      "Reason": "Neden",
+      "Reclaimable": "Kazanılacak alan",
+      "Wasted": "Boşa giden alan",
+      "Count": "Resim sayısı",
+      "Copies": "Kopya sayısı",
+      "Confidence": "Güven",
+      "Impact": "Etki",
+      "Publisher": "Yayımcı",
+      "Delay": "Tahmini gecikme",
+      "Risk": "Risk",
+      "Category": "Kategori",
+      "Location": "Konum",
+      "Problem": "Sorun",
+      "Operation": "İşlem"
+    }
+  },
+  "Window": {
+    "ExitFullScreen": "Tam ekrandan çık",
+    "ExitFullScreenHint": "Esc veya F11 tuşu da tam ekrandan çıkar"
+  },
+  "Debloat": {
+    "Loading": "Ayarların durumu okunuyor…",
+    "Summary": "{0:N0} / {1:N0} ayar etkin",
+    "Pending": "{0:N0} değişiklik uygulanmayı bekliyor",
+    "NoPending": "Bekleyen değişiklik yok. Bir anahtarı değiştirin veya hazır profil seçin.",
+    "ApplyChanges": "Değişiklikleri uygula",
+    "ApplyHint": "Önce geri yükleme noktası oluşturur ve değişecek ayarları yedekler.",
+    "Discard": "Vazgeç",
+    "PendingBadge": "Bekliyor",
+    "SideEffect": "Yan etkisi: {0}",
+    "RestartsExplorerNote": "Explorer yeniden başlatıldığında tam olarak görünür.",
+    "Presets": {
+      "Title": "Hazır profiller",
+      "Hint": "Profil yalnızca anahtarları seçer; Uygula'ya basana kadar hiçbir şey değişmez."
+    },
+    "Preset": {
+      "Recommended": {
+        "Name": "Güvenli / Önerilen",
+        "Description": "Telemetri, reklamlar, Bing araması, kilit ekranı ipuçları ve sponsorlu uygulama kurulumu kapanır. Xbox, Store ve temel araçlara dokunulmaz."
+      },
+      "Gaming": {
+        "Name": "Oyun ve düşük gecikme",
+        "Description": "Önerilen ayarlara ek olarak oyun kaydı (DVR) ve fare hızlandırması kapanır, Nihai Performans güç planı açılır, arama dizini durur."
+      },
+      "Strict": {
+        "Name": "Sıkı / Minimalist",
+        "Description": "Önerilen ayarlara ek olarak Copilot, Recall, pencere öğeleri, Cortana, OneDrive ve hata raporlama kapanır; güvenle kaldırılabilir uygulamalar seçilir."
+      }
+    },
+    "PresetSelected": "{0} profili seçildi: {1:N0} değişiklik bekliyor. Gözden geçirip Değişiklikleri uygula'ya basın.",
+    "PresetSelectedApps": "{0} profili seçildi: {1:N0} ayar değişikliği bekliyor ve Önceden yüklü uygulamalar sekmesinde {2:N0} uygulama seçildi. Gözden geçirip onaylayın.",
+    "Risk": {
+      "Safe": "Güvenli",
+      "Moderate": "Orta",
+      "Advanced": "Gelişmiş"
+    },
+    "State": {
+      "Applied": "Uygulandı",
+      "NotApplied": "Windows varsayılanı",
+      "Partial": "Kısmen uygulandı",
+      "NotAvailable": "Bu sürümde yok"
+    },
+    "ApplyConfirmTitle": "Değişiklikler uygulansın mı?",
+    "ApplyConfirm": "{0:N0} ayar uygulanacak, {1:N0} ayar Windows varsayılanına döndürülecek:",
+    "ConfirmApplyLine": "• {0} → uygula",
+    "ConfirmRevertLine": "• {0} → varsayılana döndür",
+    "ConfirmMore": "… ve {0:N0} tane daha",
+    "ApplyConfirmAdvanced": "Seçimde Gelişmiş riskli ayarlar var. Yan etkilerini okuduğunuzdan emin olun.",
+    "ApplyConfirmSafety": "Önce bir sistem geri yükleme noktası oluşturulur; değişecek kayıt defteri anahtarları ve hizmet ayarları Yedekler sayfasına kaydedilir. Her ayar bu sayfadan tek tıkla Windows varsayılanına döndürülebilir.",
+    "RestorePointDescription": "Zelora Tune: Windows ayarları",
+    "BackupDescription": "Windows ayarları ({0:N0} değişiklik)",
+    "Stage": {
+      "Applying": "Uygulanıyor: {0}",
+      "Removing": "Kaldırılıyor: {0}"
+    },
+    "Applied": "{0:N0} değişiklik uygulandı.",
+    "AppliedPartial": "{0:N0} değişiklik uygulandı; {1:N0} değişiklik tam uygulanamadı (ayrıntılar ilgili ayarın altında).",
+    "AccessDenied": "Windows bu ayarın değiştirilmesine izin vermedi (erişim engellendi).",
+    "NotFullyApplied": "Değişiklikten sonra ayar beklenen değerde değil; Windows, bir grup ilkesi veya güvenlik yazılımı engellemiş olabilir.",
+    "Explorer": {
+      "Title": "Explorer'ın yeniden başlatılması gerekiyor",
+      "Text": "Bazı değişiklikler görev çubuğu, Başlat menüsü ve Dosya Gezgini yeniden başlatıldığında görünür.",
+      "Restart": "Explorer'ı yeniden başlat",
+      "Confirm": "Görev çubuğu birkaç saniye kaybolup geri gelecek; açık Dosya Gezgini pencereleri kapanacak. Devam edilsin mi?",
+      "Restarting": "Explorer yeniden başlatılıyor…",
+      "Restarted": "Explorer yeniden başlatıldı.",
+      "Failed": "Explorer yeniden başlatılamadı. Değişikliklerin görünmesi için oturumu kapatıp yeniden açın."
+    },
+    "Tabs": {
+      "Apps": "Önceden yüklü uygulamalar",
+      "Privacy": "Telemetri ve reklamlar",
+      "Modern": "Yapay zekâ ve pencere öğeleri",
+      "Tweaks": "Arayüz ve performans",
+      "PrivacyIntro": "Windows'un kullanım verisi göndermesini, sizi reklamla hedeflemesini ve öneriler göstermesini sınırlayın. Bu ayarlar bilgisayarın çalışmasını etkilemez.",
+      "ModernIntro": "İstemediğiniz yapay zekâ özelliklerini, pencere öğelerini ve Windows'un kendiliğinden kurduğu uygulamaları kapatın.",
+      "TweaksIntro": "Dosya Gezgini, sağ tık menüsü, güç ve performans ayarları. Gelişmiş olanları yalnızca ne yaptığını biliyorsanız değiştirin.",
+      "Background": "Gizli başlangıç öğeleri",
+      "BackgroundIntro": "Görev Yöneticisi'nin Başlangıç listesinde görünmeyen ama Windows açılırken çalışan üçüncü taraf hizmetler ve oturum açılışında çalışan zamanlanmış görevler. Kapatılan hizmet açılışta başlamaz (Manuel başlatmaya alınır), program gerektiğinde onu yine başlatabilir; kapatılan görev çalışmaz."
+    },
+    "Apps": {
+      "Intro": "Windows ile önceden yüklü gelen Store uygulamaları. Microsoft Store, Uygulama Yükleyici (winget) ve çalışma zamanı kitaplıkları korunur; bu listede hiç görünmez.",
+      "Summary": "{0:N0} uygulama bulundu, {1:N0} seçili",
+      "None": "Kaldırılabilecek önceden yüklü uygulama bulunamadı.",
+      "Remove": "Seçilenleri kaldır",
+      "Deprovision": "Yeni kullanıcı hesaplarına da kurulmasın",
+      "DeprovisionHint": "Windows bu uygulamaları bilgisayarda açılan her yeni hesaba otomatik kurar. İşaretliyse bu da durdurulur.",
+      "Category": {
+        "SafeToRemove": "Güvenle kaldırılabilir",
+        "Caution": "Dikkat: Windows ekosistemi"
+      },
+      "Provisioned": "Yeni hesaplara kurulur",
+      "ProvisionedOnly": "Bu hesapta kurulu değil",
+      "ProvisionedHint": "Windows bu uygulamayı yeni kullanıcı hesaplarına otomatik kurar.",
+      "Removed": "Kaldırıldı",
+      "OpenStore": "Store'da aç",
+      "OpenStoreHint": "Uygulamayı Microsoft Store'dan yeniden yükleyin.",
+      "StoreFailed": "Microsoft Store açılamadı.",
+      "RemoveConfirm": "{0:N0} uygulama bu kullanıcı hesabından kaldırılacak:",
+      "RemoveConfirmCaution": "Seçimde Windows ekosistemine ait {0:N0} uygulama var; bunları kullanıyorsanız seçimi kaldırın.",
+      "RemoveConfirmDeprovision": "Windows bu uygulamaları yeni kullanıcı hesaplarına da kurmayacak.",
+      "RemoveConfirmRestore": "Önce bir geri yükleme noktası oluşturulur. Kaldırılan uygulamalar Microsoft Store'dan yeniden yüklenebilir.",
+      "RestorePointDescription": "Zelora Tune: önceden yüklü uygulamalar",
+      "RemovedStatus": "{0:N0} uygulama kaldırıldı.",
+      "RemovedPartial": "{0:N0} uygulama kaldırıldı; {1:N0} uygulama kaldırılamadı.",
+      "Protected": "Korunan uygulama; kaldırılmaz."
+    },
+    "Rule": {
+      "Telemetry": {
+        "Name": "Telemetriyi kapat",
+        "Description": "Bağlı Kullanıcı Deneyimleri ve Telemetri (DiagTrack) ile WAP push hizmetini devre dışı bırakır, tanılama verisi düzeyini en düşüğe ayarlar.",
+        "SideEffect": "Home ve Pro sürümlerinde Windows en az \"gerekli\" tanılama verisini göndermeye devam eder; tamamen kapatma yalnızca Enterprise ve Education'da geçerlidir."
+      },
+      "TelemetryTasks": {
+        "Name": "Telemetri görevlerini kapat",
+        "Description": "Uyumluluk Değerlendiricisi, ProgramDataUpdater ve Müşteri Deneyimini Geliştirme Programı zamanlanmış görevlerini devre dışı bırakır.",
+        "SideEffect": "Windows özellik güncellemesi öncesindeki uyumluluk denetimi daha geç yapılabilir."
+      },
+      "AdvertisingId": {
+        "Name": "Reklam kimliğini kapat",
+        "Description": "Uygulamaların size kişiselleştirilmiş reklam göstermek için kullandığı reklam kimliğini kapatır.",
+        "SideEffect": "Reklamlar kaybolmaz, yalnızca size göre seçilmez."
+      },
+      "TailoredExperiences": {
+        "Name": "Özel deneyimleri kapat",
+        "Description": "Microsoft'un tanılama verilerinize göre ipuçları, reklamlar ve öneriler sunmasını engeller.",
+        "SideEffect": "Belirgin bir yan etkisi yoktur."
+      },
+      "BingSearch": {
+        "Name": "Başlat aramasında Bing'i kapat",
+        "Description": "Başlat menüsü ve görev çubuğu aramasında web sonuçlarını ve arama önerilerini kapatır; yalnızca bilgisayarınızda arar.",
+        "SideEffect": "Dosya Gezgini'ndeki son aramalar listesi de görünmez."
+      },
+      "LockScreenTips": {
+        "Name": "Kilit ekranı ipuçlarını kapat",
+        "Description": "Kilit ekranındaki \"eğlenceli bilgiler\", ipuçları ve reklam içeriklerini kapatır.",
+        "SideEffect": "Windows Spotlight resimleri gelmeye devam eder; yalnızca üzerindeki metinler kalkar."
+      },
+      "Suggestions": {
+        "Name": "Öneri ve ipuçlarını kapat",
+        "Description": "Başlat menüsünde, Ayarlar'da ve bildirimlerde gösterilen önerilen uygulamaları, ipuçlarını ve \"Windows'tan daha fazla yararlanın\" ekranlarını kapatır.",
+        "SideEffect": "Yeni özellikleri tanıtan ipuçlarını da görmezsiniz."
+      },
+      "ErrorReporting": {
+        "Name": "Windows Hata Raporlama'yı kapat",
+        "Description": "Uygulamalar çöktüğünde Microsoft'a hata raporu gönderilmesini durdurur.",
+        "SideEffect": "Microsoft'un çökmeler için önerdiği çözümleri ve güvenilirlik geçmişindeki bazı ayrıntıları kaybedersiniz."
+      },
+      "ConsumerFeatures": {
+        "Name": "Sponsorlu uygulamaların otomatik kurulmasını engelle",
+        "Description": "Windows'un sizden habersiz Candy Crush, TikTok gibi önerilen uygulamaları indirip Başlat menüsüne eklemesini engeller.",
+        "SideEffect": "Daha önce kurulmuş olanlar kaldırılmaz; onları Önceden yüklü uygulamalar sekmesinden kaldırabilirsiniz."
+      },
+      "Copilot": {
+        "Name": "Windows Copilot'u kapat",
+        "Description": "Görev çubuğundaki Copilot düğmesini ve Windows Copilot ilkesini kapatır.",
+        "SideEffect": "Copilot uygulaması kuruluysa Önceden yüklü uygulamalar sekmesinden ayrıca kaldırılabilir."
+      },
+      "Recall": {
+        "Name": "Recall'u (yapay zekâ anlık görüntüleri) kapat",
+        "Description": "Copilot+ bilgisayarlarda ekranınızın düzenli olarak kaydedilip yapay zekâyla aranabilir hale getirilmesini kapatır.",
+        "SideEffect": "Recall zaman çizelgesi ve \"Tıkla ve Yap\" kullanılamaz."
+      },
+      "Widgets": {
+        "Name": "Pencere öğelerini kapat",
+        "Description": "Görev çubuğundaki Pencere Öğeleri (Haberler ve İlgi Alanları) panelini ve arka planda çalışan Widgets.exe'yi kapatır.",
+        "SideEffect": "Hava durumu ve haberler görev çubuğunda görünmez."
+      },
+      "Cortana": {
+        "Name": "Cortana'yı kapat",
+        "Description": "Cortana'nın aramaya ve sesli komutlara katılmasını grup ilkesiyle kapatır.",
+        "SideEffect": "Cortana'yı kullanıyorsanız artık çalışmaz."
+      },
+      "OneDrive": {
+        "Name": "OneDrive'ı devre dışı bırak",
+        "Description": "OneDrive'ın dosya eşitlemesini ve Dosya Gezgini'ndeki tümleşimini ilkeyle kapatır.",
+        "SideEffect": "OneDrive'daki dosyalar artık eşitlenmez ve yedeklenmez; bulutta ve bilgisayarda bulunan kopyalar silinmez."
+      },
+      "ClassicContextMenu": {
+        "Name": "Klasik sağ tık menüsünü geri getir",
+        "Description": "Windows 11'de sağ tıklandığında doğrudan tam (Windows 10 tarzı) menüyü açar; \"Daha fazla seçenek göster\" adımı kalkar.",
+        "SideEffect": "Windows 11'in yeni kompakt menüsü görünmez."
+      },
+      "ShowFileExtensions": {
+        "Name": "Dosya uzantılarını göster",
+        "Description": "Dosya Gezgini'nde .exe, .pdf, .jpg gibi uzantıları her zaman gösterir; \"fatura.pdf.exe\" gibi tuzakları fark etmenizi kolaylaştırır.",
+        "SideEffect": "Dosyayı yeniden adlandırırken uzantıyı yanlışlıkla değiştirebilirsiniz."
+      },
+      "ShowHiddenFiles": {
+        "Name": "Gizli dosyaları göster",
+        "Description": "Dosya Gezgini'nde gizli dosya ve klasörleri gösterir (korunan işletim sistemi dosyaları gizli kalır).",
+        "SideEffect": "Gizli dosyaları yanlışlıkla silmek veya taşımak kolaylaşır."
+      },
+      "OpenToThisPc": {
+        "Name": "Dosya Gezgini \"Bu bilgisayar\" ile açılsın",
+        "Description": "Dosya Gezgini'ni Giriş yerine sürücülerinizi gösteren \"Bu bilgisayar\" görünümüyle açar.",
+        "SideEffect": "Giriş sayfasındaki son kullanılan dosyalar ilk açılışta görünmez."
+      },
+      "GameDvr": {
+        "Name": "Oyun kaydını (Game DVR) kapat",
+        "Description": "Xbox Game Bar'ın arka planda oyun görüntüsü kaydetmesini kapatır; zayıf bilgisayarlarda kare hızını artırabilir.",
+        "SideEffect": "Game Bar ile oyun klibi kaydedemezsiniz."
+      },
+      "MouseAcceleration": {
+        "Name": "Fare hızlandırmasını kapat",
+        "Description": "\"İşaretçi hassasiyetini artır\" ayarını kapatır; imleç, fareyi ne kadar hareket ettirdiğinizle birebir orantılı hareket eder.",
+        "SideEffect": "İmleç ilk başta daha yavaş gelebilir; gerekirse işaretçi hızını Ayarlar'dan yükseltin."
+      },
+      "UltimatePerformance": {
+        "Name": "Nihai Performans güç planını etkinleştir",
+        "Description": "Windows'ta gizli olan Nihai Performans güç planının bir kopyasını oluşturup etkin plan yapar; işlemci ve diskler güç tasarrufuna geçmez.",
+        "SideEffect": "Elektrik tüketimi ve ısı artar; dizüstünde pil daha hızlı biter. Geri alındığında Dengeli plan etkinleşir."
+      },
+      "Hibernation": {
+        "Name": "Hazırda bekletmeyi kapat",
+        "Description": "Hazırda bekletmeyi kapatıp C: sürücüsündeki hiberfil.sys dosyasını silerek birkaç GB yer açar.",
+        "SideEffect": "Hızlı Başlangıç da kapanır ve bilgisayar biraz daha yavaş açılabilir; hazırda bekletme kullanılamaz."
+      },
+      "SysMain": {
+        "Name": "SysMain'i (Superfetch) kapat",
+        "Description": "Sık kullanılan uygulamaları belleğe önceden yükleyen SysMain hizmetini durdurur; çok az belleği olan sistemlerde disk kullanımını azaltabilir.",
+        "SideEffect": "Uygulamalar, özellikle HDD'de, daha yavaş açılabilir."
+      },
+      "SearchIndexing": {
+        "Name": "Arama dizinini kapat",
+        "Description": "Dosyaları arka planda dizine ekleyen Windows Search hizmetini durdurur; disk ve işlemci yükünü azaltır.",
+        "SideEffect": "Başlat menüsünde ve Dosya Gezgini'nde dosya araması çok yavaşlar; Outlook araması çalışmayabilir."
+      }
+    },
+    "Background": {
+      "None": "Açılışta başlayan gizli hizmet veya görev bulunamadı.",
+      "Summary": "{0:N0} öğe bulundu, {1:N0} tanesi açılışta başlıyor"
+    },
+    "ApplyConfirmBackground": "{0:N0} gizli başlangıç öğesi değişecek:",
+    "ConfirmEnableLine": "• {0} → açılışta başlasın",
+    "ConfirmDisableLine": "• {0} → açılışta başlamasın",
+    "RequiresRestartNote": "Bilgisayar yeniden başlatıldığında tam olarak etkin olur."
+  },
+  "Restart": {
+    "Title": "Yeniden başlatma gerekiyor",
+    "Text": "Yapılan değişikliklerin tamamen etkin olması için bilgisayarı yeniden başlatın.",
+    "Reason": {
+      "SystemSettings": "Windows ayarları ve hizmetler değiştirildi",
+      "PendingDeletes": "Bazı dosyalar yeniden başlatmada silinecek",
+      "Uninstall": "Kaldırılan bir program veya hizmet yeniden başlatma istiyor",
+      "Restore": "Geri yüklenen öğeler yeniden başlatmadan sonra etkin olur",
+      "DiskCheck": "Disk denetimi ve kötü sektör onarımı açılışta çalışacak"
+    },
+    "Now": "Şimdi yeniden başlat",
+    "Later": "Daha sonra",
+    "Cancel": "Yeniden başlatmayı iptal et",
+    "Confirm": "Açık belgelerinizi kaydedin. Bilgisayar {0:N0} saniye sonra yeniden başlatılacak; bu süre içinde iptal edebilirsiniz.",
+    "Scheduled": "Bilgisayar {0:N0} saniye içinde yeniden başlatılacak.",
+    "Cancelled": "Yeniden başlatma iptal edildi.",
+    "Failed": "Windows yeniden başlatmayı başlatmadı. Başlat menüsünden yeniden başlatın.",
+    "Message": "Zelora Tune: yapılan değişikliklerin etkin olması için bilgisayar yeniden başlatılıyor."
+  },
+  "Disk": {
+    "NotChecked": "Kontrol edilmedi",
+    "Verdict": {
+      "Unknown": "Bilinmiyor",
+      "Good": "Sağlıklı",
+      "Caution": "Dikkat",
+      "Bad": "Kötü durumda"
+    },
+    "Temperature": "{0} °C",
+    "Hot": "Fazla sıcak",
+    "Media": {
+      "Unknown": "Bilinmeyen tür",
+      "Hdd": "HDD (mekanik)",
+      "Ssd": "SSD",
+      "Nvme": "NVMe SSD"
+    },
+    "RepairLocked": "{0}: yazma tabanlı sektör onarımı flaş belleği gereksiz yere aşındırmamak için kilitli. SSD'ler kötü blokları kendi donanım yazılımıyla yönetir; salt okunur tarama ve sağlık bilgisi kullanılabilir.",
+    "Tabs": {
+      "Health": "Sağlık ve S.M.A.R.T.",
+      "Surface": "Yüzey taraması",
+      "Repair": "Onarım ve dosya sistemi"
+    },
+    "QuickCheck": "Hızlı sağlık kontrolü",
+    "QuickCheckHint": "S.M.A.R.T./NVMe değerlerini ve birimlerin \"kirli\" bitini okur; diske hiçbir şey yazmaz.",
+    "Findings": "Bulgular",
+    "NoSmartTable": "Bu disk ATA S.M.A.R.T. öznitelik tablosu sunmuyor. NVMe sürücüler sağlık değerlerini soldaki listede gösterir; bazı USB kutuları S.M.A.R.T. bilgisini hiç iletmez.",
+    "Value": {
+      "PowerOn": "Çalışma süresi",
+      "Hours": "{0:N0} saat",
+      "Wear": "Kullanılan ömür",
+      "Percent": "%{0}",
+      "Written": "Toplam yazılan",
+      "Read": "Toplam okunan",
+      "Spare": "Yedek alan",
+      "SpareOf": "%{0} (eşik %{1})",
+      "UnsafeShutdowns": "Güvensiz kapanmalar",
+      "MediaErrors": "Ortam hataları",
+      "PowerCycles": "Açılıp kapanma"
+    },
+    "Finding": {
+      "ThresholdExceeded": "{0} üreticinin hata eşiğine ulaştı; diskin arızalanması yakın olabilir. Verilerinizi hemen yedekleyin.",
+      "Reallocated": "{0:N0} sektör yedek alana taşınmış. Sayı artıyorsa disk bozuluyordur.",
+      "Pending": "{0:N0} okunamayan (bekleyen) sektör var. Önce verilerinizi kurtarın, sonra yüzey taraması ve onarım yapın.",
+      "Uncorrectable": "{0:N0} düzeltilemeyen sektör var; veri kaybı riski yüksek.",
+      "ReportedUncorrectable": "Disk {0:N0} düzeltilemeyen okuma hatası bildirmiş.",
+      "NvmeCritical": "NVMe sürücü kritik uyarı bildiriyor (kod {0}). Verilerinizi hemen yedekleyin.",
+      "NvmeSpare": "Yedek blokların yalnızca %{0}'i kaldı; eşiğin altında.",
+      "Worn": "Flaş belleğin dayanıklılığının %{0}'i kullanılmış; değiştirmeyi planlayın.",
+      "NvmeMediaErrors": "Sürücü {0:N0} ortam/veri bütünlüğü hatası kaydetmiş. Sayı artıyorsa önemli verilerinizi yedekleyin.",
+      "WindowsUnhealthy": "Windows bu diski sağlıksız olarak bildiriyor.",
+      "WindowsWarning": "Windows bu disk için uyarı bildiriyor.",
+      "Hot": "Disk {0} °C; bu tür için {1} °C üstü fazla sıcak. Havalandırmayı kontrol edin.",
+      "AllGood": "Disk kendi sağlık bilgisinde hiçbir sorun bildirmiyor.",
+      "NoSmart": "Disk S.M.A.R.T. bilgisi sağlamıyor (USB kutularında yaygındır). Durumu yüzey taramasıyla kontrol edin.",
+      "Dirty": "{0} birimi \"kirli\" işaretli: Windows bir sonraki açılışta onu denetleyecek.",
+      "CheckScheduled": "{0} için açılışta kötü sektör onarımı planlandı."
+    },
+    "Smart": {
+      "Column": {
+        "Name": "Öznitelik",
+        "Current": "Güncel",
+        "Worst": "En kötü",
+        "Threshold": "Eşik",
+        "Raw": "Ham değer",
+        "Status": "Durum"
+      },
+      "Vendor": "Üreticiye özel ({0})",
+      "VendorDescription": "Üreticinin tanımladığı bir değer; anlamı modele göre değişir. Eşiğe yaklaşmadıkça sorun sayılmaz.",
+      "01": {
+        "Name": "Ham okuma hata oranı",
+        "Description": "Diskin yüzeyden okurken düzeltmek zorunda kaldığı hataların oranı. Değer üreticiye özeldir; eşiğe yaklaşması önemlidir."
+      },
+      "02": {
+        "Name": "Veri aktarım performansı",
+        "Description": "Diskin genel aktarım verimi. Düşmesi mekanik sorunlara işaret edebilir."
+      },
+      "03": {
+        "Name": "Dönmeye başlama süresi",
+        "Description": "Plakaların tam hıza çıkma süresi. Uzaması motor veya yatak aşınmasına işaret edebilir."
+      },
+      "04": {
+        "Name": "Başlatma/durdurma sayısı",
+        "Description": "Plakaların kaç kez dönmeye başlayıp durduğu. Bilgi amaçlıdır."
+      },
+      "05": {
+        "Name": "Yeniden ayrılan sektörler",
+        "Description": "Okunamadığı için yedek alana taşınan sektör sayısı. Sıfırdan büyükse disk yüzeyi bozulmaya başlamıştır; artıyorsa yedekleyin."
+      },
+      "07": {
+        "Name": "Konumlama hata oranı",
+        "Description": "Okuma kafasının doğru izi bulamadığı durumların oranı. Üreticiye özeldir."
+      },
+      "08": {
+        "Name": "Konumlama süresi performansı",
+        "Description": "Kafanın iz bulma hızının ortalaması. Düşmesi mekanik sorunlara işaret edebilir."
+      },
+      "09": {
+        "Name": "Çalışma saati",
+        "Description": "Diskin açık kaldığı toplam süre. Bilgi amaçlıdır."
+      },
+      "0A": {
+        "Name": "Dönme yeniden deneme sayısı",
+        "Description": "Plakaların ilk denemede hızlanamadığı durumlar. Sıfırdan büyükse motor veya güç sorunu olabilir."
+      },
+      "0B": {
+        "Name": "Kalibrasyon yeniden deneme sayısı",
+        "Description": "Kafa kalibrasyonunun tekrarlanması gereken durumlar."
+      },
+      "0C": {
+        "Name": "Açılıp kapanma sayısı",
+        "Description": "Diskin kaç kez açılıp kapandığı. Bilgi amaçlıdır."
+      },
+      "AD": {
+        "Name": "Aşınma dengeleme sayısı",
+        "Description": "SSD'de bellek hücrelerinin ortalama silinme sayısı; kalan ömrün göstergesidir."
+      },
+      "B1": {
+        "Name": "Aşınma dengeleme sayısı",
+        "Description": "SSD'de bellek hücrelerinin kullanılmış dayanıklılığı. Değer düştükçe kalan ömür azalır."
+      },
+      "B7": {
+        "Name": "SATA hız düşürme hataları",
+        "Description": "Bağlantının daha düşük hıza düşürülmesi gereken durumlar. Genellikle kablo veya bağlantı sorunudur."
+      },
+      "B8": {
+        "Name": "Uçtan uca hata",
+        "Description": "Disk içindeki önbellek ile ortam arasında veri bozulması. Sıfırdan büyükse ciddi bir donanım sorunudur."
+      },
+      "BB": {
+        "Name": "Bildirilen düzeltilemeyen hatalar",
+        "Description": "Diskin düzeltemediği ve bilgisayara bildirdiği okuma hataları. Sıfırdan büyükse veri kaybı riski vardır."
+      },
+      "BC": {
+        "Name": "Komut zaman aşımı",
+        "Description": "Disk yanıt veremediği için iptal edilen komutlar. Güç veya bağlantı sorununa işaret edebilir."
+      },
+      "BD": {
+        "Name": "Yüksek uçuş yazmaları",
+        "Description": "Kafanın normalden yüksekte yazdığı durumlar; sarsıntı veya titreşim belirtisi olabilir."
+      },
+      "BE": {
+        "Name": "Hava akışı sıcaklığı",
+        "Description": "Disk içindeki hava sıcaklığı (°C)."
+      },
+      "BF": {
+        "Name": "Sarsıntı hata oranı",
+        "Description": "Sarsıntı veya darbe nedeniyle oluşan hatalar."
+      },
+      "C0": {
+        "Name": "Ani güç kesintisi geri çekmeleri",
+        "Description": "Güç kesildiğinde kafanın acil olarak park edildiği sayı."
+      },
+      "C1": {
+        "Name": "Yükleme döngüsü sayısı",
+        "Description": "Okuma kafasının park alanına girip çıkma sayısı. Bilgi amaçlıdır."
+      },
+      "C2": {
+        "Name": "Sıcaklık",
+        "Description": "Diskin anlık sıcaklığı (°C). Sabit diskler için 55 °C, SSD/NVMe için 70 °C üstü yüksektir."
+      },
+      "C3": {
+        "Name": "Donanımsal ECC kurtarma",
+        "Description": "Diskin hata düzeltme koduyla düzelttiği okumalar. Üreticiye özeldir."
+      },
+      "C4": {
+        "Name": "Yeniden ayırma olayları",
+        "Description": "Sektörlerin yedek alana taşınması için yapılan girişimler. Sıfırdan büyükse yüzey bozulmaya başlamıştır."
+      },
+      "C5": {
+        "Name": "Bekleyen sektörler",
+        "Description": "Okunamayan ve bir sonraki yazmada yeniden ayrılmayı bekleyen \"yumuşak\" kötü sektörler. Sıfırdan büyükse önce verilerinizi kurtarın."
+      },
+      "C6": {
+        "Name": "Düzeltilemeyen sektörler",
+        "Description": "Çevrimdışı taramada okunamayan sektörler. Sıfırdan büyükse veri kaybı riski yüksektir."
+      },
+      "C7": {
+        "Name": "UltraDMA CRC hataları",
+        "Description": "Veri kabloda bozulmuş. Genellikle SATA kablosu veya bağlantı sorunudur; diskin kendisi değil."
+      },
+      "E7": {
+        "Name": "Kalan SSD ömrü",
+        "Description": "SSD'nin tahmini kalan ömrü (yüzde). 10'un altına düşerse diski değiştirmeyi planlayın."
+      },
+      "E9": {
+        "Name": "Ortam aşınma göstergesi",
+        "Description": "Flaş belleğin aşınma düzeyi; 100'den aşağı doğru azalır."
+      },
+      "F1": {
+        "Name": "Toplam yazılan LBA",
+        "Description": "Diske yazılan toplam veri (LBA sayısı). Bilgi amaçlıdır."
+      },
+      "F2": {
+        "Name": "Toplam okunan LBA",
+        "Description": "Diskten okunan toplam veri (LBA sayısı). Bilgi amaçlıdır."
+      }
+    },
+    "SmartStatus": {
+      "Ok": "İyi",
+      "Warning": "Uyarı",
+      "Failing": "Eşik aşıldı",
+      "Info": "Bilgi"
+    },
+    "StartScan": "Taramayı başlat",
+    "FullScan": "Tüm sektörleri oku",
+    "FullScanHint": "Kapalıyken her hücreden birkaç örnek okunur ve harita dakikalar içinde dolar. Açıkken diskin tamamı okunur; büyük sabit disklerde saatler sürebilir.",
+    "ReadOnlyNote": "Tarama yalnızca okur; diske hiçbir şey yazılmaz.",
+    "Metric": {
+      "Speed": "Okuma hızı",
+      "Elapsed": "Geçen süre",
+      "Remaining": "Kalan süre"
+    },
+    "Speed": "{0:N1} MB/sn",
+    "Lba": "{0:N0} / {1:N0}",
+    "TimeHours": "{0}:{1:00}:{2:00}",
+    "TimeMinutes": "{0:00}:{1:00}",
+    "MapIntro": "Taramayı başlatın: disk binlerce hücreye bölünür ve her hücre okuma yanıt süresine göre renklenir. Bir hücreye tıklayarak LBA aralığını ve oradaki dosyayı görün.",
+    "Legend": {
+      "Title": "Renkler",
+      "Optimal": "İyi (< 50 ms)",
+      "Slow": "Yavaş (50–150 ms)",
+      "Degraded": "Çok yavaş (> 150 ms)",
+      "Bad": "Kötü sektör (okunamadı)",
+      "Repaired": "Onarıldı / yeniden eşlendi",
+      "Pending": "Henüz okunmadı"
+    },
+    "State": {
+      "Pending": "Henüz okunmadı",
+      "Optimal": "İyi",
+      "Slow": "Yavaş — yaşlanma belirtisi olabilir",
+      "Degraded": "Çok yavaş — bölge zorlanıyor",
+      "Bad": "Kötü sektör — okunamadı",
+      "Repaired": "Onarıldı"
+    },
+    "Block": {
+      "Title": "Seçili hücre",
+      "Hint": "Ayrıntıları görmek için haritada bir hücreye tıklayın.",
+      "Range": "LBA {0:N0} – {1:N0} ({2:N0} sektör)",
+      "Offset": "Bayt konumu {0:N0} · {1}",
+      "Latency": "En yavaş yanıt {0:N1} ms · {1:N1} MB/sn",
+      "NotRead": "Bu hücre henüz okunmadı.",
+      "BadLbas": "Okunamayan LBA'lar: {0}",
+      "FindFile": "Buradaki dosyayı bul",
+      "Repair": "Bu bölgeyi onar"
+    },
+    "File": {
+      "OutsideVolumes": "Bu bölge hiçbir birime ait değil (bölüm tablosu veya ayrılmamış alan).",
+      "System": "{0} (dosya sistemi veya sayfa dosyası; kurtarılamaz)",
+      "NotNtfs": "{0} NTFS değil; dosya eşlemesi yalnızca NTFS'de yapılabilir.",
+      "Free": "{0} birimi, küme {1:N0}: boş alan veya dosya sistemi meta verisi."
+    },
+    "Salvage": {
+      "Button": "Dosyadaki veriyi kurtar",
+      "Hint": "Dosyanın okunabilen her baytını seçtiğiniz klasöre kopyalar (hatalı bölgeler birkaç kez ve sektör sektör denenir). Kaynak dosyaya yazılmaz.",
+      "PickFolder": "Kurtarılan dosyanın kaydedileceği klasör (başka bir diskte olmalı)",
+      "Title": "Veri kurtarma",
+      "SameDrive": "Seçtiğiniz klasör hasarlı dosyayla aynı sürücüde. Arızalı bir diske yazmak durumu kötüleştirebilir. Yine de devam edilsin mi?",
+      "Complete": "Dosya eksiksiz kurtarıldı: {0}",
+      "Partial": "Kurtarıldı: {0}. Okunabilen {1}, okunamayan {2} (sıfırla dolduruldu; ayrıntılar .unreadable.txt dosyasında).",
+      "Progress": "Kurtarılıyor: {0}"
+    },
+    "ScanFailed": "Tarama durdu: {0}",
+    "ScanDenied": "Windows diske doğrudan okuma erişimi vermedi.",
+    "ScanSummary": "İyi {0:N0} · yavaş {1:N0} · çok yavaş {2:N0} · kötü {3:N0} hücre · {4} okundu",
+    "ScanCancelled": "Tarama iptal edildi; okunan hücreler haritada kaldı.",
+    "ScanBadHdd": "{0:N0} hücrede okunamayan sektör bulundu. Önce etkilenen dosyaları kurtarın, ardından Onarım sekmesinden kötü sektörleri onarın.",
+    "ScanBadFlash": "{0:N0} hücrede okunamayan sektör bulundu. Bir SSD'de bu ciddi bir belirtidir: önemli dosyalarınızı hemen başka bir diske kopyalayın.",
+    "ScanClean": "Okunamayan sektör bulunmadı.",
+    "Repair": {
+      "Title": "Kötü sektör onarımı",
+      "Confirm": "{0} birimi kötü sektörler için taranıp onarılacak (chkdsk /r). Bu, birimin boyutuna göre saatler sürebilir ve birim süre boyunca bağlantısı kesilir: üzerindeki açık dosyaları kapatın. Önemli verileri önce kurtarın. Devam edilsin mi?",
+      "ConfirmSystem": "{0} Windows tarafından kullanıldığı için onarım bir sonraki açılışta, Windows yüklenmeden önce çalışacak ve birimin boyutuna göre saatler sürebilir. Önemli verileri önce kurtarın. Planlansın mı?",
+      "Volume": "Birim",
+      "Button": "Kötü sektörleri onar (chkdsk /r)",
+      "Hint": "Okunabilen veriyi sağlam bölgelere taşır, kötü kümeleri işaretler ve diskin bekleyen sektörleri yeniden eşlemesini sağlar. Yalnızca sabit disklerde.",
+      "ScheduledNote": "Bu birim için açılışta onarım planlandı.",
+      "Unschedule": "Planlanan onarımı iptal et",
+      "HowTitle": "Nasıl çalışır?",
+      "StepA": "1. Veri kurtarma: Yüzey taramasında kötü bir hücreye tıklayın, oradaki dosyayı bulun ve okunabilen verisini başka bir diske kurtarın.",
+      "StepB": "2. Yeniden eşleme: chkdsk /r kötü bölgelere yeniden yazdığında disk, bekleyen \"yumuşak\" kötü sektörleri kendi yedek alanına taşır. Zelora Tune ham sektörlere hiçbir zaman doğrudan yazmaz.",
+      "StepC": "3. Kötü küme işaretleme: dosya sistemi okunamayan kümeleri işaretler ve bir daha kullanmaz. Windows birimi için bu adım açılışta çalışır."
+    },
+    "Check": {
+      "OnlineScan": "Çevrimiçi tarama (chkdsk /scan)",
+      "OnlineScanHint": "Birim kullanılırken dosya sistemini salt okunur denetler; her disk türünde güvenlidir.",
+      "Output": "chkdsk çıktısı",
+      "NotSupported": "{0} dosya sistemi chkdsk ile denetlenemez.",
+      "RepairLocked": "Kötü sektör onarımı yalnızca sabit disklerde kullanılabilir.",
+      "Scheduled": "{0} için onarım planlandı; bilgisayar yeniden başlatıldığında Windows yüklenmeden önce çalışacak.",
+      "Clean": "Sorun bulunmadı.",
+      "Fixed": "Hatalar bulundu ve düzeltildi.",
+      "Cleaned": "Dosya sisteminde temizlik yapıldı; hata yok.",
+      "Failed": "Denetim tamamlanamadı veya düzeltilemeyen hatalar var. Çıktıya bakın; gerekirse onarımı planlayın.",
+      "ExitCode": "chkdsk {0} koduyla bitti.",
+      "Unscheduled": "{0} için planlanan onarım iptal edildi."
+    },
+    "Export": {
+      "Title": "Tanı raporunu kaydet",
+      "Hint": "Sektör haritasını, S.M.A.R.T. tablosunu ve bulguları rapor olarak kaydeder.",
+      "Saved": "Rapor kaydedildi: {0}"
+    },
+    "Report": {
+      "Title": "Disk Doktoru tanı raporu",
+      "Capacity": "Kapasite",
+      "Media": "Tür",
+      "Serial": "Seri numarası",
+      "Sector": "Sektör boyutu (bayt)",
+      "Volumes": "Birimler",
+      "Health": "Sağlık",
+      "Temperature": "Sıcaklık",
+      "SurfaceScan": "Yüzey taraması — sektör haritası",
+      "BadLbas": "Okunamayan LBA'lar"
+    },
+    "Problems": {
+      "Title": "Sorunlu bölgeler",
+      "Summary": "{0:N0} kötü, {1:N0} çok yavaş, {2:N0} yavaş bölge",
+      "None": "Taramada sorunlu bölge bulunmadı.",
+      "Salvage": "Kurtar",
+      "SalvageHint": "Bu bölgedeki dosyayı bulur ve okunabilen verisini seçtiğiniz klasöre kurtarır. Kaynağa yazılmaz.",
+      "Repair": "Kötü sektörleri onar",
+      "RepairHint": "Sorunlu bölgelerin bulunduğu birimde chkdsk /r çalıştırır: okunabilen veri sağlam alana taşınır, kötü kümeler işaretlenir. Önce önemli dosyaları kurtarın.",
+      "Latency": "{0:N0} ms",
+      "NoFile": "Bu bölgede kurtarılacak bir kullanıcı dosyası yok: {0}",
+      "NoVolume": "Sorunlu bölgeler hiçbir birime ait değil; onarılacak dosya sistemi yok.",
+      "Repaired": "{0} onarıldı: kötü bölgeler yalıtıldı ve haritada camgöbeği gösteriliyor. Sonucu doğrulamak için taramayı yeniden çalıştırın."
+    },
+    "Benchmark": {
+      "Title": "Okuma ve yazma hızı testi",
+      "Start": "Hızı ölç",
+      "SizeHint": "Test dosyasının boyutu. Büyük dosya, diskin önbelleği dolduktan sonraki sürekli hızı da ölçer.",
+      "SequentialRead": "Sıralı okuma",
+      "SequentialWrite": "Sıralı yazma",
+      "RandomRead": "4K rastgele okuma",
+      "RandomWrite": "4K rastgele yazma",
+      "Random": "{0:N1} MB/sn · {1:N0} IOPS",
+      "Info": "{0} biriminde {1} test dosyasıyla, Windows önbelleği atlanarak ölçüldü.",
+      "Note": "Test, birimde geçici bir dosya yazar ve hemen siler; mevcut verilere dokunulmaz. 4K sonuçları tek seferde tek istekle (QD1) ölçülür.",
+      "Failed": "{0} biriminde hız testi yapılamadı: {1}",
+      "Stage": {
+        "SequentialWrite": "Sıralı yazma ölçülüyor…",
+        "SequentialRead": "Sıralı okuma ölçülüyor…",
+        "RandomWrite": "4K rastgele yazma ölçülüyor…",
+        "RandomRead": "4K rastgele okuma ölçülüyor…"
+      }
+    },
+    "Item": {
+      "Scanning": "taranıyor %{0:N0}",
+      "Scanned": "tarandı"
+    }
+  }
+}

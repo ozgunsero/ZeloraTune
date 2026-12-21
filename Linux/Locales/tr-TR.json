@@ -1,0 +1,238 @@
+{
+  "_meta": {
+    "culture": "tr-TR",
+    "displayName": "Turkish",
+    "nativeName": "Türkçe",
+    "rtl": false
+  },
+  "_note": "Linux overlay: loaded after Locales/tr-TR.json; overrides key by key. Generated; keep keys identical in every language.",
+  "About": {
+    "InstallConfirm": "Zelora Tune with AI bu kullanıcı için ~/.local/share/zeloratune klasörüne kurulacak, uygulama menüsüne eklenecek ve kurulu sürüm açılacak. Ayarlarınız taşınmaz. Devam edilsin mi?"
+  },
+  "App": {
+    "AdminRequired": "Bazı işlemler yönetici (root) yetkisi ister; parolanız sorulur."
+  },
+  "Backups": {
+    "CreateRestorePoint": "Şimdi anlık görüntü oluştur",
+    "Empty": "Henüz yedek yok. Zelora Tune with AI uygulamasının kaldırdığı başlangıç girdileri, servisler ve program artıkları burada görünür.",
+    "ManualRestorePoint": "Zelora Tune with AI: elle oluşturulan anlık görüntü",
+    "NoRestorePoints": "Anlık görüntü bulunamadı.",
+    "OpenSystemRestore": "Anlık görüntü aracını aç",
+    "RestorePoints": "Sistem anlık görüntüleri",
+    "RestorePointsHint": "Timeshift veya Snapper sistemi bir anlık görüntüdeki hâline döndürebilir. Geri yükleme o aracın kendi penceresinden ya da önyükleme menüsünden yapılır."
+  },
+  "Dashboard": {
+    "Boot": {
+      "Unavailable": "Açılış süresi okunamadı (systemd-analyze yok)."
+    },
+    "Disks": {
+      "NoCounters": "Ayrıntılı S.M.A.R.T. verisi yok (UDisks2 çalışmıyor ya da disk bildirmiyor)."
+    },
+    "Elevated": "root",
+    "NotElevated": "Standart kullanıcı (gerektiğinde parola sorulur)",
+    "Security": {
+      "Antivirus": "Koruma (AppArmor / SELinux)",
+      "RestorePoint": "Son sistem anlık görüntüsü",
+      "Uac": "Yetki istemi (polkit / sudo)",
+      "Updates": "Sistem güncellemeleri"
+    },
+    "Temps": {
+      "CpuMissing": "İşlemci sıcaklığı bu anakartta çekirdek tarafından bildirilmiyor.",
+      "None": "Bu bilgisayar çekirdeğe (hwmon) sıcaklık bildirmiyor. lm-sensors kurmak yardımcı olabilir."
+    }
+  },
+  "Enums": {
+    "DeletionMethod": {
+      "RecycleBin": "Çöp kutusuna taşı"
+    }
+  },
+  "Files": {
+    "RecycleAborted": "Çöp kutusu işlemi iptal edildi.",
+    "RecycleFailed": "Çöp kutusuna taşınamadı: {0}"
+  },
+  "Force": {
+    "Intro2": "• Ardından ayar, veri ve önbellek klasörleri (~/.config, ~/.local/share, ~/.cache, ~/.var/app, ~/snap), başlangıç ve menü girdileri taranır.",
+    "Intro3": "• Hiçbir şey hemen silinmez: bulunanları inceler, silinecekleri siz seçersiniz.",
+    "ReviewSummary": "{0:N0} kayıt, {1:N0} dosya ve klasör ({2}), {3:N0} servis ve başlangıç girdisi bulundu",
+    "SafetyNote": "Silinen her şey önce yedeklenir (isteğe bağlı olarak sistem anlık görüntüsü de alınır); Yedekler ve Geri Yükleme sayfasından tek tıkla geri alınabilir."
+  },
+  "Health": {
+    "Issue": {
+      "AntivirusOff": "AppArmor/SELinux koruması etkin değil.",
+      "AntivirusOutdated": "ClamAV virüs tanımları güncel değil (freshclam).",
+      "Startup": "Oturum açılırken veya önyüklemede {0:N0} öğe başlıyor ({1:N0} tanesi yüksek etkili).",
+      "UacOff": "Yetki istemi devre dışı (sudo parola istemiyor).",
+      "UpdatesOld": "Son sistem güncellemesi {0:N0} gün önce yüklendi."
+    }
+  },
+  "Junk": {
+    "Category": {
+      "CargoCache": {
+        "Description": "İndirilmiş Rust paket arşivleri ve git kopyaları; gerektiğinde yeniden indirilir.",
+        "Name": "Cargo önbelleği"
+      },
+      "CoreDumps": {
+        "Description": "systemd-coredump ve apport tarafından tutulan çökme dökümleri (/var/lib/systemd/coredump, /var/crash).",
+        "Name": "Çökme dökümleri"
+      },
+      "FlatpakUnused": {
+        "Description": "Artık hiçbir uygulamanın kullanmadığı Flatpak çalışma zamanları ve uzantıları.",
+        "Name": "Kullanılmayan Flatpak bileşenleri"
+      },
+      "GoCache": {
+        "Description": "Go derleyicisinin ara çıktıları; bir sonraki derlemede yeniden oluşturulur.",
+        "Name": "Go derleme önbelleği"
+      },
+      "Journal": {
+        "Description": "systemd günlüğünün iki haftadan eski kayıtları. Eski hataları incelemek zorlaşır.",
+        "Name": "Sistem günlüğü (journal)"
+      },
+      "LinuxAppLogs": {
+        "Description": "Uygulamaların ~/.config ve ~/.local/state içinde bıraktığı bir haftadan eski günlük dosyaları.",
+        "Name": "Uygulama günlükleri"
+      },
+      "LinuxCrashReports": {
+        "Description": "ABRT, apport ve Sentry'nin kullanıcı klasöründe biriktirdiği hata raporları.",
+        "Name": "Uygulama hata raporları"
+      },
+      "LinuxFontCache": {
+        "Description": "fontconfig önbelleği; bir sonraki açılışta yeniden oluşturulur.",
+        "Name": "Yazı tipi önbelleği"
+      },
+      "LinuxNuGetCache": {
+        "Description": "İndirilmiş .NET paketlerinin HTTP önbelleği; gerektiğinde yeniden indirilir.",
+        "Name": "NuGet önbelleği"
+      },
+      "LinuxThumbnails": {
+        "Description": "Dosya yöneticisinin önizleme resimleri (~/.cache/thumbnails); gerektiğinde yeniden oluşturulur.",
+        "Name": "Küçük resim önbelleği"
+      },
+      "LinuxTrash": {
+        "Description": "Sildiğiniz ve çöp kutusunda bekleyen dosyalar (tüm sürücüler). Boşaltıldıktan sonra geri alınamaz.",
+        "Name": "Çöp Kutusu"
+      },
+      "LinuxUserTemp": {
+        "Description": "/tmp ve /var/tmp içinde size ait, en az bir gün önce bırakılmış dosyalar.",
+        "Name": "Geçici dosyalar"
+      },
+      "OrphanPackages": {
+        "Description": "Yalnızca bağımlılık olarak kurulmuş ve artık hiçbir programın ihtiyaç duymadığı paketler. Kaldırmadan önce listeyi gözden geçirin.",
+        "Name": "Gereksiz paketler"
+      },
+      "PackageCache": {
+        "Description": "Paket yöneticisinin (apt, dnf, pacman, zypper) kurduktan sonra sakladığı indirilmiş paketler.",
+        "Name": "Paket önbelleği"
+      },
+      "ShaderCache": {
+        "Description": "Mesa ve NVIDIA sürücülerinin derlenmiş gölgelendiricileri; oyunlar ilk açılışta yeniden derler.",
+        "Name": "Gölgelendirici önbellekleri"
+      },
+      "SnapRevisions": {
+        "Description": "snap'in geri dönüş için sakladığı devre dışı eski sürümler.",
+        "Name": "Eski snap sürümleri"
+      },
+      "YarnCache": {
+        "Description": "İndirilmiş JavaScript paketleri; gerektiğinde yeniden indirilir.",
+        "Name": "Yarn önbelleği"
+      }
+    },
+    "EmptyingRecycleBin": "Çöp kutusu boşaltılıyor…",
+    "NeedsAdmin": "Bu kategori yönetici (root) yetkisi gerektirir; temizlerken parolanız sorulur.",
+    "RecycleBinFailed": "Çöp kutusu tamamen boşaltılamadı."
+  },
+  "Linux": {
+    "AppImageNoUninstaller": "AppImage'lar kurulmaz, yalnızca tek bir dosyadır. Dosyayı ve menü girdisini kaldırmak için zorla kaldırmayı kullanın.",
+    "AuthorizationDenied": "Yetkilendirme iptal edildi veya reddedildi; hiçbir şey değiştirilmedi.",
+    "NoAuthenticationAgent": "Parola istenemedi: bu oturumda polkit kimlik doğrulama aracısı çalışmıyor (ör. WSL veya masaüstü ortamı olmayan oturumlar). Hiçbir şey değiştirilmedi.",
+    "Cleaning": {
+      "CrashDumps": "Çökme dökümleri siliniyor…",
+      "FlatpakUnused": "Kullanılmayan Flatpak bileşenleri kaldırılıyor…",
+      "Journal": "Sistem günlüğü küçültülüyor…",
+      "OrphanPackages": "Gereksiz paketler kaldırılıyor…",
+      "PackageCache": "Paket önbelleği temizleniyor…",
+      "SnapRevisions": "Eski snap sürümleri kaldırılıyor…",
+      "Trash": "Çöp kutusu boşaltılıyor…"
+    },
+    "HelperFailed": "Sistem aracı başarısız oldu (kod {0}).",
+    "HelperMissing": "Bu işlem için Zelora Tune yardımcı aracı gerekir. Uygulamayı dağıtımınızın paketiyle (.deb, .rpm veya AUR) kurun.",
+    "NoDisplay": "Zelora Tune with AI bir grafik oturumu (X11 veya Wayland) gerektirir. Terminalden kullanım için: ZeloraTune --diagnose veya --scheduled-clean.",
+    "NoSnapshotTool": "Anlık görüntü aracı yok. Sistem anlık görüntüleri için Timeshift veya Snapper kurun.",
+    "RemovalWouldBreakSystem": "Kaldırılmadı: paket yöneticisi bu paketle birlikte sistemin veya masaüstünün temel paketlerini de kaldıracaktı.",
+    "SnapshotNotConfigured": "{0} henüz yapılandırılmamış. {0} uygulamasını bir kez açıp kurulumu tamamlayın.",
+    "UnsupportedFileSystem": "{0} birimleri Linux'ta optimize edilmez (yalnızca ext4, btrfs, xfs ve f2fs)."
+  },
+  "Messages": {
+    "RestorePointCreated": "Sistem anlık görüntüsü oluşturuldu.",
+    "RestorePointFailed": "Sistem anlık görüntüsü oluşturulamadı: {0}"
+  },
+  "Module": {
+    "Safety": {
+      "Description": "Sistem anlık görüntülerine ve karantinadaki yedeklere göz atın; Zelora Tune with AI uygulamasının kaldırdığı her şeyi tek tıkla geri yükleyin."
+    },
+    "Uninstaller": {
+      "Description": "Paketleri, Flatpak, Snap ve AppImage uygulamalarını kaldırın; geride bıraktıkları ayar ve önbellek klasörlerini temizleyin."
+    }
+  },
+  "Performance": {
+    "ProtectedHint": "Bu servis masaüstünün veya ağın çalışması için gerekir; buradan kapatılamaz.",
+    "ShowOsComponents": "Sistem ve masaüstü bileşenlerini göster"
+  },
+  "Progress": {
+    "Stage": {
+      "CreatingRestorePoint": "Sistem anlık görüntüsü oluşturuluyor…"
+    }
+  },
+  "Safety": {
+    "RestorePointUnsupported": "Sistem anlık görüntüsü oluşturulamıyor: Timeshift veya Snapper kurulu değil ya da uygulama paketle kurulmamış."
+  },
+  "Settings": {
+    "InstalledOnly": "Bu özellik yalnızca kurulu sürümde kullanılabilir: başka kullanıcıların değiştiremeyeceği bir klasörden (paket kurulumu veya ~/.local/share) çalışması gerekir.",
+    "Safety": {
+      "Quarantine": "Silinen dosyaları, başlangıç girdilerini ve servisleri yedekle",
+      "RestorePointForceUninstall": "Zorla kaldırmadan önce sistem anlık görüntüsü oluştur",
+      "RestorePointRegistry": "Riskli değişikliklerden önce sistem anlık görüntüsü oluştur (Timeshift / Snapper)"
+    },
+    "Smart": {
+      "InstallerAgeHint": "İndirilenler'deki .deb, .rpm, .AppImage, .run, .iso ve .exe dosyaları bu kadar gündür açılmadıysa ve değişmediyse.",
+      "Intro": "Akıllı Temizleme'nin neyi öneri olarak göstereceğine bu değerler karar verir. Hiçbir şey kendiliğinden silinmez; öneriler yalnızca sizin onayınızla çöp kutusuna taşınır."
+    }
+  },
+  "Setup": {
+    "InstallDescription": "Bu kullanıcı için kurulur (varsayılan: ~/.local/share/zeloratune), uygulama menüsüne eklenir; root yetkisi gerekmez. Sistem genelinde kurulum ve otomatik güncellemeler için dağıtımınızın paketini (.deb, .rpm, AUR) kullanın.",
+    "InstallFailed": "Kurulum tamamlanamadı. Hedef klasöre yazma izniniz olduğundan emin olun ve yeniden deneyin.",
+    "InvalidPath": "Geçerli bir klasör yolu girin (örneğin ~/.local/share/zeloratune/app).",
+    "PathIsDriveRoot": "Doğrudan kök dizine veya ev klasörünün kendisine kurulamaz; bir alt klasör seçin.",
+    "PathIsSystemFolder": "Sistem klasörlerine (/usr, /etc, /var…) kurulamaz; ev klasörünüzde bir klasör seçin.",
+    "PathNotLocal": "Yalnızca yerel bir Linux dosya sistemine kurulabilir (ağ, FAT, exFAT ve NTFS olmaz)."
+  },
+  "Smart": {
+    "RemoveConfirm": "{0:N0} öğe ({1}) çöp kutusuna taşınacak. Devam edilsin mi?",
+    "RemoveHint": "İşaretli öğeler çöp kutusuna taşınır; istediğiniz zaman dosya yöneticisinden geri alabilirsiniz.",
+    "Removed": "{0:N0} öğe çöp kutusuna taşındı · {1} boşaltıldı."
+  },
+  "Startup": {
+    "UntrustedDataFolder": "Özel veri klasörü ({0}) başka bir kullanıcıya ait ya da başkalarının yazabileceği durumda. İçeriğine güvenilemeyeceği için uygulama başlatılmadı. Klasörü silip uygulamayı yeniden açın."
+  },
+  "Storage": {
+    "DeleteConfirm": "{0} ({1}) çöp kutusuna taşınsın mı?",
+    "DeleteToRecycleBin": "Çöp kutusuna taşı",
+    "Deleted": "{0} çöp kutusuna taşındı.",
+    "HotspotHint": "Bu klasörlerde çok sayıda küçük dosya var. Bu durum inode tüketir ve taramaları yavaşlatır; arşivlemeyi veya temizlemeyi düşünün.",
+    "OptimizeFailed": "Optimizasyon başarısız oldu (kod {0}).",
+    "Recommendation": {
+      "UnsupportedFileSystem": "{0} birimleri Linux'ta optimize edilmez."
+    }
+  },
+  "Uninstaller": {
+    "ConfirmMany": "{0:N0} program sırayla kaldırılsın mı? Paket yöneticisi kullanılacak; gerekirse parolanız sorulur.",
+    "ConfirmOne": "\"{0}\" kaldırılsın mı? Paket yöneticisi kullanılacak; gerekirse parolanız sorulur.",
+    "ForceHint": "Paket yöneticisinin kaldıramadığı ya da bir AppImage olan tek bir programı adım adım kaldırır: program ve bıraktığı ayar, önbellek, başlangıç ve menü girdileri taranır, siz inceleyip onayladıktan sonra yedeklenerek silinir.",
+    "Kind": {
+      "AppImage": "AppImage",
+      "Flatpak": "Flatpak",
+      "Package": "Paket",
+      "Snap": "Snap"
+    },
+    "ShowSystem": "Tüm paketleri göster (sistem bileşenleri dahil)"
+  }
+}

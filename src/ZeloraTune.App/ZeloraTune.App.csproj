@@ -1,0 +1,103 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>ZeloraTune.App</RootNamespace>
+    <AssemblyName>ZeloraTune</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\zeloratune.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <!--
+      UI code must resume on the UI thread, so CA2007 (ConfigureAwait) does not apply here.
+      CA1515: XAML-instantiated types are public by convention.
+    -->
+    <NoWarn>$(NoWarn);CA2007;CA1515</NoWarn>
+  </PropertyGroup>
+
+  <!--
+    Release packaging (build/publish.ps1 runs both steps):
+    1. `-p:InstallLayout=true`: the folder an installation lays out in Program Files: self-contained ZeloraTune.exe,
+       its assemblies and native libraries, Locales/ and the license files.
+    2. `-p:PublishSingleFile=true -p:InstallPayload=<layout.zip>`: one compressed, self-contained ZeloraTune.exe that
+       runs portable and carries step 1 (zipped) for "Install".
+    Neither ships debug symbols or XML docs.
+  -->
+  <PropertyGroup Condition="'$(InstallLayout)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <SelfContained>true</SelfContained>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <AllowedReferenceRelatedFileExtensions>none</AllowedReferenceRelatedFileExtensions>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Native packages (SkiaSharp, HarfBuzzSharp) ship .pdb files next to their DLLs; keep them out of the release. -->
+  <Target Name="RemoveSymbolsFromRelease" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(PublishSingleFile)' == 'true' Or '$(InstallLayout)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb' Or '%(Extension)' == '.xml'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The installed app reads translations and license texts from its program folder (see AppContent). -->
+  <Target Name="AddContentToInstallLayout" AfterTargets="ComputeResolvedFilesToPublishList" Condition="'$(InstallLayout)' == 'true'">
+    <ItemGroup>
+      <_InstallLocale Include="..\..\Locales\*.json" />
+      <_InstallLicense Include="..\..\LICENSE;..\..\NOTICE;..\..\THIRD-PARTY-NOTICES.txt" />
+      <ResolvedFileToPublish Include="@(_InstallLocale->'%(FullPath)')" RelativePath="Locales\%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+      <ResolvedFileToPublish Include="@(_InstallLicense->'%(FullPath)')" RelativePath="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The portable executable carries the install layout and unpacks it on "Install" (WindowsInstallation.LayOut). -->
+  <ItemGroup Condition="'$(InstallPayload)' != ''">
+    <EmbeddedResource Include="$(InstallPayload)" LogicalName="Setup/InstallPayload.zip" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <InternalsVisibleTo Include="ZeloraTune.App.Tests" />
+  </ItemGroup>
+
+  <!-- License texts sit next to the build output during development; the About page reads them via AppContent. -->
+  <ItemGroup>
+    <Content Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="..\..\NOTICE" Link="NOTICE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+    <Content Include="..\..\THIRD-PARTY-NOTICES.txt" Link="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+
+  <!-- The published app is a single executable: translations and license texts travel inside it (see AppContent). -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\Locales\*.json" LogicalName="Content/Locales/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="Content/LICENSE" />
+    <EmbeddedResource Include="..\..\NOTICE" LogicalName="Content/NOTICE" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="Content/THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Controls.DataGrid" Version="12.1.2" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.13" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.13" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ZeloraTune.Core\ZeloraTune.Core.csproj" />
+    <ProjectReference Include="..\ZeloraTune.Infrastructure\ZeloraTune.Infrastructure.csproj" />
+    <ProjectReference Include="..\ZeloraTune.Platform.Windows\ZeloraTune.Platform.Windows.csproj" />
+  </ItemGroup>
+
+</Project>

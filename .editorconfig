@@ -1,0 +1,22 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{json,xml,csproj,props,targets,slnx,axaml,manifest}]
+indent_size = 2
+
+[*.cs]
+# Apache-2.0 header on every source file; IDE0073 fails the build when it is missing or altered.
+file_header_template = Copyright 2026 Sero Yazılım\nSPDX-License-Identifier: Apache-2.0
+dotnet_diagnostic.IDE0073.severity = warning
+csharp_style_namespace_declarations = file_scoped:warning
+dotnet_style_qualification_for_field = false
+csharp_prefer_braces = when_multiline
+dotnet_sort_system_directives_first = true
+# Libraries must not capture the UI sync context.
+dotnet_diagnostic.CA2007.severity = warning

@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:h="using:ZeloraTune.App.Hosting"
+        x:Class="ZeloraTune.App.Views.TrayMenuWindow"
+        x:DataType="h:TrayMenu"
+        Title="{Binding Title}"
+        WindowDecorations="None"
+        ShowInTaskbar="False"
+        Topmost="True"
+        CanResize="False"
+        SizeToContent="WidthAndHeight"
+        Background="Transparent"
+        TransparencyLevelHint="Transparent">
+
+  <!-- Every brush is a theme token: the menu always matches the selected theme. -->
+  <Border Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
+          CornerRadius="10" Padding="6" MinWidth="250">
+    <StackPanel Spacing="2">
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="10,6,10,8">
+        <Image Source="/Assets/logo.png" Width="20" Height="20" />
+        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" VerticalAlignment="Center" />
+      </StackPanel>
+      <Border Height="1" Background="{DynamicResource CardBorderBrush}" Margin="4,0,4,4" />
+
+      <ItemsControl ItemsSource="{Binding Entries}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="h:TrayMenuEntry">
+            <Panel>
+              <Border Height="1" Background="{DynamicResource CardBorderBrush}" Margin="4,4" IsVisible="{Binding IsSeparator}" />
+              <Button Classes="tray" Command="{Binding Command}" IsVisible="{Binding !IsSeparator}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Left">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                  <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" Width="16" Height="16"
+                        IsVisible="{Binding HasIcon}" />
+                  <TextBlock Text="{Binding Label}" VerticalAlignment="Center" FontWeight="{Binding Weight}" />
+                </StackPanel>
+              </Button>
+            </Panel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </Border>
+</Window>

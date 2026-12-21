@@ -1,0 +1,18 @@
+Package: zeloratune
+Version: @VERSION@-1
+Architecture: @ARCH@
+Maintainer: Sero Yazılım <ozgun@ozgunsero.com.tr>
+Installed-Size: @SIZE@
+Depends: libc6 (>= 2.31), libgcc-s1, libstdc++6, zlib1g, libicu78 | libicu77 | libicu76 | libicu74 | libicu72 | libicu70, libfontconfig1, libx11-6, libice6, libsm6, polkitd | policykit-1, pkexec | policykit-1
+Recommends: udisks2, xdg-utils, libglib2.0-bin, zenity | kdialog
+Suggests: timeshift, flatpak, clamav
+Section: utils
+Priority: optional
+Homepage: https://ozgunsero.com.tr
+Description: Zelora Tune with AI - system cleaner and optimizer
+ A native PC cleanup and optimization suite for Ubuntu, Debian and Linux Mint:
+ health dashboard, storage analyzer, junk cleaner (caches, trash, browser data,
+ apt package cache, journal, old snap revisions, unused Flatpak runtimes),
+ duplicate finder, on-device smart cleanup, startup manager, game mode and an
+ uninstaller for packages, Flatpak, Snap and AppImage apps. Root operations run
+ through a polkit-protected helper; everything removed can be restored.

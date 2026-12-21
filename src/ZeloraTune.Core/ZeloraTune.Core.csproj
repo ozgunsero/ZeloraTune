@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Platform-agnostic domain layer. MUST NOT reference Win32, WMI, Registry,
+    Avalonia or any OS-specific package. Everything OS-bound lives behind the
+    IPlatform* interfaces declared here.
+  -->
+  <PropertyGroup>
+    <RootNamespace>ZeloraTune.Core</RootNamespace>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ZeloraTune.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,100 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!--
+    Design tokens. Surfaces are translucent so the OS backdrop (Mica / Acrylic) shows through
+    when glass is enabled; when it is not, the solid window brush sits underneath.
+  -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="WindowSolidBrush" Color="#0B1020" />
+      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B30B1020" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#0AFFFFFF" />
+      <SolidColorBrush x:Key="CardBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#1AFFFFFF" />
+      <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#121829" />
+      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#0C1120" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E8ECF5" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9AA4BC" />
+      <SolidColorBrush x:Key="GaugeTrackBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#2E2DD4BF" />
+      <SolidColorBrush x:Key="BadgeBrush" Color="#2E2DD4BF" />
+      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#5EEAD4" />
+      <SolidColorBrush x:Key="WarningForegroundBrush" Color="#FBBF24" />
+      <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#F87171" />
+      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#34D399" />
+      <Color x:Key="GlowColorA">#402DD4BF</Color>
+      <Color x:Key="GlowColorB">#408B5CF6</Color>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="WindowSolidBrush" Color="#F3F5FA" />
+      <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3F3F5FA" />
+      <SolidColorBrush x:Key="SidebarBrush" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="CardBrush" Color="#B8FFFFFF" />
+      <SolidColorBrush x:Key="CardBorderBrush" Color="#140F172A" />
+      <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#F6F7FB" />
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5B6478" />
+      <SolidColorBrush x:Key="GaugeTrackBrush" Color="#140F172A" />
+      <SolidColorBrush x:Key="NavHoverBrush" Color="#0A0F172A" />
+      <SolidColorBrush x:Key="NavSelectedBrush" Color="#260D9488" />
+      <SolidColorBrush x:Key="BadgeBrush" Color="#1F0D9488" />
+      <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#0F766E" />
+      <SolidColorBrush x:Key="WarningForegroundBrush" Color="#B45309" />
+      <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#0A0F172A" />
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#B91C1C" />
+      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#047857" />
+      <Color x:Key="GlowColorA">#332DD4BF</Color>
+      <Color x:Key="GlowColorB">#338B5CF6</Color>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Fluent expanders blend into the glass cards instead of drawing solid header bars. -->
+  <SolidColorBrush x:Key="ExpanderHeaderBackground" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderHeaderBackgroundPressed" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderHeaderBorderBrush" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPointerOver" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderHeaderBorderBrushPressed" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderContentBackground" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderContentBorderBrush" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderChevronBackground" Color="Transparent" />
+  <SolidColorBrush x:Key="ExpanderChevronBorderBrush" Color="Transparent" />
+  <x:Double x:Key="ExpanderMinHeight">30</x:Double>
+  <Thickness x:Key="ExpanderHeaderPadding">0,0,8,0</Thickness>
+
+  <!-- Theme-independent brand and data colors (validated for contrast on both surfaces). -->
+  <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="#14B8A6" Offset="0" />
+    <GradientStop Color="#8B5CF6" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="CpuGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#06B6D4" Offset="0" />
+    <GradientStop Color="#22D3EE" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="MemoryGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#7C3AED" Offset="0" />
+    <GradientStop Color="#A78BFA" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="DiskGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#059669" Offset="0" />
+    <GradientStop Color="#34D399" Offset="1" />
+  </LinearGradientBrush>
+
+  <SolidColorBrush x:Key="CpuLineBrush" Color="#22D3EE" />
+  <SolidColorBrush x:Key="MemoryLineBrush" Color="#A78BFA" />
+  <LinearGradientBrush x:Key="CpuFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Color="#5522D3EE" Offset="0" />
+    <GradientStop Color="#0022D3EE" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="MemoryFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Color="#55A78BFA" Offset="0" />
+    <GradientStop Color="#00A78BFA" Offset="1" />
+  </LinearGradientBrush>
+
+</ResourceDictionary>

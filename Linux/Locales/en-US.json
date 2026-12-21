@@ -1,0 +1,238 @@
+{
+  "_meta": {
+    "culture": "en-US",
+    "displayName": "English (United States)",
+    "nativeName": "English",
+    "rtl": false
+  },
+  "_note": "Linux overlay: loaded after Locales/en-US.json; overrides key by key. Generated; keep keys identical in every language.",
+  "About": {
+    "InstallConfirm": "Zelora Tune with AI will be installed for this user into ~/.local/share/zeloratune, added to the application menu, and the installed version will open. Your settings are not moved. Continue?"
+  },
+  "App": {
+    "AdminRequired": "Some operations need administrator (root) rights; you will be asked for your password."
+  },
+  "Backups": {
+    "CreateRestorePoint": "Create snapshot now",
+    "Empty": "No backups yet. Startup entries, services and program leftovers removed by Zelora Tune with AI appear here.",
+    "ManualRestorePoint": "Zelora Tune with AI: manual snapshot",
+    "NoRestorePoints": "No snapshots found.",
+    "OpenSystemRestore": "Open the snapshot tool",
+    "RestorePoints": "System snapshots",
+    "RestorePointsHint": "Timeshift or Snapper can return the system to the state of a snapshot. Restoring is done in that tool's own window or from the boot menu."
+  },
+  "Dashboard": {
+    "Boot": {
+      "Unavailable": "Start-up time could not be read (systemd-analyze is missing)."
+    },
+    "Disks": {
+      "NoCounters": "No detailed S.M.A.R.T. data (UDisks2 is not running, or the drive does not report it)."
+    },
+    "Elevated": "root",
+    "NotElevated": "Standard user (asks for your password when needed)",
+    "Security": {
+      "Antivirus": "Protection (AppArmor / SELinux)",
+      "RestorePoint": "Last system snapshot",
+      "Uac": "Privilege prompt (polkit / sudo)",
+      "Updates": "System updates"
+    },
+    "Temps": {
+      "CpuMissing": "The kernel does not report the processor temperature on this motherboard.",
+      "None": "This PC reports no temperatures to the kernel (hwmon). Installing lm-sensors may help."
+    }
+  },
+  "Enums": {
+    "DeletionMethod": {
+      "RecycleBin": "Move to trash"
+    }
+  },
+  "Files": {
+    "RecycleAborted": "The trash operation was cancelled.",
+    "RecycleFailed": "Could not move to the trash: {0}"
+  },
+  "Force": {
+    "Intro2": "• Then its settings, data and cache folders (~/.config, ~/.local/share, ~/.cache, ~/.var/app, ~/snap), startup and menu entries are scanned.",
+    "Intro3": "• Nothing is deleted right away: you review what was found and choose what goes.",
+    "ReviewSummary": "Found {0:N0} registrations, {1:N0} files and folders ({2}), {3:N0} services and startup entries",
+    "SafetyNote": "Everything removed is backed up first (optionally a system snapshot is taken too); it can be restored with one click from the Backups & Restore page."
+  },
+  "Health": {
+    "Issue": {
+      "AntivirusOff": "AppArmor/SELinux protection is not active.",
+      "AntivirusOutdated": "ClamAV virus definitions are out of date (freshclam).",
+      "Startup": "{0:N0} items start at boot or sign-in ({1:N0} with high impact).",
+      "UacOff": "The privilege prompt is off (sudo does not ask for a password).",
+      "UpdatesOld": "The last system update was installed {0:N0} days ago."
+    }
+  },
+  "Junk": {
+    "Category": {
+      "CargoCache": {
+        "Description": "Downloaded Rust crate archives and git checkouts; downloaded again when needed.",
+        "Name": "Cargo cache"
+      },
+      "CoreDumps": {
+        "Description": "Crash dumps kept by systemd-coredump and apport (/var/lib/systemd/coredump, /var/crash).",
+        "Name": "Crash dumps"
+      },
+      "FlatpakUnused": {
+        "Description": "Flatpak runtimes and extensions no app uses any more.",
+        "Name": "Unused Flatpak runtimes"
+      },
+      "GoCache": {
+        "Description": "The Go compiler's intermediate output; rebuilt at the next build.",
+        "Name": "Go build cache"
+      },
+      "Journal": {
+        "Description": "systemd journal entries older than two weeks. Older errors can no longer be looked up.",
+        "Name": "System journal"
+      },
+      "LinuxAppLogs": {
+        "Description": "Log files older than a week that apps left in ~/.config and ~/.local/state.",
+        "Name": "App logs"
+      },
+      "LinuxCrashReports": {
+        "Description": "Crash reports collected by ABRT, apport and Sentry in your home folder.",
+        "Name": "App crash reports"
+      },
+      "LinuxFontCache": {
+        "Description": "The fontconfig cache; rebuilt at the next start.",
+        "Name": "Font cache"
+      },
+      "LinuxNuGetCache": {
+        "Description": "HTTP cache of downloaded .NET packages; downloaded again when needed.",
+        "Name": "NuGet cache"
+      },
+      "LinuxThumbnails": {
+        "Description": "The file manager's preview images (~/.cache/thumbnails); rebuilt on demand.",
+        "Name": "Thumbnail cache"
+      },
+      "LinuxTrash": {
+        "Description": "Files you deleted that are waiting in the trash (all drives). They cannot be restored once it is emptied.",
+        "Name": "Trash"
+      },
+      "LinuxUserTemp": {
+        "Description": "Your own files in /tmp and /var/tmp left behind at least a day ago.",
+        "Name": "Temporary files"
+      },
+      "OrphanPackages": {
+        "Description": "Packages installed only as dependencies that no program needs any more. Review the list before removing.",
+        "Name": "Unneeded packages"
+      },
+      "PackageCache": {
+        "Description": "Downloaded packages the package manager (apt, dnf, pacman, zypper) keeps after installing them.",
+        "Name": "Package cache"
+      },
+      "ShaderCache": {
+        "Description": "Compiled shaders of the Mesa and NVIDIA drivers; games rebuild them on first start.",
+        "Name": "Shader caches"
+      },
+      "SnapRevisions": {
+        "Description": "Disabled old revisions snap keeps for rolling back.",
+        "Name": "Old snap revisions"
+      },
+      "YarnCache": {
+        "Description": "Downloaded JavaScript packages; downloaded again when needed.",
+        "Name": "Yarn cache"
+      }
+    },
+    "EmptyingRecycleBin": "Emptying the trash…",
+    "NeedsAdmin": "This category needs administrator (root) rights; you will be asked for your password when cleaning.",
+    "RecycleBinFailed": "The trash could not be emptied completely."
+  },
+  "Linux": {
+    "AppImageNoUninstaller": "AppImages are not installed, they are single files. Use force uninstall to remove the file and its menu entry.",
+    "AuthorizationDenied": "Authorization was cancelled or denied; nothing was changed.",
+    "NoAuthenticationAgent": "No password prompt could be shown: no polkit authentication agent runs in this session (e.g. WSL or a session without a desktop environment). Nothing was changed.",
+    "Cleaning": {
+      "CrashDumps": "Deleting crash dumps…",
+      "FlatpakUnused": "Removing unused Flatpak runtimes…",
+      "Journal": "Shrinking the system journal…",
+      "OrphanPackages": "Removing unneeded packages…",
+      "PackageCache": "Cleaning the package cache…",
+      "SnapRevisions": "Removing old snap revisions…",
+      "Trash": "Emptying the trash…"
+    },
+    "HelperFailed": "The system tool failed (code {0}).",
+    "HelperMissing": "This needs the Zelora Tune helper. Install the app from your distribution package (.deb, .rpm or AUR).",
+    "NoDisplay": "Zelora Tune with AI needs a graphical session (X11 or Wayland). From a terminal use: ZeloraTune --diagnose or --scheduled-clean.",
+    "NoSnapshotTool": "No snapshot tool is installed. Install Timeshift or Snapper for system snapshots.",
+    "RemovalWouldBreakSystem": "Not removed: the package manager would also have removed essential system or desktop packages with it.",
+    "SnapshotNotConfigured": "{0} is not set up yet. Open {0} once and finish its setup.",
+    "UnsupportedFileSystem": "{0} volumes are not optimized on Linux (ext4, btrfs, xfs and f2fs only)."
+  },
+  "Messages": {
+    "RestorePointCreated": "System snapshot created.",
+    "RestorePointFailed": "A system snapshot could not be created: {0}"
+  },
+  "Module": {
+    "Safety": {
+      "Description": "Browse system snapshots and quarantined backups, and restore anything Zelora Tune with AI removed with one click."
+    },
+    "Uninstaller": {
+      "Description": "Remove packages, Flatpak, Snap and AppImage apps, and wipe the settings and cache folders they leave behind."
+    }
+  },
+  "Performance": {
+    "ProtectedHint": "The desktop or the network needs this service; it cannot be turned off here.",
+    "ShowOsComponents": "Show system and desktop components"
+  },
+  "Progress": {
+    "Stage": {
+      "CreatingRestorePoint": "Creating a system snapshot…"
+    }
+  },
+  "Safety": {
+    "RestorePointUnsupported": "System snapshots are unavailable: Timeshift or Snapper is not installed, or the app was not installed from a package."
+  },
+  "Settings": {
+    "InstalledOnly": "Only available in the installed version: the app must run from a folder other users cannot modify (a package install or ~/.local/share).",
+    "Safety": {
+      "Quarantine": "Back up removed files, startup entries and services",
+      "RestorePointForceUninstall": "Create a system snapshot before forced uninstalls",
+      "RestorePointRegistry": "Create a system snapshot before risky changes (Timeshift / Snapper)"
+    },
+    "Smart": {
+      "InstallerAgeHint": ".deb, .rpm, .AppImage, .run, .iso and .exe files in Downloads not opened or changed for this many days.",
+      "Intro": "These values decide what Smart cleanup suggests. Nothing is removed on its own; suggestions only go to the trash after you confirm."
+    }
+  },
+  "Setup": {
+    "InstallDescription": "Installed for this user (default: ~/.local/share/zeloratune) and added to the application menu; no root rights needed. For a system-wide install with automatic updates, use your distribution package (.deb, .rpm, AUR).",
+    "InstallFailed": "The installation could not be completed. Make sure you can write to the target folder and try again.",
+    "InvalidPath": "Enter a valid folder path (for example ~/.local/share/zeloratune/app).",
+    "PathIsDriveRoot": "Cannot install directly into the root or the home folder itself; choose a sub-folder.",
+    "PathIsSystemFolder": "Cannot install into system folders (/usr, /etc, /var…); choose a folder in your home folder.",
+    "PathNotLocal": "Can only be installed on a local Linux file system (not network, FAT, exFAT or NTFS)."
+  },
+  "Smart": {
+    "RemoveConfirm": "{0:N0} items ({1}) will be moved to the trash. Continue?",
+    "RemoveHint": "Marked items are moved to the trash, so you can restore them from the file manager at any time.",
+    "Removed": "{0:N0} items moved to the trash · {1} freed."
+  },
+  "Startup": {
+    "UntrustedDataFolder": "The private data folder ({0}) belongs to another user or can be written by others. Its contents cannot be trusted, so the app did not start. Delete the folder and open the app again."
+  },
+  "Storage": {
+    "DeleteConfirm": "Move {0} ({1}) to the trash?",
+    "DeleteToRecycleBin": "Move to trash",
+    "Deleted": "{0} was moved to the trash.",
+    "HotspotHint": "These folders contain a very large number of tiny files. They use up inodes and slow scans; consider archiving or cleaning them.",
+    "OptimizeFailed": "Optimization failed (code {0}).",
+    "Recommendation": {
+      "UnsupportedFileSystem": "{0} volumes are not optimized on Linux."
+    }
+  },
+  "Uninstaller": {
+    "ConfirmMany": "Uninstall {0:N0} programs one after another? The package manager will be used; you may be asked for your password.",
+    "ConfirmOne": "Uninstall \"{0}\"? The package manager will be used; you may be asked for your password.",
+    "ForceHint": "Removes one program the package manager cannot remove (or an AppImage) step by step: the program and the settings, caches, startup and menu entries it left are scanned, then backed up and deleted after you review and confirm.",
+    "Kind": {
+      "AppImage": "AppImage",
+      "Flatpak": "Flatpak",
+      "Package": "Package",
+      "Snap": "Snap"
+    },
+    "ShowSystem": "Show all packages (including system components)"
+  }
+}

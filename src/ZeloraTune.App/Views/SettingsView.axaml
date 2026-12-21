@@ -1,0 +1,568 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:s="using:ZeloraTune.App.ViewModels.Settings"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:views="using:ZeloraTune.App.Views"
+             x:Class="ZeloraTune.App.Views.SettingsView"
+             x:DataType="s:SettingsViewModel">
+
+  <UserControl.DataTemplates>
+    <!-- ComboBox items: re-localizing labels. -->
+    <DataTemplate DataType="vm:Choice">
+      <TextBlock Text="{Binding Label}" />
+    </DataTemplate>
+
+    <!-- Add/remove list editor. -->
+    <DataTemplate DataType="s:EditableListViewModel">
+      <StackPanel Spacing="8" Margin="0,4,0,0">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+          <TextBox Text="{Binding NewItem}" PlaceholderText="{l:Loc Settings.Exclusions.AddPlaceholder}" FlowDirection="LeftToRight">
+            <TextBox.KeyBindings>
+              <KeyBinding Gesture="Enter" Command="{Binding AddCommand}" />
+            </TextBox.KeyBindings>
+          </TextBox>
+          <Button Grid.Column="1" Content="{l:Loc Common.Add}" Command="{Binding AddCommand}" />
+          <Button Grid.Column="2" Content="{l:Loc Common.Browse}" Command="{Binding BrowseCommand}" IsVisible="{Binding CanBrowse}" />
+        </Grid>
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <Border Classes="card" Padding="12,6" CornerRadius="8" Margin="0,0,0,4">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{Binding}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" />
+                  <Button Grid.Column="1" Content="{l:Loc Common.Remove}" Padding="10,4"
+                          Command="{Binding $parent[ItemsControl].((s:EditableListViewModel)DataContext).RemoveCommand}"
+                          CommandParameter="{Binding}" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <DockPanel>
+    <!-- Header -->
+    <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="28,8,28,12">
+      <StackPanel Orientation="Horizontal" Spacing="14">
+        <TextBlock Classes="h1" Text="{l:Loc Settings.Title}" />
+        <Border Classes="badge" VerticalAlignment="Center" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+          <TextBlock Text="{Binding StatusText}" />
+        </Border>
+      </StackPanel>
+      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center" IsVisible="{Binding IsSettingsTab}">
+        <Button Content="{l:Loc Common.Import}" Command="{Binding ImportCommand}" />
+        <Button Content="{l:Loc Common.Export}" Command="{Binding ExportCommand}" />
+        <Button Content="{l:Loc Settings.ResetAll}" Command="{Binding ResetAllCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <TabControl SelectedIndex="{Binding SelectedTab}" Margin="28,0,0,0">
+      <TabItem Header="{l:Loc Settings.Tabs.Settings}">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="0,12,28,28" Spacing="16" MaxWidth="960" HorizontalAlignment="Left">
+
+        <!-- Game mode: one click -->
+        <Border Classes="card" DataContext="{Binding GameMode}" x:DataType="s:GameModeViewModel">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+            <Border Width="44" Height="44" CornerRadius="12" Background="{DynamicResource BadgeBrush}" VerticalAlignment="Top">
+              <Path Classes="icon filled" Data="M7.5,8.5 H16.5 A4.5,4.5 0 0 1 21,13 V14.5 A3,3 0 0 1 15.9,16.6 L14.3,15 H9.7 L8.1,16.6 A3,3 0 0 1 3,14.5 V13 A4.5,4.5 0 0 1 7.5,8.5 Z M7,11 V12 H6 V13 H7 V14 H8 V13 H9 V12 H8 V11 Z M15.5,11 A0.9,0.9 0 1 0 15.51,11 Z M17.5,13 A0.9,0.9 0 1 0 17.51,13 Z"
+                    Width="24" Height="24" HorizontalAlignment="Center" />
+            </Border>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="h2" Text="{l:Loc Settings.GameMode.Title}" />
+              <TextBlock Classes="muted" Text="{l:Loc Settings.GameMode.Description}" TextWrapping="Wrap" />
+              <TextBlock Text="{Binding StatusText}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,4,0,0" />
+              <TextBlock Classes="muted" Text="{Binding ClosedAppsText}" TextWrapping="Wrap"
+                         IsVisible="{Binding ClosedAppsText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="3" MinHeight="3" Margin="0,4,0,0" />
+            </StackPanel>
+            <ToggleSwitch Grid.Column="2" IsChecked="{Binding IsOn}" IsEnabled="{Binding CanToggle}" VerticalAlignment="Center"
+                          OnContent="{l:Loc Common.Enabled}" OffContent="{l:Loc Common.Disabled}" />
+          </Grid>
+        </Border>
+
+        <!-- General & appearance -->
+        <Border Classes="card" DataContext="{Binding General}" x:DataType="s:GeneralSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.Language}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" />
+            </Grid>
+            <StackPanel Spacing="8" Margin="0,6,0,8">
+              <TextBlock Text="{l:Loc Settings.General.Theme}" />
+              <ListBox Classes="themes" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" Background="Transparent">
+                <ListBox.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel ItemSpacing="8" LineSpacing="8" />
+                  </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="s:ThemeOptionViewModel">
+                    <StackPanel Width="124" Spacing="6">
+                      <Border Height="62" CornerRadius="10" Background="{Binding Background}" ClipToBounds="True"
+                              BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
+                        <Grid ColumnDefinitions="24,*">
+                          <Border Background="{Binding Surface}" Opacity="0.85" />
+                          <StackPanel Grid.Column="1" Margin="10,0" Spacing="6" VerticalAlignment="Center">
+                            <Border Height="8" CornerRadius="4" Background="{Binding AccentGradient}" />
+                            <Border Height="8" Width="38" HorizontalAlignment="Left" CornerRadius="4" Background="{Binding Secondary}" />
+                            <Border Height="6" Width="56" HorizontalAlignment="Left" CornerRadius="3" Background="{Binding Surface}" />
+                          </StackPanel>
+                        </Grid>
+                      </Border>
+                      <TextBlock Text="{Binding Label}" FontSize="12" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </StackPanel>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.GlassEffects}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding GlassEffects}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.Animations}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Animations}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.LaunchAtStartup}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding LaunchAtStartup}" OnContent="" OffContent="" IsEnabled="{Binding TasksAvailable}" />
+            </Grid>
+            <TextBlock Classes="warning" Text="{l:Loc Settings.InstalledOnly}" TextWrapping="Wrap" IsVisible="{Binding !TasksAvailable}" Margin="0,0,0,6" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.StartMinimized}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding StartMinimized}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.MinimizeToTrayOnClose}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding MinimizeToTrayOnClose}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.Notifications}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Notifications}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.CheckForUpdates}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding CheckForUpdates}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock Text="{l:Loc Settings.General.HardwareAcceleration}" />
+                <TextBlock Classes="muted" Text="{l:Loc App.RestartRequired}" IsVisible="{Binding RestartRequired}" />
+              </StackPanel>
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding HardwareAcceleration}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.General.MonitorInterval}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding MonitorInterval}" Minimum="250" Maximum="10000" Increment="250" FormatString="N0" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Scan & clean rules -->
+        <Border Classes="card" DataContext="{Binding JunkCleaner}" x:DataType="s:JunkCleanerSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.TempMinAge}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding TempMinAgeHours}" Minimum="0" Maximum="8760" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.TempMinSize}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding TempMinSizeKb}" Minimum="0" Maximum="1048576" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.DeveloperCaches}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding DeveloperCaches}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.BrowserCookies}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding BrowserCookies}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.BrowserHistory}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding BrowserHistory}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.PreservePasswords}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding PreservePasswords}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.PreserveBookmarks}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding PreserveBookmarks}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.LockedFilePolicy}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding LockedFileOptions}" SelectedItem="{Binding SelectedLockedFilePolicy}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.DeletionMethod}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding DeletionOptions}" SelectedItem="{Binding SelectedDeletionMethod}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.JunkCleaner.ConfirmBeforeCleaning}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding ConfirmBeforeCleaning}" OnContent="" OffContent="" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Duplicate finder -->
+        <Border Classes="card" DataContext="{Binding DuplicateFinder}" x:DataType="s:DuplicateFinderSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.HashAlgorithm}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding HashOptions}" SelectedItem="{Binding SelectedHash}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.MinSize}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding MinSizeBytes}" Minimum="1" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.MaxSize}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding MaxSizeMb}" Minimum="0" FormatString="N0" AllowSpin="True" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.PartialBlock}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding PartialBlockSize}" Minimum="512" Maximum="1048576" Increment="4096" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.Parallelism}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding Parallelism}" Minimum="0" Maximum="256" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.IncludeHidden}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding IncludeHidden}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.FollowLinks}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding FollowLinks}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.SmartSelect}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding SmartSelectOptions}" SelectedItem="{Binding SelectedSmartSelect}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.DeletionMethod}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding DeletionOptions}" SelectedItem="{Binding SelectedDeletionMethod}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.DuplicateFinder.BackupFolder}" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <TextBox Text="{Binding BackupFolder}" Width="260" FlowDirection="LeftToRight" />
+                <Button Content="{l:Loc Common.Browse}" Command="{Binding BrowseBackupFolderCommand}" />
+              </StackPanel>
+            </Grid>
+            <TextBlock Classes="label" Text="{l:Loc Settings.DuplicateFinder.IgnoredExtensions}" Margin="0,8,0,0" />
+            <ContentControl Content="{Binding IgnoredExtensions}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Smart cleanup criteria -->
+        <Border Classes="card" DataContext="{Binding SmartCleanup}" x:DataType="s:SmartCleanupSettingsViewModel">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="h2" Text="{Binding Title}" Margin="0,0,0,4" />
+            <views:SmartCriteriaView />
+          </StackPanel>
+        </Border>
+
+        <!-- Storage -->
+        <Border Classes="card" DataContext="{Binding Storage}" x:DataType="s:StorageSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Storage.LargeFileThreshold}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding LargeFileMb}" Minimum="1" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Storage.MicroFileMax}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding MicroFileKb}" Minimum="1" Maximum="1024" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Storage.HotspotCount}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding HotspotCount}" Minimum="100" Increment="500" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Storage.IncludeHidden}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding IncludeHidden}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Storage.AutoOptimize}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding AutoOptimize}" OnContent="" OffContent="" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Performance booster -->
+        <Border Classes="card" DataContext="{Binding Booster}" x:DataType="s:BoosterSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Booster.MinWorkingSet}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding MinWorkingSetMb}" Minimum="0" FormatString="N0" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Booster.ShowStartupImpact}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowStartupImpact}" OnContent="" OffContent="" />
+            </Grid>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Booster.GameModeServices}" FontWeight="Medium" />
+              <CheckBox Grid.Column="1" Content="{l:Loc Settings.Booster.UseDefaults}" IsChecked="{Binding UseDefaultGameServices}" />
+            </Grid>
+            <ContentControl Content="{Binding GameModeServices}" IsVisible="{Binding !UseDefaultGameServices}" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Booster.GameModeApps}" FontWeight="Medium" />
+              <CheckBox Grid.Column="1" Content="{l:Loc Settings.Booster.UseDefaults}" IsChecked="{Binding UseDefaultGameApps}" />
+            </Grid>
+            <ContentControl Content="{Binding GameModeApps}" IsVisible="{Binding !UseDefaultGameApps}" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Booster.WorkModeServices}" FontWeight="Medium" />
+              <CheckBox Grid.Column="1" Content="{l:Loc Settings.Booster.UseDefaults}" IsChecked="{Binding UseDefaultWorkServices}" />
+            </Grid>
+            <ContentControl Content="{Binding WorkModeServices}" IsVisible="{Binding !UseDefaultWorkServices}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Exclusions -->
+        <Border Classes="card" DataContext="{Binding Exclusions}" x:DataType="s:ExclusionsSettingsViewModel">
+          <StackPanel Spacing="6">
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <TextBlock Classes="muted" Text="{l:Loc Settings.Exclusions.Description}" Margin="0,0,0,8" />
+            <TextBlock Classes="label" Text="{l:Loc Settings.Exclusions.Folders}" />
+            <ContentControl Content="{Binding Folders}" />
+            <TextBlock Classes="label" Text="{l:Loc Settings.Exclusions.Extensions}" Margin="0,8,0,0" />
+            <ContentControl Content="{Binding Extensions}" />
+            <TextBlock Classes="label" Text="{l:Loc Settings.Exclusions.RegistryKeys}" Margin="0,8,0,0" />
+            <ContentControl Content="{Binding RegistryKeys}" />
+            <TextBlock Classes="label" Text="{l:Loc Settings.Exclusions.Processes}" Margin="0,8,0,0" />
+            <ContentControl Content="{Binding Processes}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Safety & backups -->
+        <Border Classes="card" DataContext="{Binding Safety}" x:DataType="s:SafetySettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Safety.RestorePointRegistry}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding RestorePointRegistry}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Safety.RestorePointForceUninstall}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding RestorePointForceUninstall}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Safety.Quarantine}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Quarantine}" OnContent="" OffContent="" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Safety.Retention}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding RetentionDays}" Minimum="1" Maximum="3650" FormatString="N0" IsEnabled="{Binding Quarantine}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Safety.ShredAlgorithm}" />
+              <ComboBox Grid.Column="1" ItemsSource="{Binding ShredOptions}" SelectedItem="{Binding SelectedShred}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <!-- Automation & scheduling -->
+        <Border Classes="card" DataContext="{Binding Automation}" x:DataType="s:AutomationSettingsViewModel">
+          <StackPanel Spacing="4">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+              <TextBlock Classes="h2" Text="{Binding Title}" />
+              <Button Grid.Column="1" Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Automation.Enabled}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding Enabled}" OnContent="" OffContent="" IsEnabled="{Binding TasksAvailable}" />
+            </Grid>
+            <TextBlock Classes="warning" Text="{l:Loc Settings.InstalledOnly}" TextWrapping="Wrap" IsVisible="{Binding !TasksAvailable}" Margin="0,0,0,6" />
+            <StackPanel Spacing="4" IsEnabled="{Binding Enabled}">
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc Settings.Automation.Frequency}" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding FrequencyOptions}" SelectedItem="{Binding SelectedFrequency}" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto" IsVisible="{Binding IsWeekly}">
+                <TextBlock Text="{l:Loc Settings.Automation.DayOfWeek}" />
+                <ComboBox Grid.Column="1" ItemsSource="{Binding DayOptions}" SelectedItem="{Binding SelectedDay}" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto" IsVisible="{Binding IsMonthly}">
+                <TextBlock Text="{l:Loc Settings.Automation.DayOfMonth}" />
+                <NumericUpDown Grid.Column="1" Value="{Binding DayOfMonth}" Minimum="1" Maximum="28" FormatString="N0" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc Settings.Automation.Time}" />
+                <TimePicker Grid.Column="1" SelectedTime="{Binding Time}" ClockIdentifier="24HourClock" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc Settings.Automation.OnlyWhenIdle}" />
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding OnlyWhenIdle}" OnContent="" OffContent="" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc Settings.Automation.OnlyOnAcPower}" />
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding OnlyOnAcPower}" OnContent="" OffContent="" />
+              </Grid>
+              <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                <TextBlock Text="{l:Loc Settings.Automation.Notify}" />
+                <ToggleSwitch Grid.Column="1" IsChecked="{Binding Notify}" OnContent="" OffContent="" />
+              </Grid>
+            </StackPanel>
+            <Separator Classes="row" />
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Automation.LowDiskTrigger}" />
+              <ToggleSwitch Grid.Column="1" IsChecked="{Binding LowDiskTrigger}" OnContent="" OffContent="" IsEnabled="{Binding TasksAvailable}" />
+            </Grid>
+            <Grid Classes="setting" ColumnDefinitions="*,Auto">
+              <TextBlock Text="{l:Loc Settings.Automation.LowDiskThreshold}" />
+              <NumericUpDown Grid.Column="1" Value="{Binding LowDiskThresholdGb}" Minimum="1" Maximum="100000" FormatString="N0" IsEnabled="{Binding LowDiskTrigger}" />
+            </Grid>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+      </TabItem>
+
+      <!-- About -->
+      <TabItem Header="{l:Loc Settings.Tabs.About}">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,12,28,28" Spacing="16" MaxWidth="960" HorizontalAlignment="Left">
+            <!-- Brand banner -->
+            <Border CornerRadius="16" ClipToBounds="True" Height="260" BorderThickness="1" BorderBrush="{DynamicResource CardBorderBrush}">
+              <Panel>
+                <Image Source="/Assets/about-banner.jpg" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                <!-- Text sits on the empty left part of the artwork; the emblem is on the right. -->
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left" Margin="36,0,0,0" Spacing="6" MaxWidth="460">
+                  <TextBlock Text="{l:Loc App.Title}" FontSize="34" FontWeight="Bold" Foreground="White" />
+                  <TextBlock Text="{l:Loc App.Tagline}" FontSize="15" Foreground="#CCE6F4F1" TextWrapping="Wrap" />
+                  <Border Classes="badge" HorizontalAlignment="Left" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding VersionText}" />
+                  </Border>
+                </StackPanel>
+              </Panel>
+            </Border>
+
+            <!-- What it does -->
+            <Border Classes="card">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="h2" Text="{l:Loc About.Features}" />
+                <ItemsControl ItemsSource="{Binding Features}">
+                  <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                      <UniformGrid Columns="2" ColumnSpacing="16" RowSpacing="14" />
+                    </ItemsPanelTemplate>
+                  </ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="s:AboutFeatureViewModel">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource BadgeBrush}" VerticalAlignment="Top">
+                          <Path Classes="icon" Classes.filled="{Binding IsIconFilled}" Data="{Binding Icon}" Width="18" Height="18" HorizontalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="2">
+                          <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                          <TextBlock Classes="muted" Text="{Binding Description}" TextWrapping="Wrap" />
+                        </StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+
+            <!-- Details -->
+            <Border Classes="card">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="h2" Text="{l:Loc About.Details}" Margin="0,0,0,8" />
+                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{l:Loc About.Developer}" />
+                  <TextBlock Grid.Column="1" Text="{l:Loc About.DeveloperName}" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{l:Loc About.VersionLabel}" />
+                  <TextBlock Grid.Column="1" Text="{Binding VersionNumber}" FontWeight="SemiBold" />
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <TextBlock Text="{l:Loc About.Updates}" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding UpdateStatus}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <Button Classes="accent" Content="{l:Loc About.UpdateNow}" Command="{Binding UpdateCommand}" IsVisible="{Binding IsUpdateAvailable}" Padding="10,4" />
+                    <Button Content="{l:Loc About.CheckForUpdates}" Command="{Binding CheckForUpdatesCommand}" Padding="10,4" />
+                  </StackPanel>
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{l:Loc About.LicenseLabel}" />
+                  <TextBlock Grid.Column="1" Text="Apache License 2.0" FontWeight="SemiBold" FlowDirection="LeftToRight" />
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <TextBlock Text="{l:Loc About.Installation}" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="{Binding InstallationText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Button Classes="accent" Content="{l:Loc Setup.InstallButton}" Command="{Binding InstallCommand}" IsVisible="{Binding IsPortable}" Padding="10,4" />
+                  </StackPanel>
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{l:Loc About.Runtime}" />
+                  <TextBlock Grid.Column="1" Text="{Binding RuntimeText}" FlowDirection="LeftToRight" />
+                </Grid>
+                <Grid Classes="setting" ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                  <TextBlock Text="{l:Loc About.DataFolder}" />
+                  <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                    <SelectableTextBlock Text="{Binding DataFolder}" FontSize="12" VerticalAlignment="Center" FlowDirection="LeftToRight"
+                                         Foreground="{DynamicResource TextSecondaryBrush}" />
+                    <Button Content="{l:Loc About.OpenFolder}" Command="{Binding OpenDataFolderCommand}" Padding="10,4" />
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+
+            <!-- License -->
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="{l:Loc About.Legal}" />
+                <TextBlock Text="{l:Loc About.License}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" Text="{l:Loc About.Disclaimer}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" Text="{l:Loc About.Copyright}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4,0,0">
+                  <Button Content="{l:Loc About.ViewLicense}" Command="{Binding ViewLicenseCommand}" />
+                  <Button Content="{l:Loc About.ViewNotices}" Command="{Binding ViewNoticesCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

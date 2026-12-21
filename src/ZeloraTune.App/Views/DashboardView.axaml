@@ -1,0 +1,332 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:controls="using:ZeloraTune.App.Controls"
+             x:Class="ZeloraTune.App.Views.DashboardView"
+             x:DataType="vm:DashboardViewModel">
+
+  <!-- Opens at the top: focus landing on a button further down must not scroll the page. -->
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled" BringIntoViewOnFocusChange="False">
+    <StackPanel Margin="28,8,28,28" Spacing="20" MaxWidth="1400">
+
+      <!-- Header + quick actions -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h1" Text="{l:Loc Dashboard.Title}" />
+          <TextBlock Classes="muted" Text="{l:Loc App.Tagline}" />
+          <TextBlock Classes="muted" Text="{Binding LastCleanupText}" FontWeight="Medium" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+          <Button Command="{Binding QuickScanCommand}" Padding="16,10">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Classes="icon" Data="{Binding ScanIcon}" Width="16" Height="16" />
+              <TextBlock Text="{l:Loc Dashboard.QuickScan}" VerticalAlignment="Center" />
+            </StackPanel>
+          </Button>
+          <Button Classes="accent" Command="{Binding BoostNowCommand}" Padding="16,10">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Classes="icon filled" Data="{Binding BoostIcon}" Width="16" Height="16" />
+              <TextBlock Text="{l:Loc Dashboard.BoostNow}" VerticalAlignment="Center" Foreground="White" />
+            </StackPanel>
+          </Button>
+        </StackPanel>
+      </Grid>
+
+      <!-- Health score + boot/uptime -->
+      <Grid ColumnDefinitions="3*,16,2*">
+        <Border Classes="card">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="24">
+            <StackPanel Spacing="6" VerticalAlignment="Top">
+              <Panel Width="150" Height="150">
+                <controls:RadialGauge Value="{Binding HealthScore}" ValueBrush="{DynamicResource AccentGradientBrush}" />
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <TextBlock Classes="metric" Text="{Binding HealthScoreText}" HorizontalAlignment="Center" />
+                  <TextBlock Classes="muted" Text="/ 100" HorizontalAlignment="Center" FontSize="12" />
+                </StackPanel>
+              </Panel>
+              <Border Classes="badge" HorizontalAlignment="Center" Classes.moderate="{Binding IsHealthFair}" Classes.high="{Binding IsHealthPoor}">
+                <TextBlock Text="{Binding HealthGradeText}" />
+              </Border>
+            </StackPanel>
+            <DockPanel Grid.Column="1">
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="h2" Text="{l:Loc Health.Title}" />
+                  <TextBlock Classes="muted" Text="{Binding HealthSummaryText}" TextWrapping="Wrap" />
+                </StackPanel>
+                <Button Grid.Column="1" Content="{l:Loc Health.Refresh}" Command="{Binding RefreshHealthCommand}" Padding="10,4" VerticalAlignment="Top" />
+              </Grid>
+              <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" IsVisible="{Binding IsEvaluating}" Height="3" MinHeight="3" Margin="0,0,0,8" />
+              <ItemsControl ItemsSource="{Binding HealthIssues}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:HealthIssueItemViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,3">
+                      <Border Classes="badge" Classes.high="{Binding IsSevere}" Classes.moderate="{Binding !IsSevere}" VerticalAlignment="Center" MinWidth="40">
+                        <TextBlock Text="{Binding PenaltyText}" HorizontalAlignment="Center" />
+                      </Border>
+                      <TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <Button Grid.Column="2" Content="{l:Loc Health.Fix}" Command="{Binding FixCommand}" IsVisible="{Binding HasFix}" Padding="10,3" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </DockPanel>
+          </Grid>
+        </Border>
+
+        <Border Grid.Column="2" Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Boot.Title}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="label" Text="{l:Loc Dashboard.Boot.LastBoot}" />
+                <TextBlock Text="{Binding LastBootDurationText}" FontSize="22" FontWeight="SemiBold" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock Classes="label" Text="{l:Loc Dashboard.Boot.Uptime}" />
+                <TextBlock Text="{Binding UptimeText}" FontSize="22" FontWeight="SemiBold" TextWrapping="Wrap" />
+              </StackPanel>
+            </Grid>
+            <controls:Sparkline Height="44" Values="{Binding BootHistory}" Capacity="2"
+                                Stroke="{DynamicResource CpuLineBrush}" Fill="{DynamicResource CpuFillBrush}" IsVisible="{Binding !BootUnavailable}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding BootHistoryText}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{l:Loc Dashboard.Boot.Unavailable}" IsVisible="{Binding BootUnavailable}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding BootSinceText}" />
+            <TextBlock Classes="warning" FontSize="12" Text="{l:Loc Dashboard.Boot.RestartHint}" IsVisible="{Binding ShowRestartHint}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Gauges -->
+      <UniformGrid Columns="3" ColumnSpacing="16">
+        <!-- CPU -->
+        <Border Classes="card">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+            <TextBlock Classes="label" Text="{l:Loc Dashboard.Cpu}" />
+            <Panel Grid.Row="1" Width="168" Height="168" Margin="0,12">
+              <controls:RadialGauge Value="{Binding CpuPercent}" ValueBrush="{DynamicResource CpuGaugeBrush}" />
+              <TextBlock Classes="metric" Text="{Binding CpuText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding CpuDetail}" HorizontalAlignment="Center" />
+            <controls:Sparkline Grid.Row="3" Height="44" Margin="0,14,0,0" Values="{Binding CpuHistory}"
+                                Capacity="{x:Static vm:DashboardViewModel.HistoryLength}"
+                                Stroke="{DynamicResource CpuLineBrush}" Fill="{DynamicResource CpuFillBrush}" />
+          </Grid>
+        </Border>
+
+        <!-- Memory -->
+        <Border Classes="card">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+            <TextBlock Classes="label" Text="{l:Loc Dashboard.Memory}" />
+            <Panel Grid.Row="1" Width="168" Height="168" Margin="0,12">
+              <controls:RadialGauge Value="{Binding MemoryPercent}" ValueBrush="{DynamicResource MemoryGaugeBrush}" />
+              <TextBlock Classes="metric" Text="{Binding MemoryText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding MemoryDetail}" HorizontalAlignment="Center" />
+            <controls:Sparkline Grid.Row="3" Height="44" Margin="0,14,0,0" Values="{Binding MemoryHistory}"
+                                Capacity="{x:Static vm:DashboardViewModel.HistoryLength}"
+                                Stroke="{DynamicResource MemoryLineBrush}" Fill="{DynamicResource MemoryFillBrush}" />
+          </Grid>
+        </Border>
+
+        <!-- System disk -->
+        <Border Classes="card">
+          <Grid RowDefinitions="Auto,Auto,Auto,*">
+            <TextBlock Classes="label" Text="{l:Loc Dashboard.Disk}" />
+            <Panel Grid.Row="1" Width="168" Height="168" Margin="0,12">
+              <controls:RadialGauge Value="{Binding DiskPercent}" ValueBrush="{DynamicResource DiskGaugeBrush}" />
+              <TextBlock Classes="metric" Text="{Binding DiskText}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+            <TextBlock Grid.Row="2" Classes="muted" Text="{Binding DiskDetail}" HorizontalAlignment="Center" />
+          </Grid>
+        </Border>
+      </UniformGrid>
+
+      <!-- Drives + disk health -->
+      <Grid ColumnDefinitions="*,16,*">
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{Binding DriveIcon}" Width="18" Height="18" />
+              <TextBlock Classes="h2" Text="{l:Loc Dashboard.Drives}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding Volumes}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="14" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:VolumeItemViewModel">
+                  <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding RootPath}" FontWeight="SemiBold" FlowDirection="LeftToRight" />
+                      <Border Classes="badge" IsVisible="{Binding IsSystem}">
+                        <TextBlock Text="{Binding SystemBadge}" />
+                      </Border>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                      <TextBlock Classes="muted" Text="{Binding ActivityText}" />
+                      <TextBlock Classes="muted" Text="{Binding Detail}" />
+                    </StackPanel>
+                    <ProgressBar Grid.Row="1" Grid.ColumnSpan="2" Margin="0,8,0,0" Height="6" MinHeight="6"
+                                 CornerRadius="3" Minimum="0" Maximum="100" Value="{Binding UsedPercent}" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Classes="card">
+          <StackPanel Spacing="12">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Disks.Title}" />
+            <ItemsControl ItemsSource="{Binding DiskHealthItems}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <StackPanel Spacing="12" />
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:DiskHealthItemViewModel">
+                  <StackPanel Spacing="3">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                      <StackPanel>
+                        <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted" FontSize="12" Text="{Binding TypeText}" />
+                      </StackPanel>
+                      <Border Grid.Column="1" Classes="badge" Classes.moderate="{Binding IsWarning}" Classes.high="{Binding IsCritical}" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding StatusText}" />
+                      </Border>
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" IsVisible="{Binding HasLife}">
+                      <ProgressBar Minimum="0" Maximum="100" Value="{Binding LifePercent}" Height="6" MinHeight="6" CornerRadius="3" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Classes="muted" FontSize="12" Text="{Binding LifeText}" />
+                    </Grid>
+                    <TextBlock Classes="muted" FontSize="12" Text="{Binding DetailsText}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Temperatures · network · cleanup summary -->
+      <Grid ColumnDefinitions="*,16,*,16,*">
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Temps.Title}" />
+            <ItemsControl ItemsSource="{Binding Temperatures}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:TemperatureItemViewModel">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,4">
+                    <StackPanel>
+                      <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="muted" FontSize="11.5" Text="{Binding SourceText}" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="badge" Classes.moderate="{Binding IsWarm}" Classes.high="{Binding IsHot}" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding ValueText}" />
+                    </Border>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Classes="muted" FontSize="12" Text="{l:Loc Dashboard.Temps.None}" IsVisible="{Binding NoTemperatures}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Dashboard.Temps.CpuMissing}" IsVisible="{Binding CpuTemperatureMissing}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Network.Title}" />
+            <TextBlock Classes="muted" FontSize="12" Text="{Binding NetworkConnectionText}" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding HasNetwork}">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="label" Text="{l:Loc Dashboard.Network.Download}" />
+                <TextBlock Text="{Binding DownloadText}" FontSize="18" FontWeight="SemiBold" />
+                <controls:Sparkline Height="36" Values="{Binding DownloadHistory}" Capacity="60"
+                                    Stroke="{DynamicResource CpuLineBrush}" Fill="{DynamicResource CpuFillBrush}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock Classes="label" Text="{l:Loc Dashboard.Network.Upload}" />
+                <TextBlock Text="{Binding UploadText}" FontSize="18" FontWeight="SemiBold" />
+                <controls:Sparkline Height="36" Values="{Binding UploadHistory}" Capacity="60"
+                                    Stroke="{DynamicResource MemoryLineBrush}" Fill="{DynamicResource MemoryFillBrush}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="4" Classes="card">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Cleanup.Title}" />
+            <StackPanel IsVisible="{Binding HasCleanups}" Spacing="2">
+              <TextBlock Text="{Binding CleanupTotalText}" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <TextBlock Classes="muted" FontSize="12" Text="{Binding CleanupCountText}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding RecentCleanups}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:CleanupItemViewModel">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,3">
+                    <StackPanel>
+                      <TextBlock Text="{Binding SourceText}" FontSize="12.5" />
+                      <TextBlock Classes="muted" FontSize="11.5" Text="{Binding DateText}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding BytesText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel IsVisible="{Binding !HasCleanups}" Spacing="8">
+              <TextBlock Classes="muted" FontSize="12" Text="{l:Loc Dashboard.Cleanup.Empty}" TextWrapping="Wrap" />
+              <Button Content="{l:Loc Dashboard.QuickScan}" Command="{Binding QuickScanCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Hardware · security -->
+      <Grid ColumnDefinitions="*,16,*">
+        <Border Classes="card">
+          <StackPanel Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <Path Classes="icon" Data="{Binding InfoIcon}" Width="18" Height="18" />
+              <TextBlock Classes="h2" Text="{l:Loc Dashboard.Hardware.Title}" />
+            </StackPanel>
+            <ItemsControl ItemsSource="{Binding HardwareRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:InfoRowViewModel">
+                  <Grid ColumnDefinitions="140,*" ColumnSpacing="12" Margin="0,4">
+                    <TextBlock Classes="muted" Text="{Binding Label}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+
+        <Border Grid.Column="2" Classes="card">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{l:Loc Dashboard.Security.Title}" />
+            <ItemsControl ItemsSource="{Binding SecurityRows}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:StatusRowViewModel">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,5">
+                    <Ellipse Classes="status" Classes.good="{Binding IsGood}" Classes.warning="{Binding IsWarning}" Classes.bad="{Binding IsBad}"
+                             Width="10" Height="10" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Value}" VerticalAlignment="Center" TextAlignment="Right" />
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

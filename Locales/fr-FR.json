@@ -1,0 +1,1919 @@
+{
+  "_meta": {
+    "culture": "fr-FR",
+    "displayName": "French",
+    "nativeName": "Français",
+    "rtl": false
+  },
+  "App": {
+    "Title": "Zelora Tune with AI",
+    "Tagline": "Nettoyez, optimisez et protégez votre PC",
+    "AdminRequired": "Certaines opérations nécessitent des droits d'administrateur.",
+    "RestartRequired": "Cette modification prendra effet au prochain démarrage de l'application."
+  },
+  "Nav": {
+    "Dashboard": "Tableau de bord",
+    "Storage": "Optimisation du stockage",
+    "Junk": "Nettoyage des fichiers inutiles",
+    "Duplicates": "Recherche de doublons",
+    "Performance": "Vitesse et démarrage",
+    "Uninstaller": "Désinstallation",
+    "Safety": "Sauvegardes et restauration",
+    "Settings": "Paramètres",
+    "TogglePane": "Réduire ou développer la navigation",
+    "Smart": "Nettoyage intelligent",
+    "Registry": "Nettoyeur de registre",
+    "Debloat": "Allègement et confidentialité",
+    "DiskDoctor": "Docteur Disque"
+  },
+  "Common": {
+    "Scan": "Analyser",
+    "Rescan": "Analyser à nouveau",
+    "Clean": "Nettoyer",
+    "Cancel": "Annuler",
+    "Apply": "Appliquer",
+    "Save": "Enregistrer",
+    "Reset": "Réinitialiser",
+    "ResetSection": "Réinitialiser cette section",
+    "Add": "Ajouter",
+    "Remove": "Supprimer",
+    "Browse": "Parcourir…",
+    "Close": "Fermer",
+    "Yes": "Oui",
+    "No": "Non",
+    "Enabled": "Activé",
+    "Disabled": "Désactivé",
+    "SelectAll": "Tout sélectionner",
+    "SelectNone": "Tout désélectionner",
+    "Details": "Détails",
+    "Restore": "Restaurer",
+    "Delete": "Supprimer",
+    "Export": "Exporter…",
+    "Import": "Importer…",
+    "Loading": "Chargement…",
+    "NoItems": "Rien à afficher.",
+    "Total": "Total",
+    "Size": "Taille",
+    "Name": "Nom",
+    "Path": "Chemin",
+    "Modified": "Modifié le",
+    "ErrorDetail": "Erreur : {0}",
+    "DurationMinutes": "{0} min {1} s",
+    "DurationSeconds": "{0} s"
+  },
+  "Units": {
+    "Byte": "o",
+    "KB": "Ko",
+    "MB": "Mo",
+    "GB": "Go",
+    "TB": "To",
+    "PB": "Po",
+    "EB": "Eo"
+  },
+  "Plural": {
+    "Files": {
+      "zero": "Aucun fichier",
+      "one": "{0:N0} fichier",
+      "other": "{0:N0} fichiers"
+    },
+    "Items": {
+      "zero": "Aucun élément",
+      "one": "{0:N0} élément",
+      "other": "{0:N0} éléments"
+    }
+  },
+  "Dashboard": {
+    "Title": "État du système",
+    "Cpu": "Processeur",
+    "Memory": "Mémoire",
+    "Disk": "Disque",
+    "HealthScore": "Indice de santé",
+    "QuickScan": "Analyse rapide",
+    "BoostNow": "Accélérer",
+    "LastCleanup": "Dernier nettoyage : {0}",
+    "NeverCleaned": "Aucun nettoyage n'a encore été effectué",
+    "ReclaimableSpace": "{0} peuvent être libérés",
+    "MemoryUsage": "{0} utilisés sur {1}",
+    "DiskFree": "{0} libres sur {1}",
+    "Elevated": "Administrateur",
+    "NotElevated": "Utilisateur standard",
+    "LogicalProcessors": "{0} processeurs logiques",
+    "DiskActive": "{0:P0} d'activité",
+    "SystemDrive": "Système",
+    "Drives": "Lecteurs",
+    "SystemInfo": "Système",
+    "Os": "Système d'exploitation",
+    "Architecture": "Architecture",
+    "Privileges": "Privilèges",
+    "LastCleanupDetail": "{0} · {1} libérés ({2})",
+    "Source": {
+      "JunkCleaner": "Fichiers inutiles",
+      "DuplicateFinder": "Doublons",
+      "Scheduled": "Planifié",
+      "Uninstaller": "Désinstallation",
+      "StorageAnalyzer": "Stockage",
+      "SmartCleanup": "Nettoyage intelligent",
+      "RegistryCleaner": "Registre"
+    },
+    "Boot": {
+      "Title": "Démarrage et durée de fonctionnement",
+      "LastBoot": "Durée du dernier démarrage",
+      "Uptime": "En fonctionnement depuis",
+      "Seconds": "{0:N1} s",
+      "UptimeValue": "{0:N0} j {1:N0} h {2:N0} min",
+      "Since": "Allumé depuis le {0}",
+      "History": "Moyenne des {0:N0} derniers démarrages : {1:N1} s",
+      "Unavailable": "Les durées de démarrage ne sont lisibles qu'avec les droits d'administrateur.",
+      "RestartHint": "Le PC est allumé depuis longtemps. Un redémarrage termine les mises à jour et rafraîchit la mémoire."
+    },
+    "Disks": {
+      "Title": "Santé des disques",
+      "Type": {
+        "Unknown": "Disque",
+        "Hdd": "HDD",
+        "Ssd": "SSD",
+        "Nvme": "SSD NVMe",
+        "Removable": "Amovible",
+        "Network": "Réseau",
+        "Virtual": "Virtuel"
+      },
+      "External": "Externe",
+      "Status": {
+        "Unknown": "Inconnu",
+        "Healthy": "Sain",
+        "Warning": "Avertissement",
+        "Unhealthy": "Critique"
+      },
+      "Life": "Durée de vie restante {0:P0}",
+      "PowerOn": "{0:N0} heures de fonctionnement",
+      "Errors": "{0:N0} erreurs non corrigées",
+      "NoCounters": "Pas de données S.M.A.R.T. détaillées (droits d'administrateur requis ou non fournies par le disque)."
+    },
+    "Temps": {
+      "Title": "Températures",
+      "Value": "{0:N0} °C",
+      "Source": {
+        "Cpu": "Processeur",
+        "Gpu": "Carte graphique",
+        "Disk": "Disque"
+      },
+      "None": "Ce PC ne communique aucune température à Windows.",
+      "CpuMissing": "La température du processeur n'est pas communiquée à Windows sur cette carte mère."
+    },
+    "Network": {
+      "Title": "Réseau",
+      "Download": "Réception",
+      "Upload": "Envoi",
+      "None": "Aucune connexion réseau active.",
+      "LinkSpeed": "Liaison {0}/s",
+      "Kind": {
+        "Ethernet": "Ethernet",
+        "WiFi": "Wi-Fi",
+        "Cellular": "Données mobiles",
+        "Other": "Réseau"
+      }
+    },
+    "Cleanup": {
+      "Title": "Résumé du nettoyage",
+      "Total": "{0} récupérés au total",
+      "Count": "{0:N0} nettoyages · {1:N0} éléments supprimés",
+      "Empty": "Aucun nettoyage pour l'instant. Commencez par une analyse rapide."
+    },
+    "Hardware": {
+      "Title": "Matériel et système",
+      "Device": "Appareil",
+      "Cpu": "Processeur",
+      "Gpu": "Carte graphique",
+      "Memory": "Mémoire",
+      "Board": "Carte mère",
+      "Bios": "BIOS",
+      "Plain": "{0}",
+      "CpuValue": "{0} · {1:N0} cœurs / {2:N0} threads",
+      "GpuValue": "{0} · {1} · pilote {2}",
+      "GpuValueNoMemory": "{0} · pilote {1}",
+      "MemoryValue": "{0} · {1:N0}/{2:N0} emplacements occupés · {3:N0} MHz",
+      "MemoryValueNoSlots": "{0} · {1:N0} modules · {2:N0} MHz",
+      "BiosValue": "{0} · {1:d}"
+    },
+    "Security": {
+      "Title": "Sécurité",
+      "Antivirus": "Antivirus",
+      "Firewall": "Pare-feu",
+      "Uac": "Contrôle de compte d'utilisateur",
+      "SecureBoot": "Démarrage sécurisé",
+      "Updates": "Windows Update",
+      "RestorePoint": "Dernier point de restauration",
+      "On": "Activé",
+      "Off": "Désactivé",
+      "Unknown": "Inconnu",
+      "AvNone": "Aucun trouvé",
+      "AvActive": "{0} · actif",
+      "AvOff": "{0} · désactivé",
+      "AvOutdated": "{0} · définitions obsolètes",
+      "UpdatesDaysAgo": "Mis à jour il y a {0:N0} jours",
+      "RebootPending": "Redémarrage en attente",
+      "DaysAgo": "Il y a {0:N0} jours",
+      "None": "Aucun"
+    }
+  },
+  "Progress": {
+    "Stage": {
+      "Preparing": "Préparation…",
+      "Enumerating": "Inventaire des fichiers…",
+      "Scanning": "Analyse de {0}…",
+      "GroupingBySize": "Regroupement des fichiers par taille…",
+      "PartialHashing": "Comparaison des empreintes de fichiers…",
+      "FullHashing": "Vérification des doublons…",
+      "Cleaning": "Nettoyage…",
+      "Optimizing": "Optimisation du lecteur…",
+      "CreatingRestorePoint": "Création d'un point de restauration…",
+      "BackingUp": "Sauvegarde…",
+      "Uninstalling": "Désinstallation de {0}…",
+      "SearchingLeftovers": "Recherche des résidus…",
+      "Completed": "Terminé"
+    },
+    "ItemsOfTotal": "{0:N0} sur {1:N0}"
+  },
+  "Messages": {
+    "CleanCompleted": "Nettoyage terminé. {0} libérés.",
+    "CleanPartial": "Nettoyage terminé avec des avertissements. {0} libérés, {1:N0} éléments ignorés.",
+    "LockedSkipped": "{0} est utilisé par {1} et a été ignoré.",
+    "ScheduledForReboot": "{0} sera supprimé au prochain redémarrage.",
+    "AccessDenied": "Accès refusé : {0}",
+    "OperationCancelled": "L'opération a été annulée.",
+    "RestorePointCreated": "Point de restauration créé.",
+    "RestorePointFailed": "Impossible de créer un point de restauration : {0}",
+    "QuarantineRestored": "Sauvegarde restaurée avec succès.",
+    "SettingsSaved": "Paramètres enregistrés.",
+    "SettingsImportFailed": "Le fichier de paramètres n'a pas pu être importé.",
+    "LanguageChanged": "Langue changée en {0}.",
+    "SettingsExported": "Paramètres exportés.",
+    "SettingsImported": "Paramètres importés.",
+    "SettingsSaveFailed": "Les paramètres n'ont pas pu être enregistrés."
+  },
+  "Settings": {
+    "Title": "Paramètres",
+    "Sections": {
+      "General": "Général et apparence",
+      "JunkCleaner": "Règles d'analyse et de nettoyage",
+      "DuplicateFinder": "Recherche de doublons",
+      "Storage": "Stockage",
+      "Booster": "Accélérateur de performances",
+      "Exclusions": "Exclusions",
+      "Safety": "Sécurité et sauvegardes",
+      "Automation": "Automatisation et planification",
+      "About": "À propos et licences",
+      "SmartCleanup": "Critères du nettoyage intelligent"
+    },
+    "General": {
+      "Language": "Langue",
+      "LanguageSystem": "Utiliser la langue du système",
+      "Theme": "Thème",
+      "GlassEffects": "Effets de verre translucide",
+      "Animations": "Animations",
+      "StartMinimized": "Démarrer réduit dans la zone de notification",
+      "MinimizeToTrayOnClose": "Continuer dans la zone de notification à la fermeture de la fenêtre",
+      "LaunchAtStartup": "Lancer à l'ouverture de session",
+      "HardwareAcceleration": "Accélération matérielle",
+      "Notifications": "Afficher les notifications",
+      "CheckForUpdates": "Rechercher automatiquement les mises à jour (GitHub)",
+      "MonitorInterval": "Intervalle d'actualisation du tableau de bord (ms)"
+    },
+    "JunkCleaner": {
+      "Categories": "Catégories à nettoyer",
+      "TempMinAge": "Supprimer uniquement les fichiers temporaires plus anciens que (heures)",
+      "TempMinSize": "Taille minimale des fichiers temporaires (Ko)",
+      "DeveloperCaches": "Inclure les caches de développement (npm, NuGet, pip)",
+      "BrowserCookies": "Effacer les cookies du navigateur",
+      "BrowserHistory": "Effacer l'historique de navigation",
+      "PreservePasswords": "Ne jamais toucher aux mots de passe enregistrés",
+      "PreserveBookmarks": "Ne jamais toucher aux favoris",
+      "LockedFilePolicy": "Lorsqu'un fichier est utilisé",
+      "DeletionMethod": "Méthode de suppression",
+      "ConfirmBeforeCleaning": "Demander une confirmation avant le nettoyage"
+    },
+    "DuplicateFinder": {
+      "HashAlgorithm": "Hachage de vérification",
+      "MinSize": "Ignorer les fichiers plus petits que (octets)",
+      "MaxSize": "Ignorer les fichiers plus grands que (Mo, 0 = aucune limite)",
+      "PartialBlock": "Taille de bloc de l'empreinte (octets)",
+      "IgnoredExtensions": "Extensions de fichier ignorées",
+      "IncludeHidden": "Inclure les fichiers cachés",
+      "FollowLinks": "Suivre les liens symboliques et les jonctions",
+      "SmartSelect": "Règle de sélection intelligente par défaut",
+      "DeletionMethod": "Supprimer les doublons en les",
+      "BackupFolder": "Dossier de sauvegarde",
+      "Parallelism": "Tâches parallèles (0 = automatique)"
+    },
+    "Storage": {
+      "LargeFileThreshold": "Seuil des fichiers volumineux (Mo)",
+      "MicroFileMax": "Taille limite des micro-fichiers (Ko)",
+      "HotspotCount": "Signaler les dossiers contenant au moins ce nombre de micro-fichiers",
+      "IncludeHidden": "Inclure les fichiers cachés dans l'analyse",
+      "AutoOptimize": "Optimiser les lecteurs automatiquement (TRIM pour SSD, défragmentation pour HDD)"
+    },
+    "Booster": {
+      "MinWorkingSet": "Réduire uniquement les processus utilisant plus de (Mo)",
+      "GameModeServices": "Services suspendus en mode Jeu",
+      "WorkModeServices": "Services suspendus en mode Travail",
+      "UseDefaults": "Utiliser la liste recommandée",
+      "ShowStartupImpact": "Afficher l'impact estimé au démarrage",
+      "GameModeApps": "Applications fermées en mode Jeu (nom du processus)"
+    },
+    "Exclusions": {
+      "Description": "Les éléments listés ici ne sont jamais nettoyés, supprimés, réduits ni suspendus.",
+      "Folders": "Dossiers protégés",
+      "Extensions": "Extensions de fichier protégées",
+      "RegistryKeys": "Clés de registre protégées",
+      "Processes": "Processus protégés",
+      "AddPlaceholder": "Saisissez une valeur et appuyez sur Entrée"
+    },
+    "Safety": {
+      "RestorePointRegistry": "Créer un point de restauration avant de modifier le registre",
+      "RestorePointForceUninstall": "Créer un point de restauration avant une désinstallation forcée",
+      "Quarantine": "Sauvegarder les clés de registre et fichiers supprimés",
+      "Retention": "Supprimer les sauvegardes plus anciennes que (jours)",
+      "ShredAlgorithm": "Méthode d'effacement sécurisé"
+    },
+    "Automation": {
+      "Enabled": "Exécuter un nettoyage silencieux planifié",
+      "Frequency": "Fréquence",
+      "Time": "Heure",
+      "DayOfWeek": "Jour de la semaine",
+      "DayOfMonth": "Jour du mois",
+      "LowDiskTrigger": "Nettoyer aussi lorsque l'espace libre passe sous",
+      "LowDiskThreshold": "Seuil d'espace libre (Go)",
+      "OnlyWhenIdle": "Uniquement lorsque l'ordinateur est inactif",
+      "OnlyOnAcPower": "Uniquement sur secteur",
+      "Notify": "M'avertir après un nettoyage planifié"
+    },
+    "ResetAllConfirm": "Rétablir tous les paramètres à leur valeur par défaut ?",
+    "ResetAll": "Tout réinitialiser",
+    "Tabs": {
+      "Settings": "Paramètres",
+      "About": "À propos"
+    },
+    "InstalledOnly": "Disponible uniquement dans la version installée : l'application est alors lancée avec les droits d'administrateur sans confirmation, l'exe doit donc se trouver dans un dossier protégé (Program Files).",
+    "GameMode": {
+      "Title": "Mode Jeu",
+      "Description": "Activez-le en un clic : les applications d'arrière-plan sans importance (synchronisation cloud, messageries, Mobile connecté, accès à distance, programmes de mise à jour) sont fermées, les services non essentiels comme l'indexation, la télémétrie et l'impression sont arrêtés et la mémoire est libérée. Discord, les navigateurs et les logiciels de périphériques de jeu restent ouverts. Désactivez-le et tout redémarre.",
+      "Off": "Désactivé",
+      "Starting": "Activation du mode Jeu…",
+      "Stopping": "Redémarrage des applications et des services…",
+      "Active": "Activé · {0:N0} services arrêtés, {1:N0} applications fermées, {2} de mémoire libérés",
+      "ClosedApps": "Applications fermées : {0}",
+      "WorkModeActive": "Le mode Travail est actif. Arrêtez-le dans la page Vitesse et démarrage avant d'activer le mode Jeu.",
+      "Failed": "Impossible de modifier le mode Jeu. Veuillez réessayer.",
+      "FailedDetail": "Impossible de modifier le mode Jeu : {0}"
+    },
+    "Smart": {
+      "Intro": "Ces valeurs déterminent ce que le nettoyage intelligent propose. Rien n'est supprimé automatiquement ; les suggestions ne vont dans la Corbeille qu'après votre confirmation.",
+      "ForgottenTitle": "Fichiers oubliés",
+      "InstallerAge": "Ancien programme d'installation (jours)",
+      "InstallerAgeHint": "Fichiers .exe, .msi, .msix, .appx, .iso et .img du dossier Téléchargements ni ouverts ni modifiés depuis ce nombre de jours.",
+      "ArchiveAge": "Ancienne archive (jours)",
+      "ArchiveAgeHint": "Fichiers .zip, .rar, .7z, .tar, .gz et .xz du dossier Téléchargements inutilisés depuis ce nombre de jours.",
+      "PartialAge": "Téléchargement incomplet (jours)",
+      "PartialAgeHint": "Téléchargements inachevés (.crdownload, .part, .partial…) plus anciens que ce nombre de jours (0 = immédiatement).",
+      "UnusedAge": "Gros fichier inutilisé (jours)",
+      "UnusedAgeHint": "Gros fichiers des dossiers analysés ni ouverts ni modifiés depuis ce nombre de jours.",
+      "LargeFileMb": "Seuil des gros fichiers (Mo)",
+      "BuildAge": "Sortie de compilation obsolète (jours)",
+      "BuildAgeHint": "Dossiers node_modules, bin, obj, target, build, __pycache__, .venv… dont les sources du projet n'ont pas changé depuis ce nombre de jours.",
+      "BuildMinMb": "Taille minimale du dossier (Mo)",
+      "PicturesTitle": "Images",
+      "Similarity": "Tolérance de similarité",
+      "SimilarityHint": "Une valeur basse ne regroupe que les images quasi identiques ; une valeur haute considère aussi des prises plus différentes comme similaires (1–20).",
+      "Blur": "Seuil de flou",
+      "BlurHint": "Les images dont le score de netteté est inférieur sont jugées floues ; augmenter la valeur en signale davantage (5–500).",
+      "Screenshot": "Confiance capture d'écran (%)",
+      "ScreenshotHint": "Confiance minimale pour proposer une image comme capture d'écran (30–100)."
+    }
+  },
+  "Enums": {
+    "AppTheme": {
+      "System": "Système",
+      "Light": "Clair",
+      "Dark": "Sombre",
+      "SunsetOcean": "Océan au couchant",
+      "Forest": "Forêt",
+      "NeonNight": "Nuit néon",
+      "Sakura": "Sakura",
+      "Nordic": "Nordique"
+    },
+    "LockedFilePolicy": {
+      "Skip": "L'ignorer et continuer",
+      "ScheduleDeleteOnReboot": "Le supprimer au prochain redémarrage",
+      "TerminateOwnerThenDelete": "Fermer le programme qui l'utilise, puis le supprimer"
+    },
+    "DeletionMethod": {
+      "RecycleBin": "Placer dans la Corbeille",
+      "Permanent": "Supprimer définitivement",
+      "Shred": "Broyer (irrécupérable)",
+      "MoveToFolder": "Déplacer vers le dossier de sauvegarde"
+    },
+    "ShredAlgorithm": {
+      "ZeroFill": "Remplissage par zéros (1 passe)",
+      "Random": "Données aléatoires (1 passe)",
+      "DoD522022M": "DoD 5220.22-M (3 passes + vérification)"
+    },
+    "HashAlgorithmKind": {
+      "XxHash64": "xxHash128 (le plus rapide)",
+      "Sha256": "SHA-256 (cryptographique)",
+      "Blake3": "BLAKE3 (cryptographique rapide)"
+    },
+    "SmartSelectRule": {
+      "KeepNewest": "Conserver la copie la plus récente",
+      "KeepOldest": "Conserver la copie la plus ancienne",
+      "KeepShortestPath": "Conserver la copie au chemin le plus court",
+      "KeepLongestPath": "Conserver la copie au chemin le plus long",
+      "KeepFirstInPreferredFolder": "Conserver la copie de mon dossier préféré"
+    },
+    "ScheduleFrequency": {
+      "Daily": "Quotidienne",
+      "Weekly": "Hebdomadaire",
+      "Monthly": "Mensuelle"
+    },
+    "JunkRisk": {
+      "Safe": "Sûr",
+      "Moderate": "À vérifier",
+      "High": "Prudence"
+    },
+    "DriveMediaType": {
+      "Unknown": "Inconnu",
+      "Hdd": "Disque dur (HDD)",
+      "Ssd": "Disque SSD",
+      "Nvme": "SSD NVMe",
+      "Removable": "Amovible",
+      "Network": "Réseau",
+      "Virtual": "Virtuel"
+    },
+    "StartupImpact": {
+      "NotMeasured": "Non mesuré",
+      "None": "Aucun",
+      "Low": "Faible",
+      "Medium": "Moyen",
+      "High": "Élevé"
+    },
+    "DatePreset": {
+      "Any": "N'importe quelle date",
+      "Last7Days": "7 derniers jours",
+      "Last30Days": "30 derniers jours",
+      "OlderThan30Days": "Plus de 30 jours",
+      "OlderThan90Days": "Plus de 90 jours",
+      "OlderThan180Days": "Plus de 6 mois",
+      "OlderThan365Days": "Plus d'un an",
+      "Custom": "Plage personnalisée…"
+    },
+    "CheckStateFilter": {
+      "All": "Tous",
+      "Checked": "Sélectionnés uniquement",
+      "Unchecked": "Non sélectionnés uniquement"
+    },
+    "SizeUnit": {
+      "KB": "Ko",
+      "MB": "Mo",
+      "GB": "Go"
+    }
+  },
+  "Junk": {
+    "Groups": {
+      "System": "Système",
+      "Browser": "Navigateurs",
+      "Application": "Applications",
+      "Developer": "Outils de développement"
+    },
+    "Category": {
+      "UserTemp": {
+        "Name": "Fichiers temporaires de l'utilisateur",
+        "Description": "Fichiers laissés par les programmes dans votre dossier %TEMP%."
+      },
+      "WindowsTemp": {
+        "Name": "Fichiers temporaires de Windows",
+        "Description": "Fichiers temporaires du système dans C:\\Windows\\Temp."
+      },
+      "Prefetch": {
+        "Name": "Données Prefetch",
+        "Description": "Traces de lancement que Windows recrée automatiquement. Le premier démarrage de certaines applications peut être plus lent."
+      },
+      "UpdateCache": {
+        "Name": "Cache de Windows Update",
+        "Description": "Paquets de mise à jour déjà installés dans SoftwareDistribution\\Download."
+      },
+      "MemoryDumps": {
+        "Name": "Vidages mémoire",
+        "Description": "Fichiers de vidage (.dmp) créés après un plantage du système ou d'une application."
+      },
+      "ErrorReports": {
+        "Name": "Rapports d'erreurs",
+        "Description": "Files d'attente et archives du rapport d'erreurs Windows (WER)."
+      },
+      "ThumbnailCache": {
+        "Name": "Cache des miniatures",
+        "Description": "Bases de miniatures de l'Explorateur ; recréées au besoin."
+      },
+      "FontCache": {
+        "Name": "Cache des polices",
+        "Description": "Cache de rendu des polices ; recréé après redémarrage."
+      },
+      "DeliveryOptimization": {
+        "Name": "Fichiers d'optimisation de la distribution",
+        "Description": "Fragments de mises à jour mis en cache pour être partagés avec d'autres PC."
+      },
+      "WindowsOld": {
+        "Name": "Installation précédente de Windows",
+        "Description": "Dossier Windows.old. Sa suppression rend impossible le retour à la version précédente."
+      },
+      "BrowserCache": {
+        "Name": "Cache de {0}",
+        "Description": "Pages, scripts et images en cache pour tous les profils {0}."
+      },
+      "BrowserCodeCache": {
+        "Name": "Cache de code et GPU de {0}",
+        "Description": "Caches de scripts compilés et de shaders de {0}."
+      },
+      "BrowserCookies": {
+        "Name": "Cookies de {0}",
+        "Description": "Vous déconnecte des sites web dans {0}."
+      },
+      "BrowserSessions": {
+        "Name": "Sessions et historique de {0}",
+        "Description": "Données de restauration de session et historique de navigation de {0}."
+      },
+      "AppLogs": {
+        "Name": "Journaux d'applications",
+        "Description": "Anciens fichiers journaux laissés par les applications installées."
+      },
+      "AppCrashDumps": {
+        "Name": "Vidages de plantage d'applications",
+        "Description": "Vidages de plantage stockés dans vos données d'applications locales."
+      },
+      "NpmCache": {
+        "Name": "Cache npm",
+        "Description": "Paquets Node.js téléchargés ; retéléchargés si nécessaire."
+      },
+      "NuGetCache": {
+        "Name": "Cache NuGet",
+        "Description": "Paquets .NET téléchargés ; retéléchargés si nécessaire."
+      },
+      "PipCache": {
+        "Name": "Cache pip",
+        "Description": "Paquets Python téléchargés ; retéléchargés si nécessaire."
+      },
+      "BrowserPasswords": {
+        "Name": "Mots de passe enregistrés de {0}",
+        "Description": "Supprime définitivement tous les mots de passe enregistrés dans {0}."
+      },
+      "BrowserBookmarks": {
+        "Name": "Favoris de {0}",
+        "Description": "Supprime définitivement tous les favoris de {0}."
+      },
+      "RecycleBin": {
+        "Name": "Corbeille",
+        "Description": "Fichiers supprimés qui attendent dans la Corbeille (tous les lecteurs). Irrécupérables une fois la Corbeille vidée."
+      },
+      "InternetCache": {
+        "Description": "Cache Internet d'Internet Explorer, de l'ancien Edge et des applications qui les utilisent (INetCache)."
+      }
+    },
+    "BrowserRunning": "{0} est ouvert ; ses fichiers verrouillés seront ignorés. Fermez le navigateur pour un meilleur résultat.",
+    "CleanConfirm": "Supprimer {0} de données dans {1:N0} catégories sélectionnées ?",
+    "CleanProgress": "{0:N0} éléments nettoyés sur {1:N0} · {2}",
+    "DiskCleanupFailed": "Le Nettoyage de disque n'a pas pu supprimer cet élément (code {0}).",
+    "NeedsAdmin": "Cette catégorie nécessite des droits d'administrateur.",
+    "NotScanned": "Lancez une analyse pour voir l'espace récupérable",
+    "PartiallyInaccessible": "Certains emplacements n'ont pas pu être lus.",
+    "Problems": "Éléments qui n'ont pas pu être supprimés",
+    "RunningDiskCleanup": "Exécution du Nettoyage de disque Windows…",
+    "ScanProgress": "{0:N0} catégories analysées sur {1:N0}",
+    "SelectRecommended": "Sélectionner les recommandés",
+    "SelectedSummary": "{0} peuvent être nettoyés · {1:N0} catégories sélectionnées",
+    "EmptyingRecycleBin": "Vidage de la Corbeille…",
+    "RecycleBinFailed": "Impossible de vider la Corbeille."
+  },
+  "Tray": {
+    "Open": "Ouvrir Zelora Tune with AI",
+    "Exit": "Quitter"
+  },
+  "Module": {
+    "Storage": {
+      "Description": "Découvrez ce qui remplit vos lecteurs, trouvez les fichiers volumineux et les concentrations de micro-fichiers, et lancez l'optimisation adaptée à chaque disque (TRIM pour les SSD, défragmentation pour les HDD)."
+    },
+    "Junk": {
+      "Description": "Supprimez en toute sécurité fichiers temporaires, caches, vidages de plantage, résidus de mises à jour et données de navigation, tout en conservant vos mots de passe et favoris."
+    },
+    "Duplicates": {
+      "Description": "Trouvez les fichiers strictement identiques grâce à un hachage en trois étapes et supprimez les copies superflues avec des règles de sélection intelligentes."
+    },
+    "Performance": {
+      "Description": "Gérez les programmes de démarrage, mesurez leur impact et libérez de la mémoire en un clic ou en mode Jeu/Travail."
+    },
+    "Uninstaller": {
+      "Description": "Désinstallez des applications de bureau et du Store par lots, forcez la suppression des applications défectueuses et effacez les fichiers et entrées de registre qu'elles laissent."
+    },
+    "Safety": {
+      "Description": "Parcourez les points de restauration et les sauvegardes en quarantaine, et restaurez en un clic tout ce que Zelora Tune with AI a supprimé."
+    },
+    "Smart": {
+      "Description": "Une analyse IA sur l'appareil trouve les photos similaires, floues, les captures d'écran et les fichiers oubliés. Rien n'est envoyé dans le cloud ni supprimé automatiquement."
+    },
+    "Registry": {
+      "Description": "Trouvez les entrées de registre invalides laissées par des programmes supprimés et pointant vers des fichiers inexistants, et corrigez-les en toute sécurité avec une sauvegarde."
+    },
+    "Debloat": {
+      "Description": "Désactivez la télémétrie, les publicités et les suggestions, coupez les fonctionnalités dont vous ne voulez pas comme Copilot, Recall et les widgets, et supprimez les applications préinstallées. Chaque réglage affiche son état réel et revient au réglage par défaut de Windows en un clic."
+    },
+    "DiskDoctor": {
+      "Description": "Lisez l'état S.M.A.R.T. et NVMe de vos disques, voyez les secteurs lents et défectueux sur une carte en direct grâce à une analyse de surface en lecture seule qui contourne le cache, récupérez les données lisibles des fichiers endommagés et réparez les secteurs défectueux des disques durs."
+    }
+  },
+  "About": {
+    "Version": "Version {0}",
+    "Copyright": "Copyright 2026 Sero Yazılım",
+    "License": "Zelora Tune with AI est un logiciel libre distribué sous la licence Apache, version 2.0.",
+    "Disclaimer": "Distribué « EN L'ÉTAT », sans garantie ni condition d'aucune sorte.",
+    "ViewLicense": "Afficher la licence",
+    "ViewNotices": "Mentions de tiers",
+    "FileMissing": "Le fichier est introuvable dans le dossier de l'application.",
+    "Features": "Ce que l'application peut faire",
+    "Details": "Informations sur l'application",
+    "Developer": "Développeur",
+    "DeveloperName": "Sero Yazılım",
+    "VersionLabel": "Version",
+    "Updates": "Mises à jour",
+    "CheckForUpdates": "Rechercher des mises à jour",
+    "UpdateNow": "Mettre à jour",
+    "UpdateChecking": "Vérification…",
+    "UpToDate": "À jour",
+    "UpdateAvailable": "Nouvelle version : {0}",
+    "UpdateCheckFailed": "Vérification impossible (pas de connexion)",
+    "UpdateTitle": "Mise à jour",
+    "UpdateConfirm": "Zelora Tune with AI {0} est disponible (installée : {1}). Après téléchargement et vérification, l'application se ferme, se met à jour et se rouvre. Mettre à jour maintenant ?",
+    "UpdateOpenPage": "Zelora Tune with AI {0} est disponible. La version portable se met à jour à la main : ouvrir la page de téléchargement dans le navigateur ?",
+    "UpdateDownloading": "Téléchargement… {0} %",
+    "UpdateFailed": "La mise à jour n'a pas pu être téléchargée ou lancée. Réessayez plus tard.",
+    "UpdateChecksumFailed": "Le fichier téléchargé ne correspond pas à la somme SHA-256 publiée ; il a été supprimé et n'a pas été installé.",
+    "LicenseLabel": "Licence",
+    "Runtime": "Environnement d'exécution",
+    "DataFolder": "Dossier de données",
+    "OpenFolder": "Ouvrir le dossier",
+    "Legal": "Licence et mentions légales",
+    "Installation": "Type d'installation",
+    "ModeInstalled": "Installé",
+    "ModePortable": "Portable",
+    "InstallConfirm": "Zelora Tune with AI sera installé dans Program Files et la version installée s'ouvrira. Vos paramètres ne sont pas transférés ; la version installée démarre avec ses propres paramètres. Continuer ?"
+  },
+  "Dialog": {
+    "ExportSettingsTitle": "Exporter les paramètres",
+    "ImportSettingsTitle": "Importer les paramètres",
+    "JsonFiles": "Fichiers JSON"
+  },
+  "Safety": {
+    "AlreadyExists": "Un élément existe déjà à l'emplacement d'origine ; il n'a pas été écrasé.",
+    "PartiallyRestored": "Restauré ; {0:N0} fichiers existants n'ont pas été écrasés.",
+    "ItemsRemaining": "{0:N0} éléments n'ont pas pu être supprimés.",
+    "NoHandler": "La sauvegarde de ce type d'élément n'est pas prise en charge.",
+    "Excluded": "Ignoré en raison de votre liste d'exclusions.",
+    "BackupFailed": "Non supprimé car la sauvegarde a échoué.",
+    "RestorePointUnsupported": "Impossible de créer des points de restauration sur ce système.",
+    "InvalidRegistryPath": "Chemin de registre non valide.",
+    "RebootRequired": "Restauré ; prendra effet après un redémarrage.",
+    "SystemProtectionOff": "Aucun point de restauration créé car la Protection du système est désactivée.",
+    "RestorePointDiskFull": "Espace disque insuffisant pour un point de restauration.",
+    "Protected": "Emplacement système protégé ; laissé intact."
+  },
+  "Files": {
+    "RecycleAborted": "L'opération de Corbeille a été annulée.",
+    "RecycleFailed": "Impossible de placer dans la Corbeille (code {0}).",
+    "ShredVerifyFailed": "L'effacement sécurisé n'a pas pu être vérifié ; le fichier n'a pas été supprimé.",
+    "MovedTo": "Déplacé vers {0}.",
+    "Outcome": {
+      "Succeeded": "Terminé",
+      "Skipped": "Ignoré",
+      "Excluded": "Exclu",
+      "Locked": "En cours d'utilisation",
+      "ScheduledForReboot": "Supprimé au redémarrage",
+      "AccessDenied": "Accès refusé",
+      "NotFound": "Introuvable",
+      "Failed": "Échec"
+    },
+    "ShredLinked": "Non détruit, car ce fichier est un lien (symbolique ou physique) vers un autre fichier ; l'écraser détruirait le contenu de cet autre fichier."
+  },
+  "Storage": {
+    "Refresh": "Actualiser",
+    "LocalDisk": "Disque local",
+    "Analyze": "Analyser",
+    "Analyzer": "Analyse de l'espace disque",
+    "Analyzing": "Analyse de la fragmentation…",
+    "Retrimming": "Exécution de TRIM…",
+    "Defragmenting": "Défragmentation…",
+    "Optimize": {
+      "Retrim": "Optimiser (TRIM)",
+      "Defragment": "Défragmenter"
+    },
+    "Recommendation": {
+      "None": "Ce type de lecteur ne nécessite pas d'optimisation.",
+      "Retrim": "Recommandé : TRIM. Aucune défragmentation, pour préserver la durée de vie du SSD.",
+      "Defragment": "Recommandé : défragmentation. Rétablit la vitesse de lecture/écriture du disque dur.",
+      "UnsupportedFileSystem": "Windows ne peut pas optimiser les volumes {0}."
+    },
+    "DefragConfirm": "La défragmentation peut prendre des heures selon la taille et le remplissage du lecteur. Continuer ?",
+    "DefragDone": "Défragmentation terminée : fragmentation {0:P1} → {1:P1}",
+    "OptimizeDone": "Optimisation terminée ({0}).",
+    "OptimizeFailed": "Échec de l'optimisation (code {0}). Vérifiez que l'application s'exécute en tant qu'administrateur.",
+    "FragmentationResult": "Fragmentation : {0:P1} · {1:N0} fichiers fragmentés",
+    "ChooseFolder": "Choisir un dossier…",
+    "Scanning": "Analyse de {0:N0} fichiers · {1}",
+    "ScanSummary": "{0} · {1:N0} fichiers · analysés en {2:N1} s",
+    "Inaccessible": "{0:N0} dossiers n'ont pas pu être lus",
+    "Up": "Niveau supérieur",
+    "Tabs": {
+      "Overview": "Vue d'ensemble",
+      "LargeFiles": "Fichiers volumineux",
+      "Hotspots": "Concentrations de micro-fichiers"
+    },
+    "Columns": {
+      "Share": "Part",
+      "Files": "Fichiers",
+      "AverageSize": "Taille moyenne"
+    },
+    "SmallFiles": "{0:N0} fichiers plus petits",
+    "MoreItems": "{0:N0} éléments de plus",
+    "Reveal": "Afficher dans le dossier",
+    "DeleteToRecycleBin": "Placer dans la Corbeille",
+    "DeleteConfirm": "Placer {0} ({1}) dans la Corbeille ?",
+    "Deleted": "{0} a été placé dans la Corbeille.",
+    "EmptyState": "Choisissez un lecteur ou un dossier, puis cliquez sur Analyser.",
+    "HotspotHint": "Ces dossiers contiennent un très grand nombre de minuscules fichiers. Sous NTFS, cela gonfle la MFT et ralentit les analyses ; envisagez de les archiver ou de les nettoyer."
+  },
+  "Duplicates": {
+    "AddFolder": "Ajouter un dossier…",
+    "ApplySmartSelect": "Appliquer la sélection intelligente",
+    "BackupFolderMissing": "Choisissez un dossier de sauvegarde dans les Paramètres avant de déplacer des doublons.",
+    "Filter": "Type",
+    "Folders": "Dossiers à analyser",
+    "GroupHeader": "{0:N0} copies · {1} chacune · {2}",
+    "KeepOne": "Au moins une copie de chaque groupe doit être conservée.",
+    "Marked": "{0:N0} fichiers marqués pour suppression ({1})",
+    "NoResults": "Choisissez des dossiers et lancez l'analyse pour trouver des doublons",
+    "PreferredFolder": "Dossier préféré…",
+    "Preview": "Aperçu",
+    "PreviewHint": "Cliquez sur un fichier pour l'afficher.",
+    "Remove": "Supprimer la sélection",
+    "RemoveConfirm": "Supprimer {0:N0} fichiers ({1}) ? Méthode : {2}",
+    "Removed": "{0:N0} fichiers supprimés, {1} libérés.",
+    "RemovedPartial": "{0:N0} fichiers supprimés ({1}) ; {2:N0} fichiers n'ont pas pu être supprimés.",
+    "SmartSelect": "Sélection intelligente",
+    "StageCount": "{0} {1:N0}",
+    "StageProgress": "{0} {1:N0} sur {2:N0}",
+    "Summary": "{0:N0} groupes de doublons · {1} gaspillés",
+    "Wasted": "{0} récupérables",
+    "Kind": {
+      "All": "Tous",
+      "Photo": "Photos",
+      "Video": "Vidéos",
+      "Audio": "Audio",
+      "Document": "Documents",
+      "Archive": "Archives",
+      "Other": "Autres"
+    }
+  },
+  "Performance": {
+    "BoostHint": "Réduit la mémoire des processus d'arrière-plan inactifs. Rien n'est fermé ; la mémoire revient à la demande.",
+    "BoostResult": "{0} de mémoire libérés sur {1:N0} processus.",
+    "Delay": "~{0:N1} s",
+    "ImpactNote": "L'impact et les délais sont des estimations fondées sur la taille et le type de chaque programme.",
+    "Location": "{0} · {1}",
+    "Modes": "Mode Jeu et Travail",
+    "ModesHint": "Suspend les services d'arrière-plan non essentiels tant que le mode est actif. Ils sont tous redémarrés à l'arrêt du mode ou au prochain lancement de l'application.",
+    "ModeActive": "{0} actif · {1:N0} services suspendus",
+    "ModeInactive": "Aucun mode actif",
+    "ModeStopped": "Mode arrêté ; services redémarrés.",
+    "Mode": {
+      "Quick": "Rapide",
+      "Game": "Mode Jeu",
+      "Work": "Mode Travail"
+    },
+    "Protected": "Protégé",
+    "RemoveConfirm": "Retirer « {0} » du démarrage ? Il est sauvegardé et peut être restauré depuis la page Sauvegardes.",
+    "RemoveFailed": "« {0} » n'a pas pu être retiré.",
+    "Removed": "« {0} » a été retiré.",
+    "RemovedQuarantined": "« {0} » a été retiré et sauvegardé.",
+    "Enabled": "« {0} » s'exécutera au démarrage.",
+    "Disabled": "« {0} » ne s'exécutera plus au démarrage.",
+    "RestorePointDescription": "Zelora Tune with AI : avant la modification des éléments de démarrage",
+    "ShowOsComponents": "Afficher les composants Windows",
+    "StartupSummary": "{0:N0} éléments activés sur {1:N0} · charge estimée au démarrage ~{2:N1} s",
+    "StopMode": "Arrêter le mode",
+    "Tabs": {
+      "Startup": "Démarrage",
+      "Booster": "Accélérateur"
+    },
+    "TopProcesses": "Processus utilisant le plus de mémoire",
+    "UnknownPublisher": "Éditeur inconnu",
+    "LocationKind": {
+      "RegistryRun": "Registre (Run)",
+      "RegistryRunOnce": "Registre (RunOnce)",
+      "StartupFolder": "Dossier Démarrage",
+      "ScheduledTask": "Tâche planifiée",
+      "Service": "Service",
+      "LaunchAgent": "Launch Agent",
+      "LaunchDaemon": "Launch Daemon",
+      "SystemdUnit": "Unité systemd",
+      "XdgAutostart": "Démarrage automatique",
+      "StoreApp": "Application du Store"
+    },
+    "Scope": {
+      "CurrentUser": "Cet utilisateur",
+      "AllUsers": "Tous les utilisateurs"
+    },
+    "GameModeFromSettings": "Le mode Jeu est actif. Vous pouvez le désactiver dans les Paramètres.",
+    "WorkModeHint": "Tant qu'il est actif, arrête les services non essentiels sans perturber l'indexation ni la synchronisation. Le mode Jeu se trouve dans les Paramètres.",
+    "ProtectedHint": "Le logiciel propriétaire de cette entrée (p. ex. l'autoprotection d'un antivirus) bloque toute modification, même par un administrateur. Elle ne peut être désactivée que dans ses propres paramètres.",
+    "ToggleProtected": "« {0} » n'a pas pu être modifié : le logiciel propriétaire protège cette entrée. Désactivez-la dans ses propres paramètres.",
+    "TaskManagerNote": "Cette liste correspond aux applications de démarrage du Gestionnaire des tâches. Les services et tâches planifiées qui démarrent en cachette se trouvent sur la page Allègement et confidentialité."
+  },
+  "Uninstaller": {
+    "Sort": {
+      "Name": "Par nom",
+      "Size": "Par taille",
+      "InstallDate": "Par date d'installation",
+      "Publisher": "Par éditeur"
+    },
+    "Summary": "{0:N0} programmes · {1} au total",
+    "Selected": "{0:N0} sélectionnés ({1})",
+    "Search": "Rechercher un programme ou un éditeur…",
+    "ShowSystem": "Afficher les composants système",
+    "Silent": "Désinstaller en silence",
+    "SilentHint": "Les programmes compatibles sont supprimés sans poser de questions.",
+    "Uninstall": "Désinstaller la sélection",
+    "ForceUninstall": "Forcer la désinstallation",
+    "ForceHint": "Supprime pas à pas un programme dont le désinstalleur est absent ou échoue : le programme et les clés de registre, fichiers et services laissés sont recherchés, puis sauvegardés et supprimés après votre vérification.",
+    "ConfirmOne": "Désinstaller « {0} » ? Le désinstalleur du programme va s'exécuter.",
+    "ConfirmMany": "Désinstaller {0:N0} programmes l'un après l'autre ? Le désinstalleur de chacun va s'exécuter.",
+    "ForceConfirm": "Forcer la désinstallation de {0} ? Le désinstalleur du programme est essayé d'abord ; en cas d'échec, l'inscription est sauvegardée puis supprimée.",
+    "RestorePointDescription": "Zelora Tune with AI : avant la désinstallation forcée de {0:N0} programmes",
+    "Failed": "Impossible de désinstaller « {0} ».",
+    "Done": "{0:N0} programmes désinstallés.",
+    "DonePartial": "{0:N0} programmes désinstallés ; {1:N0} n'ont pas pu l'être.",
+    "NoUninstaller": "Ce programme n'a pas de désinstalleur. Essayez la désinstallation forcée.",
+    "UninstallerMissing": "Le désinstalleur du programme est introuvable. Essayez la désinstallation forcée.",
+    "RebootRequired": "Redémarrez l'ordinateur pour terminer la désinstallation.",
+    "StillInstalled": "Le désinstalleur s'est terminé (code {0}) mais le programme semble toujours installé.",
+    "Kind": {
+      "Desktop": "Bureau",
+      "Store": "Store"
+    },
+    "Leftovers": "Restes",
+    "LeftoversHint": "Seules les correspondances de confiance élevée sont présélectionnées. Tout ce qui est supprimé est sauvegardé.",
+    "LeftoverSummary": "{0:N0} éléments trouvés · {1:N0} sélectionnés ({2})",
+    "RemoveLeftovers": "Supprimer les restes sélectionnés",
+    "RemoveLeftoversConfirm": "Supprimer {0:N0} restes ({1}) ? Ils pourront être restaurés depuis la page Sauvegardes.",
+    "LeftoversOf": "Restes : {0}",
+    "LeftoversRemoved": "{0:N0} restes supprimés ({1}).",
+    "LeftoversQuarantined": "{0:N0} restes supprimés et sauvegardés ({1}).",
+    "LeftoversPartial": "{0:N0} restes supprimés ; {1:N0} ignorés.",
+    "Dismiss": "Fermer",
+    "Confidence": {
+      "Low": "Faible",
+      "Medium": "Moyenne",
+      "High": "Élevée"
+    },
+    "ArtifactKind": {
+      "File": "Fichier",
+      "Directory": "Dossier",
+      "RegistryKey": "Clé de registre",
+      "RegistryValue": "Valeur de registre",
+      "Service": "Service",
+      "ScheduledTask": "Tâche planifiée",
+      "FirewallRule": "Règle de pare-feu",
+      "StartupEntry": "Élément de démarrage"
+    },
+    "UnsafeElevation": "Non exécuté avec les droits d'administrateur par sécurité : le désinstalleur ({0}) se trouve dans un dossier modifiable par les utilisateurs standard. Vous pouvez le lancer vous-même si vous lui faites confiance.",
+    "ForceDone": "{0} a été désinstallé de force.",
+    "TryForce": "Pour un programme impossible à désinstaller, sélectionnez-le et utilisez « Forcer la désinstallation »."
+  },
+  "Leftover": {
+    "Reason": {
+      "Registration": "Inscription de désinstallation du programme",
+      "InstallFolder": "Dossier d'installation du programme",
+      "NameMatch": "Le nom correspond au programme : {0}",
+      "PublisherFolder": "Dossier de l'éditeur non utilisé par d'autres programmes : {0}",
+      "SimilarName": "Nom proche de celui du programme : {0}",
+      "Shortcut": "Raccourci du programme",
+      "PointsToInstallFolder": "Pointe vers le dossier d'installation",
+      "FirewallRule": "Règle de pare-feu du programme",
+      "ComClass": "Composant COM inscrit par le programme",
+      "StartupEntry": "Élément de démarrage du programme",
+      "InstallerRegistration": "Enregistrement Windows Installer",
+      "AppPath": "Chemin de programme (App Paths)",
+      "FileType": "Type de fichier / « Ouvrir avec »",
+      "ContextMenu": "Commande du menu contextuel",
+      "SharedDll": "Enregistrement de DLL partagée",
+      "MuiCache": "Cache des noms de programmes",
+      "AppData": "Données de l'application"
+    }
+  },
+  "Backups": {
+    "Vault": "Sauvegardes en quarantaine",
+    "VaultSummary": "{0:N0} sauvegardes · {1}",
+    "Retention": "Les sauvegardes sont supprimées automatiquement après {0:N0} jours.",
+    "QuarantineDisabled": "La quarantaine est désactivée dans les Paramètres : les éléments supprimés ne sont pas sauvegardés.",
+    "Empty": "Aucune sauvegarde pour l'instant. Les éléments de registre, les éléments de démarrage et les restes de programmes supprimés par Zelora Tune with AI apparaissent ici.",
+    "EntryDetails": "{0:N0} éléments · {1}",
+    "AndMore": "… et {0:N0} de plus",
+    "Operation": {
+      "RegistryCleanup": "Registre",
+      "ForceUninstall": "Désinstallation forcée",
+      "LeftoverRemoval": "Restes de programmes",
+      "StartupChange": "Démarrage",
+      "ServiceChange": "Service",
+      "SystemTweaks": "Réglages Windows"
+    },
+    "RestoreConfirm": "Restaurer « {0} » ? {1:N0} éléments seront remis en place.",
+    "Restoring": "Restauration…",
+    "RestorePartial": "{0:N0} éléments restaurés ; {1:N0} n'ont pas pu l'être. La sauvegarde est conservée.",
+    "DeleteConfirm": "Supprimer définitivement la sauvegarde « {0} » ? Cette action est irréversible.",
+    "DeleteAll": "Tout supprimer",
+    "DeleteAllConfirm": "Supprimer définitivement les {0:N0} sauvegardes ? Cette action est irréversible.",
+    "Deleted": "{0:N0} sauvegardes supprimées.",
+    "RestorePoints": "Points de restauration système",
+    "RestorePointsHint": "Windows peut ramener le système à l'état d'un point de restauration. Windows crée au plus un point automatique par jour.",
+    "CreateRestorePoint": "Créer un point de restauration",
+    "OpenSystemRestore": "Ouvrir la Restauration du système",
+    "ManualRestorePoint": "Zelora Tune with AI : point de restauration manuel",
+    "RestorePointThrottled": "Windows a déjà créé un point au cours des dernières 24 heures et n'en a pas ajouté de nouveau ; le point existant vous protège.",
+    "NoRestorePoints": "Aucun point de restauration trouvé."
+  },
+  "Startup": {
+    "RequirementsTitle": "Configuration requise",
+    "WindowsTooOld": "Zelora Tune with AI nécessite Windows 10 version 2004 (build 19041) ou ultérieure. Ce PC exécute Windows {0}. Veuillez mettre Windows à jour via Windows Update.",
+    "ErrorTitle": "Zelora Tune with AI n'a pas pu démarrer",
+    "UntrustedDataFolder": "Le dossier de données sécurisé ({0}) appartient à un compte non administrateur. Son contenu n'est pas fiable, l'application n'a donc pas démarré. Supprimez ce dossier avec un compte administrateur puis rouvrez l'application."
+  },
+  "Setup": {
+    "Welcome": "Bienvenue dans Zelora Tune with AI",
+    "Choose": "Vous pouvez installer l'application sur ce PC ou l'exécuter en mode portable, sans installation. Ce choix n'est demandé qu'une fois.",
+    "InstallTitle": "Installer sur ce PC",
+    "UpdateTitle": "Mettre à jour la version installée",
+    "InstallButton": "Installer",
+    "UpdateButton": "Mettre à jour {0} → {1}",
+    "InstallDescription": "Installé dans le dossier de votre choix (par défaut : Program Files) et ajouté au menu Démarrer et à « Applications et fonctionnalités ». Le nettoyage planifié et le lancement à l'ouverture de session ne sont disponibles que dans la version installée.",
+    "DesktopShortcut": "Créer un raccourci sur le Bureau",
+    "PortableTitle": "Exécuter en mode portable",
+    "PortableDescription": "Rien n'est installé. Les paramètres sont conservés dans le dossier ZeloraTune.Data à côté de cet exe ; fonctionne aussi depuis une clé USB.",
+    "PortableButton": "Démarrer en mode portable",
+    "ExistingInstall": "Zelora Tune with AI {0} est installé sur ce PC.",
+    "OpenInstalled": "Ouvrir la version installée",
+    "CloseRunningApp": "Zelora Tune with AI est actuellement ouvert. Fermez-le (y compris son icône dans la zone de notification) puis réessayez.",
+    "InstallFailed": "L'installation n'a pas pu aboutir. Vérifiez qu'elle s'exécute avec les droits d'administrateur puis réessayez.",
+    "PortableFolderFailed": "Impossible d'écrire dans ce dossier. Pour une utilisation portable, déplacez l'exe dans un dossier accessible en écriture (par exemple Documents ou une clé USB).",
+    "UninstallConfirm": "Supprimer Zelora Tune with AI de ce PC ?",
+    "UninstallRemoveData": "Supprimer aussi vos paramètres, l'historique de nettoyage et les sauvegardes en quarantaine ?\n\nChoisissez Non pour reprendre là où vous en étiez si vous réinstallez.",
+    "Uninstalled": "Zelora Tune with AI a été supprimé.",
+    "InstallPath": "Dossier d'installation",
+    "InvalidPath": "Saisissez un chemin de dossier valide (par exemple C:\\Program Files\\Zelora Tune).",
+    "PathIsDriveRoot": "Impossible d'installer directement à la racine d'un lecteur ; choisissez un dossier.",
+    "PathIsSystemFolder": "Impossible d'installer dans le dossier Windows ou Program Files lui-même ; choisissez un sous-dossier.",
+    "PathNotLocal": "L'installation n'est possible que sur un lecteur fixe de ce PC.",
+    "ThemeHint": "L'application s'ouvre avec ce thème ; vous pouvez le changer à tout moment dans les Paramètres."
+  },
+  "Health": {
+    "Title": "Santé du système",
+    "Grade": {
+      "Excellent": "Excellente",
+      "Good": "Bonne",
+      "Fair": "Moyenne",
+      "Poor": "Faible"
+    },
+    "Evaluating": "Évaluation…",
+    "AllGood": "Tout va bien ; rien à faire.",
+    "IssueCount": "{0:N0} suggestions peuvent améliorer votre score.",
+    "Refresh": "Réévaluer",
+    "Fix": "Corriger",
+    "Issue": {
+      "DiskSpaceCritical": "Il ne reste que {0:P0} d'espace libre sur le lecteur système.",
+      "DiskSpaceLow": "L'espace libre du lecteur système est de {0:P0}, sous les 10 %.",
+      "Junk": "{0} de fichiers inutiles peuvent être nettoyés sans risque.",
+      "Startup": "{0:N0} programmes démarrent avec Windows ({1:N0} à fort impact).",
+      "BootSlow": "Le dernier démarrage a pris {0:N0} secondes, ce qui est assez lent.",
+      "BootModerate": "Le dernier démarrage a pris {0:N0} secondes.",
+      "DiskFailing": "Le disque {0} présente des signes de défaillance. Sauvegardez vos données immédiatement !",
+      "DiskWarning": "Le disque {0} signale un avertissement ; sauvegardez vos données.",
+      "DiskWorn": "Le SSD {0} n'a plus que {1} % de sa durée de vie.",
+      "AntivirusOff": "Aucune protection antivirus active.",
+      "AntivirusOutdated": "Les définitions antivirus ne sont pas à jour.",
+      "FirewallOff": "Le pare-feu est désactivé.",
+      "UacOff": "Le contrôle de compte d'utilisateur (UAC) est désactivé.",
+      "RebootPending": "Un redémarrage est nécessaire pour terminer les mises à jour.",
+      "UpdatesOld": "La dernière mise à jour Windows date de {0:N0} jours.",
+      "Uptime": "Le PC n'a pas été redémarré depuis {0:N0} jours.",
+      "NeverCleaned": "Aucun nettoyage n'a encore été effectué.",
+      "CleanupOverdue": "Le dernier nettoyage date de {0:N0} jours."
+    }
+  },
+  "Smart": {
+    "Stage": {
+      "Collecting": "Collecte des fichiers",
+      "Analyzing": "Analyse des images",
+      "Forgotten": "Recherche des fichiers oubliés"
+    },
+    "NotScanned": "Analysez vos dossiers pour obtenir des suggestions",
+    "Summary": "{0:N0} images analysées · les suggestions pourraient libérer {1}",
+    "Marked": "{0:N0} éléments cochés · {1}",
+    "Remove": "Supprimer la sélection",
+    "RemoveHint": "Les éléments cochés sont placés dans la Corbeille ; vous pouvez les restaurer à tout moment.",
+    "RemoveConfirm": "{0:N0} éléments ({1}) seront placés dans la Corbeille. Continuer ?",
+    "Removed": "{0:N0} éléments placés dans la Corbeille · {1} libérés.",
+    "Tile": {
+      "Similar": "{0:N0} groupes · {1}",
+      "Files": "{0:N0} éléments · {1}"
+    },
+    "PrivacyTitle": "Confidentialité",
+    "PrivacyText": "Toute l'analyse s'effectue sur ce PC ; aucun fichier ni contenu n'en sort. L'application ne fait que des suggestions : rien n'est supprimé sans votre confirmation.",
+    "Review": "Examiner les suggestions",
+    "MarkSuggestions": "Cocher les suggestions",
+    "MarkHint": "Coche les suggestions de l'onglet ouvert. Pour les photos similaires, la meilleure prise de chaque groupe est conservée.",
+    "IntroTitle": "Nettoyage intelligent assisté par IA",
+    "IntroText": "Les dossiers choisis sont analysés sur cet appareil et les fichiers dont vous n'avez probablement pas besoin sont suggérés :",
+    "IntroSimilar": "• Photos similaires : rafales, copies redimensionnées ou retouchées ; la prise la plus nette et la plus grande de chaque groupe est conservée.",
+    "IntroForgotten": "• Fichiers oubliés : anciens programmes d'installation, téléchargements inachevés, copies « (1) », anciennes archives, dossiers de build de projets inutilisés depuis des mois.",
+    "IntroBlurry": "• Photos floues : prises mal mises au point ou bougées.",
+    "IntroScreenshots": "• Captures d'écran : reconnues par leur nom, leur dossier, la résolution d'écran et la structure de l'image.",
+    "Tabs": {
+      "Similar": "Photos similaires",
+      "Forgotten": "Fichiers oubliés",
+      "Blurry": "Floues",
+      "Screenshots": "Captures d'écran"
+    },
+    "Empty": "Aucune suggestion dans cette catégorie.",
+    "GroupHeader": "{0} photos similaires",
+    "GroupReclaim": "{0} récupérables",
+    "Best": "Meilleure",
+    "Flag": {
+      "Blurry": "Floue · sûr à {0} %",
+      "Screenshot": "Capture d'écran · sûr à {0} %"
+    },
+    "Reason": {
+      "OldInstaller": "Ancien programme d'installation",
+      "PartialDownload": "Téléchargement inachevé",
+      "DuplicateDownload": "Téléchargé à nouveau",
+      "LargeUnused": "Gros fichier inutilisé depuis longtemps",
+      "StaleBuildOutput": "Ancienne sortie de build d'un projet",
+      "OldArchive": "Ancienne archive"
+    },
+    "LastUsed": "Dernière utilisation : {0}",
+    "CriteriaTitle": "Critères des suggestions",
+    "CriteriaHint": "Vous décidez de ce qui est « ancien » ; les modifications s'appliquent à la prochaine analyse.",
+    "Rule": {
+      "OldInstaller": "Inutilisé depuis {0} jours · règle : {1}+ jours dans Téléchargements",
+      "OldArchive": "Inutilisé depuis {0} jours · règle : {1}+ jours dans Téléchargements",
+      "PartialDownload": "Inachevé depuis {0} jours · règle : {1}+ jours",
+      "LargeUnused": "Inutilisé depuis {0} jours · règle : {2}+ et {1}+ jours",
+      "StaleBuildOutput": "Projet inchangé depuis {0} jours · règle : {1}+ jours",
+      "DuplicateDownload": "L'original (même nom et même taille) est dans le même dossier"
+    }
+  },
+  "Force": {
+    "Title": "Forcer la désinstallation : {0}",
+    "Description": "Pour les programmes dont le désinstalleur est absent ou ne fonctionne pas : le programme et toutes ses traces sont recherchés, puis sauvegardés et supprimés après votre vérification.",
+    "Step": {
+      "Prepare": "1 · Préparation",
+      "Analyze": "2 · Analyse",
+      "Review": "3 · Vérification",
+      "Result": "4 · Résultat"
+    },
+    "IntroTitle": "Comment ça marche",
+    "Intro1": "• Si vous le souhaitez, le désinstalleur du programme est d'abord lancé.",
+    "Intro2": "• Ensuite, l'enregistrement, les données Windows Installer, les clés et valeurs de registre, les fichiers, services, tâches planifiées et règles de pare-feu sont recherchés.",
+    "Intro3": "• Rien n'est supprimé tout de suite : vous examinez les résultats par onglet et choisissez. Le contenu de chaque clé de registre est visible avant sa suppression.",
+    "RunUninstallerFirst": "Essayer d'abord le désinstalleur du programme",
+    "RunUninstallerFirstHint": "Recommandé. S'il ne fonctionne pas ou ne supprime pas le programme, l'analyse a lieu quand même.",
+    "SafetyNote": "Un point de restauration est créé et tout ce qui est supprimé est d'abord sauvegardé ; restauration en un clic depuis la page Sauvegardes et restauration.",
+    "Start": "Lancer l'analyse",
+    "RunningUninstaller": "Exécution du désinstalleur du programme…",
+    "Analyzing": "Recherche du programme et de ses traces…",
+    "EndingProcesses": "Arrêt des processus en cours…",
+    "Tab": {
+      "Registry": "Registre ({0:N0})",
+      "Files": "Fichiers et dossiers ({0:N0})",
+      "Other": "Services et autres ({0:N0})"
+    },
+    "ReviewSummary": "{0:N0} entrées de registre, {1:N0} fichiers et dossiers ({2}), {3:N0} services, tâches et règles trouvés",
+    "Selected": "{0:N0} éléments sélectionnés · {1}",
+    "Processes": "Processus exécutés depuis le dossier du programme : {0}",
+    "EndProcesses": "Arrêter ces processus avant la suppression",
+    "EmptyTab": "Rien dans cet onglet.",
+    "Remove": "Supprimer la sélection",
+    "Confirm": "{1:N0} éléments sélectionnés de {0} seront sauvegardés et supprimés. Continuer ?",
+    "BackupDescription": "Désinstallation forcée : {0}",
+    "ProcessNotEnded": "Impossible d'arrêter le processus : {0}",
+    "Outcome": {
+      "Succeeded": "supprimé",
+      "Skipped": "ignoré",
+      "Excluded": "protégé",
+      "Locked": "en cours d'utilisation",
+      "ScheduledForReboot": "supprimé au redémarrage",
+      "AccessDenied": "accès refusé",
+      "NotFound": "introuvable",
+      "Failed": "suppression impossible"
+    },
+    "Done": "{0:N0} éléments supprimés · {1} libérés.",
+    "DonePartial": "{0:N0} éléments supprimés ; {1:N0} éléments n'ont pas pu être supprimés.",
+    "NothingLeft": "Le programme a été désinstallé sans laisser de traces.",
+    "NothingFound": "Rien à supprimer n'a été trouvé pour ce programme.",
+    "DoneTitle": "Programme supprimé",
+    "DonePartialTitle": "Le programme n'a pas pu être entièrement supprimé",
+    "RestoreHint": "Tout ce qui a été supprimé peut être restauré depuis la page Sauvegardes et restauration.",
+    "Problems": "Non supprimés",
+    "LockedHint": "Certains fichiers sont en cours d'utilisation et n'ont pas pu être supprimés. Ils peuvent l'être au redémarrage.",
+    "DeleteOnRestart": "Supprimer au redémarrage",
+    "RebootScheduled": "Les éléments restants seront supprimés au prochain redémarrage ({0:N0}).",
+    "Finish": "Terminé",
+    "DoneCount": "{0:N0} éléments supprimés."
+  },
+  "Registry": {
+    "Stage": {
+      "Scanning": "Analyse : {0}"
+    },
+    "NotScanned": "Analysez le registre pour trouver les entrées invalides",
+    "Clean": "Aucun problème de registre trouvé",
+    "CleanHint": "Aucune entrée des catégories choisies ne pointe vers quelque chose d'inexistant.",
+    "Summary": "{0:N0} problèmes trouvés · {1:N0} sélectionnés",
+    "AllIssues": "Tous les problèmes",
+    "Fix": "Corriger la sélection",
+    "FixHint": "Les entrées sélectionnées sont d'abord sauvegardées, puis supprimées.",
+    "FixConfirm": "{0:N0} entrées de registre seront sauvegardées et supprimées. Continuer ?",
+    "Fixed": "{0:N0} entrées corrigées. Vous pouvez annuler depuis la page Sauvegardes et restauration.",
+    "FixedPartial": "{0:N0} entrées corrigées ; {1:N0} entrées n'ont pas pu l'être.",
+    "RestorePointDescription": "Zelora Tune with AI : avant le nettoyage du registre",
+    "BackupDescription": "Nettoyage du registre ({0:N0} entrées)",
+    "SafetyTitle": "Corrections sûres",
+    "SafetyText": "Seules les entrées pointant à coup sûr vers des fichiers manquants sont proposées ; les clés système ne sont jamais touchées. Un point de restauration est créé et chaque entrée sauvegardée avant correction.",
+    "IntroTitle": "Nettoyage du registre",
+    "IntroText": "Après la suppression de programmes, des entrées de registre pointant vers des fichiers inexistants peuvent subsister. Par exemple :",
+    "Intro1": "• Enregistrements, éléments de démarrage, types de fichiers et règles de pare-feu de programmes supprimés.",
+    "Intro2": "• DLL partagées manquantes, chemins de programmes et enregistrements de dossiers.",
+    "Intro3": "• Les catégories avancées (COM, services, types de fichiers) ne sont pas sélectionnées par défaut.",
+    "Risk": {
+      "Safe": "Sûr",
+      "Moderate": "À vérifier",
+      "High": "Avancé"
+    },
+    "Category": {
+      "SharedDlls": {
+        "Name": "DLL partagées manquantes",
+        "Description": "Compteurs de partage de DLL qui n'existent plus."
+      },
+      "ObsoleteSoftware": {
+        "Name": "Logiciels obsolètes",
+        "Description": "Entrées « Applications et fonctionnalités » de programmes dont le désinstalleur et le dossier ont disparu."
+      },
+      "AppPaths": {
+        "Name": "Chemins de programmes",
+        "Description": "Enregistrements App Paths de programmes supprimés."
+      },
+      "StartupEntries": {
+        "Name": "Éléments de démarrage",
+        "Description": "Entrées qui tentent de lancer à l'ouverture de session un programme qui n'existe plus."
+      },
+      "MuiCache": {
+        "Name": "Cache des noms de programmes",
+        "Description": "Noms conservés par l'Explorateur pour des programmes supprimés."
+      },
+      "InstallerFolders": {
+        "Name": "Dossiers Installer",
+        "Description": "Enregistrements Windows Installer de dossiers qui n'existent plus."
+      },
+      "FirewallRules": {
+        "Name": "Règles de pare-feu",
+        "Description": "Règles de pare-feu restées pour des programmes supprimés."
+      },
+      "FileAssociations": {
+        "Name": "Types de fichiers",
+        "Description": "Types de fichiers et « Ouvrir avec » dont toutes les commandes ouvrent un programme supprimé."
+      },
+      "ComClasses": {
+        "Name": "Composants COM / ActiveX",
+        "Description": "Classes COM dont le fichier serveur a été supprimé. Composants système exclus."
+      },
+      "Services": {
+        "Name": "Services aux fichiers manquants",
+        "Description": "Services dont le fichier programme a été supprimé (pilotes et services système exclus)."
+      }
+    },
+    "Problem": {
+      "MissingFile": "Fichier introuvable : {0}",
+      "MissingFolder": "Dossier introuvable : {0}",
+      "MissingProgram": "Programme introuvable : {0}",
+      "ObsoleteSoftware": "Programme qui n'est plus installé : {0}",
+      "FirewallRule": "Règle d'un programme supprimé : {0} ({1})"
+    },
+    "Preview": {
+      "Title": "Contenu de la clé",
+      "Hint": "Sélectionnez un élément du registre pour voir son contenu avant sa suppression.",
+      "Missing": "Cette clé n'existe plus.",
+      "WholeKey": "La clé entière sera supprimée, avec {0:N0} sous-clés.",
+      "OneValue": "Seule la valeur marquée en rouge sera supprimée.",
+      "More": "Affichage des {0} premières valeurs.",
+      "Default": "(Par défaut)",
+      "OpenInEditor": "Ouvrir dans l'Éditeur du Registre",
+      "NoValues": "Cette clé n'a pas de valeurs.",
+      "WholeKeyOnly": "La clé entière sera supprimée."
+    },
+    "FixConfirmHidden": "{0:N0} d'entre elles ne sont pas affichées actuellement (autre catégorie ou filtrées).",
+    "KeptForUnticked": "{0:N0} clés contenant des entrées décochées ne seront pas supprimées.",
+    "FixedKept": "{0:N0} entrées réparées ; {1:N0} clés contenant des entrées décochées ont été conservées."
+  },
+  "Filter": {
+    "Search": "Rechercher…",
+    "Filters": "Filtres",
+    "FiltersActive": "Filtres ({0})",
+    "Result": "{0} sur {1} affichés",
+    "Size": "Taille",
+    "Min": "Min.",
+    "Max": "Max.",
+    "From": "Du",
+    "To": "Au",
+    "CheckState": "Sélection",
+    "Clear": "Effacer les filtres",
+    "SortBy": "Trier par",
+    "Direction": "Sens du tri (croissant / décroissant)",
+    "Date": {
+      "Modified": "Date de modification",
+      "LastUsed": "Dernière utilisation",
+      "Installed": "Date d'installation",
+      "Created": "Date de création"
+    },
+    "Group": {
+      "Reason": "Raison",
+      "Copies": "Nombre de copies",
+      "Impact": "Impact",
+      "Location": "Emplacement",
+      "Scope": "Portée",
+      "Risk": "Risque",
+      "Findings": "Résultat de l'analyse",
+      "Hive": "Clé racine",
+      "Kind": "Type",
+      "FileType": "Type de fichier",
+      "AppKind": "Type d'application",
+      "Architecture": "Architecture",
+      "Confidence": "Confiance",
+      "Operation": "Opération",
+      "Category": "Catégorie"
+    },
+    "Copies": {
+      "Two": "2 copies",
+      "Few": "3 à 5 copies",
+      "Many": "6 ou plus"
+    },
+    "Findings": {
+      "Found": "Éléments trouvés",
+      "Empty": "Rien trouvé"
+    },
+    "Hive": {
+      "HKLM": "HKLM (ordinateur)",
+      "HKCU": "HKCU (utilisateur)",
+      "HKCR": "HKCR (classes)",
+      "HKU": "HKU (tous les utilisateurs)",
+      "SVC": "Service"
+    },
+    "Arch": {
+      "X64": "64 bits (x64)",
+      "X86": "32 bits (x86)",
+      "Arm64": "ARM64"
+    },
+    "Sort": {
+      "Default": "Ordre par défaut",
+      "Name": "Nom",
+      "Size": "Taille",
+      "FileSize": "Taille du fichier",
+      "Date": "Date",
+      "LastUsed": "Dernière utilisation",
+      "Reason": "Raison",
+      "Reclaimable": "Espace récupérable",
+      "Wasted": "Espace gaspillé",
+      "Count": "Nombre d'images",
+      "Copies": "Nombre de copies",
+      "Confidence": "Confiance",
+      "Impact": "Impact",
+      "Publisher": "Éditeur",
+      "Delay": "Délai estimé",
+      "Risk": "Risque",
+      "Category": "Catégorie",
+      "Location": "Emplacement",
+      "Problem": "Problème",
+      "Operation": "Opération"
+    }
+  },
+  "Window": {
+    "ExitFullScreen": "Quitter le plein écran",
+    "ExitFullScreenHint": "Échap ou F11 quittent aussi le plein écran"
+  },
+  "Debloat": {
+    "Loading": "Lecture des réglages…",
+    "Summary": "{0:N0} réglages actifs sur {1:N0}",
+    "Pending": "{0:N0} modifications en attente d'application",
+    "NoPending": "Aucune modification en attente. Basculez un interrupteur ou choisissez un profil.",
+    "ApplyChanges": "Appliquer les modifications",
+    "ApplyHint": "Crée d'abord un point de restauration et sauvegarde les réglages concernés.",
+    "Discard": "Annuler les modifications",
+    "PendingBadge": "En attente",
+    "SideEffect": "Effet secondaire : {0}",
+    "RestartsExplorerNote": "Pleinement visible après le redémarrage de l'Explorateur.",
+    "Presets": {
+      "Title": "Profils",
+      "Hint": "Un profil ne fait que basculer des interrupteurs ; rien ne change avant l'application."
+    },
+    "Preset": {
+      "Recommended": {
+        "Name": "Sûr / Recommandé",
+        "Description": "Désactive la télémétrie, les publicités, la recherche Bing, les astuces de l'écran de verrouillage et l'installation d'applications sponsorisées. Xbox, le Store et les outils essentiels restent intacts."
+      },
+      "Gaming": {
+        "Name": "Jeu et faible latence",
+        "Description": "Tout le profil Recommandé, plus ni enregistrement de jeu (DVR) ni accélération de la souris, le mode de gestion de l'alimentation Performances optimales et pas d'indexation."
+      },
+      "Strict": {
+        "Name": "Strict / Minimaliste",
+        "Description": "Tout le profil Recommandé, plus Copilot, Recall, les widgets, Cortana, OneDrive et le rapport d'erreurs désactivés ; les applications supprimables sans risque sont sélectionnées."
+      }
+    },
+    "PresetSelected": "Profil « {0} » sélectionné : {1:N0} modifications en attente. Vérifiez-les, puis cliquez sur Appliquer les modifications.",
+    "PresetSelectedApps": "Profil « {0} » sélectionné : {1:N0} modifications de réglages en attente et {2:N0} applications sélectionnées dans l'onglet Applications préinstallées. Vérifiez et confirmez.",
+    "Risk": {
+      "Safe": "Sûr",
+      "Moderate": "Modéré",
+      "Advanced": "Avancé"
+    },
+    "State": {
+      "Applied": "Appliqué",
+      "NotApplied": "Réglage Windows par défaut",
+      "Partial": "Appliqué en partie",
+      "NotAvailable": "Absent de cette version"
+    },
+    "ApplyConfirmTitle": "Appliquer les modifications ?",
+    "ApplyConfirm": "{0:N0} réglages seront appliqués et {1:N0} remis au réglage par défaut de Windows :",
+    "ConfirmApplyLine": "• {0} → appliquer",
+    "ConfirmRevertLine": "• {0} → rétablir la valeur par défaut",
+    "ConfirmMore": "… et {0:N0} de plus",
+    "ApplyConfirmAdvanced": "La sélection contient des réglages avancés. Assurez-vous d'avoir lu leurs effets secondaires.",
+    "ApplyConfirmSafety": "Un point de restauration système est d'abord créé, et les clés de registre et réglages de services modifiés sont enregistrés dans la page Sauvegardes. Chaque réglage peut être remis au réglage par défaut de Windows depuis cette page en un clic.",
+    "RestorePointDescription": "Zelora Tune : réglages Windows",
+    "BackupDescription": "Réglages Windows ({0:N0} modifications)",
+    "Stage": {
+      "Applying": "Application : {0}",
+      "Removing": "Suppression : {0}"
+    },
+    "Applied": "{0:N0} modifications appliquées.",
+    "AppliedPartial": "{0:N0} modifications appliquées ; {1:N0} n'ont pas pu être entièrement appliquées (détails sous chaque réglage).",
+    "AccessDenied": "Windows n'a pas autorisé la modification de ce réglage (accès refusé).",
+    "NotFullyApplied": "Après la modification, le réglage n'a pas la valeur attendue ; Windows, une stratégie de groupe ou un logiciel de sécurité l'a peut-être bloquée.",
+    "Explorer": {
+      "Title": "L'Explorateur doit redémarrer",
+      "Text": "Certaines modifications n'apparaissent qu'après le redémarrage de la barre des tâches, du menu Démarrer et de l'Explorateur de fichiers.",
+      "Restart": "Redémarrer l'Explorateur",
+      "Confirm": "La barre des tâches va disparaître quelques secondes puis revenir ; les fenêtres de l'Explorateur de fichiers ouvertes seront fermées. Continuer ?",
+      "Restarting": "Redémarrage de l'Explorateur…",
+      "Restarted": "L'Explorateur a redémarré.",
+      "Failed": "L'Explorateur n'a pas pu redémarrer. Déconnectez-vous puis reconnectez-vous pour voir les modifications."
+    },
+    "Tabs": {
+      "Apps": "Applications préinstallées",
+      "Privacy": "Télémétrie, suivi et publicités",
+      "Modern": "IA, widgets et nuisances",
+      "Tweaks": "Interface et performances",
+      "PrivacyIntro": "Limitez les données d'utilisation envoyées par Windows, le ciblage publicitaire et les suggestions. Ces réglages n'affectent pas le fonctionnement du PC.",
+      "ModernIntro": "Désactivez les fonctionnalités d'IA, les widgets et les applications que Windows installe de lui-même.",
+      "TweaksIntro": "Réglages de l'Explorateur de fichiers, du menu contextuel, de l'alimentation et des performances. Ne modifiez les réglages avancés que si vous savez ce qu'ils font.",
+      "Background": "Éléments de démarrage cachés",
+      "BackgroundIntro": "Services tiers qui s'exécutent au démarrage de Windows et tâches planifiées qui s'exécutent à l'ouverture de session ; aucun n'apparaît dans la liste Démarrage du Gestionnaire des tâches. Un service désactivé ne démarre plus avec Windows (démarrage manuel), mais son programme peut encore le lancer si besoin ; une tâche désactivée ne s'exécute pas."
+    },
+    "Apps": {
+      "Intro": "Applications du Store préinstallées avec Windows. Le Microsoft Store, le Programme d'installation d'application (winget) et les bibliothèques d'exécution sont protégés et n'apparaissent jamais ici.",
+      "Summary": "{0:N0} applications trouvées, {1:N0} sélectionnées",
+      "None": "Aucune application préinstallée supprimable n'a été trouvée.",
+      "Remove": "Supprimer la sélection",
+      "Deprovision": "Ne pas les installer non plus pour les nouveaux comptes",
+      "DeprovisionHint": "Windows installe ces applications pour chaque nouveau compte créé sur ce PC. Si la case est cochée, cela cesse aussi.",
+      "Category": {
+        "SafeToRemove": "Suppression sans risque",
+        "Caution": "Attention : écosystème Windows"
+      },
+      "Provisioned": "Installée pour les nouveaux comptes",
+      "ProvisionedOnly": "Non installée pour ce compte",
+      "ProvisionedHint": "Windows installe automatiquement cette application pour les nouveaux comptes.",
+      "Removed": "Supprimée",
+      "OpenStore": "Ouvrir dans le Store",
+      "OpenStoreHint": "Réinstallez l'application depuis le Microsoft Store.",
+      "StoreFailed": "Le Microsoft Store n'a pas pu être ouvert.",
+      "RemoveConfirm": "{0:N0} applications seront supprimées de ce compte :",
+      "RemoveConfirmCaution": "La sélection contient {0:N0} applications de l'écosystème Windows ; décochez-les si vous les utilisez.",
+      "RemoveConfirmDeprovision": "Windows ne les installera pas non plus pour les nouveaux comptes.",
+      "RemoveConfirmRestore": "Un point de restauration est d'abord créé. Les applications supprimées peuvent être réinstallées depuis le Microsoft Store.",
+      "RestorePointDescription": "Zelora Tune : applications préinstallées",
+      "RemovedStatus": "{0:N0} applications supprimées.",
+      "RemovedPartial": "{0:N0} applications supprimées ; {1:N0} n'ont pas pu l'être.",
+      "Protected": "Application protégée ; jamais supprimée."
+    },
+    "Rule": {
+      "Telemetry": {
+        "Name": "Désactiver la télémétrie",
+        "Description": "Désactive les services Expériences des utilisateurs connectés et télémétrie (DiagTrack) et WAP Push, et règle les données de diagnostic au niveau le plus bas.",
+        "SideEffect": "Sur les éditions Famille et Pro, Windows envoie toujours les données de diagnostic « requises » ; la désactivation complète ne fonctionne que sur Entreprise et Éducation."
+      },
+      "TelemetryTasks": {
+        "Name": "Désactiver les tâches de télémétrie",
+        "Description": "Désactive les tâches planifiées Compatibility Appraiser, ProgramDataUpdater et Programme d'amélioration de l'expérience utilisateur.",
+        "SideEffect": "La vérification de compatibilité avant une mise à jour de fonctionnalités de Windows peut avoir lieu plus tard."
+      },
+      "AdvertisingId": {
+        "Name": "Désactiver l'identifiant de publicité",
+        "Description": "Désactive l'identifiant de publicité utilisé par les applications pour afficher des publicités personnalisées.",
+        "SideEffect": "Les publicités ne disparaissent pas ; elles ne sont simplement plus choisies pour vous."
+      },
+      "TailoredExperiences": {
+        "Name": "Désactiver les expériences personnalisées",
+        "Description": "Empêche Microsoft d'utiliser vos données de diagnostic pour des astuces, des publicités et des recommandations.",
+        "SideEffect": "Aucun effet secondaire notable."
+      },
+      "BingSearch": {
+        "Name": "Désactiver Bing dans la recherche Démarrer",
+        "Description": "Retire les résultats web et les suggestions de recherche du menu Démarrer et de la barre des tâches ; seule la recherche sur le PC reste.",
+        "SideEffect": "La liste des recherches récentes de l'Explorateur de fichiers disparaît aussi."
+      },
+      "LockScreenTips": {
+        "Name": "Désactiver les astuces de l'écran de verrouillage",
+        "Description": "Retire les anecdotes, astuces et contenus promotionnels de l'écran de verrouillage.",
+        "SideEffect": "Les images Windows à la une continuent d'arriver ; seul le texte disparaît."
+      },
+      "Suggestions": {
+        "Name": "Désactiver les suggestions et astuces",
+        "Description": "Désactive les applications suggérées, les astuces et les écrans « Tirez encore plus parti de Windows » dans Démarrer, Paramètres et les notifications.",
+        "SideEffect": "Vous ne verrez plus non plus les astuces présentant les nouvelles fonctionnalités."
+      },
+      "ErrorReporting": {
+        "Name": "Désactiver le rapport d'erreurs Windows",
+        "Description": "Arrête l'envoi de rapports d'erreurs à Microsoft lorsque des applications plantent.",
+        "SideEffect": "Vous perdez les solutions proposées par Microsoft pour les plantages et certains détails de l'historique de fiabilité."
+      },
+      "ConsumerFeatures": {
+        "Name": "Bloquer l'installation automatique d'applications sponsorisées",
+        "Description": "Empêche Windows de télécharger en silence des applications suggérées comme Candy Crush ou TikTok et de les épingler à Démarrer.",
+        "SideEffect": "Les applications déjà installées ne sont pas supprimées ; supprimez-les dans l'onglet Applications préinstallées."
+      },
+      "Copilot": {
+        "Name": "Désactiver Windows Copilot",
+        "Description": "Désactive le bouton Copilot de la barre des tâches et la stratégie Windows Copilot.",
+        "SideEffect": "Si l'application Copilot est installée, vous pouvez la supprimer séparément dans l'onglet Applications préinstallées."
+      },
+      "Recall": {
+        "Name": "Désactiver Recall (instantanés IA)",
+        "Description": "Sur les PC Copilot+, empêche que votre écran soit capturé régulièrement et rendu consultable par l'IA.",
+        "SideEffect": "La chronologie Recall et Cliquer pour faire ne sont plus disponibles."
+      },
+      "Widgets": {
+        "Name": "Désactiver les widgets",
+        "Description": "Désactive le panneau Widgets (Actualités et centres d'intérêt) de la barre des tâches et le processus d'arrière-plan Widgets.exe.",
+        "SideEffect": "La météo et les actualités n'apparaissent plus dans la barre des tâches."
+      },
+      "Cortana": {
+        "Name": "Désactiver Cortana",
+        "Description": "Empêche, par stratégie de groupe, Cortana de participer à la recherche et aux commandes vocales.",
+        "SideEffect": "Cortana ne fonctionne plus si vous l'utilisez."
+      },
+      "OneDrive": {
+        "Name": "Désactiver OneDrive",
+        "Description": "Désactive par stratégie la synchronisation des fichiers OneDrive et son intégration à l'Explorateur de fichiers.",
+        "SideEffect": "Les fichiers OneDrive ne sont plus synchronisés ni sauvegardés ; les copies dans le cloud et sur le PC ne sont pas supprimées."
+      },
+      "ClassicContextMenu": {
+        "Name": "Rétablir le menu contextuel classique",
+        "Description": "Sous Windows 11, un clic droit ouvre directement le menu complet (style Windows 10), sans l'étape « Afficher d'autres options ».",
+        "SideEffect": "Le nouveau menu compact de Windows 11 n'apparaît plus."
+      },
+      "ShowFileExtensions": {
+        "Name": "Afficher les extensions de fichiers",
+        "Description": "Affiche toujours les extensions comme .exe, .pdf et .jpg dans l'Explorateur de fichiers, ce qui aide à repérer les pièges comme « facture.pdf.exe ».",
+        "SideEffect": "Vous risquez de modifier une extension par erreur en renommant un fichier."
+      },
+      "ShowHiddenFiles": {
+        "Name": "Afficher les fichiers cachés",
+        "Description": "Affiche les fichiers et dossiers cachés dans l'Explorateur de fichiers (les fichiers protégés du système restent masqués).",
+        "SideEffect": "Il devient plus facile de supprimer ou de déplacer des fichiers cachés par erreur."
+      },
+      "OpenToThisPc": {
+        "Name": "Ouvrir l'Explorateur sur Ce PC",
+        "Description": "Ouvre l'Explorateur de fichiers sur Ce PC, qui affiche vos lecteurs, au lieu de l'Accueil.",
+        "SideEffect": "Les fichiers récents de la page d'accueil ne s'affichent plus à l'ouverture."
+      },
+      "GameDvr": {
+        "Name": "Désactiver l'enregistrement de jeu (Game DVR)",
+        "Description": "Empêche la Xbox Game Bar d'enregistrer le jeu en arrière-plan ; peut augmenter la fréquence d'images sur les PC lents.",
+        "SideEffect": "Vous ne pouvez plus enregistrer de clips de jeu avec la Game Bar."
+      },
+      "MouseAcceleration": {
+        "Name": "Désactiver l'accélération de la souris",
+        "Description": "Désactive « Améliorer la précision du pointeur » : le pointeur se déplace exactement en proportion du mouvement de la souris.",
+        "SideEffect": "Le pointeur peut sembler plus lent au début ; augmentez sa vitesse dans Paramètres si besoin."
+      },
+      "UltimatePerformance": {
+        "Name": "Activer le mode Performances optimales",
+        "Description": "Crée une copie du mode de gestion de l'alimentation caché Performances optimales de Windows et l'active ; le processeur et les disques ne passent jamais en économie d'énergie.",
+        "SideEffect": "La consommation et la chaleur augmentent ; la batterie des portables se vide plus vite. L'annulation active le mode Utilisation normale."
+      },
+      "Hibernation": {
+        "Name": "Désactiver la mise en veille prolongée",
+        "Description": "Désactive la mise en veille prolongée et supprime hiberfil.sys du lecteur C:, ce qui libère plusieurs Go.",
+        "SideEffect": "Le démarrage rapide est aussi désactivé et le PC peut démarrer un peu plus lentement ; la mise en veille prolongée n'est plus disponible."
+      },
+      "SysMain": {
+        "Name": "Désactiver SysMain (Superfetch)",
+        "Description": "Arrête le service SysMain qui précharge en mémoire les applications fréquemment utilisées ; peut réduire l'activité disque sur les systèmes avec très peu de mémoire.",
+        "SideEffect": "Les applications peuvent démarrer plus lentement, surtout depuis un disque dur."
+      },
+      "SearchIndexing": {
+        "Name": "Désactiver l'indexation de la recherche",
+        "Description": "Arrête le service Windows Search qui indexe les fichiers en arrière-plan, ce qui réduit la charge du disque et du processeur.",
+        "SideEffect": "La recherche de fichiers dans Démarrer et l'Explorateur devient beaucoup plus lente ; la recherche d'Outlook peut cesser de fonctionner."
+      }
+    },
+    "Background": {
+      "None": "Aucun service ou tâche caché démarrant avec Windows n'a été trouvé.",
+      "Summary": "{0:N0} éléments trouvés, {1:N0} démarrent avec Windows"
+    },
+    "ApplyConfirmBackground": "{0:N0} éléments de démarrage cachés vont changer :",
+    "ConfirmEnableLine": "• {0} → démarrer avec Windows",
+    "ConfirmDisableLine": "• {0} → ne pas démarrer avec Windows",
+    "RequiresRestartNote": "Pleinement effectif après le redémarrage de l'ordinateur."
+  },
+  "Restart": {
+    "Title": "Redémarrage nécessaire",
+    "Text": "Redémarrez l'ordinateur pour que les modifications prennent pleinement effet.",
+    "Reason": {
+      "SystemSettings": "Des réglages et services Windows ont été modifiés",
+      "PendingDeletes": "Certains fichiers seront supprimés au prochain redémarrage",
+      "Uninstall": "Un programme ou un service supprimé demande un redémarrage",
+      "Restore": "Les éléments restaurés prennent effet après un redémarrage",
+      "DiskCheck": "Une vérification du disque et réparation des secteurs défectueux s'exécutera au démarrage"
+    },
+    "Now": "Redémarrer maintenant",
+    "Later": "Plus tard",
+    "Cancel": "Annuler le redémarrage",
+    "Confirm": "Enregistrez vos documents ouverts. L'ordinateur redémarre dans {0:N0} secondes ; vous pouvez annuler d'ici là.",
+    "Scheduled": "L'ordinateur redémarre dans {0:N0} secondes.",
+    "Cancelled": "Redémarrage annulé.",
+    "Failed": "Windows n'a pas lancé le redémarrage. Redémarrez depuis le menu Démarrer.",
+    "Message": "Zelora Tune : redémarrage pour appliquer les modifications."
+  },
+  "Disk": {
+    "NotChecked": "Non vérifié",
+    "Verdict": {
+      "Unknown": "Inconnu",
+      "Good": "Sain",
+      "Caution": "Attention",
+      "Bad": "Défaillant"
+    },
+    "Temperature": "{0} °C",
+    "Hot": "Trop chaud",
+    "Media": {
+      "Unknown": "Type inconnu",
+      "Hdd": "HDD (mécanique)",
+      "Ssd": "SSD",
+      "Nvme": "SSD NVMe"
+    },
+    "RepairLocked": "{0} : la réparation de secteurs par écriture est verrouillée pour ne pas user la mémoire flash inutilement. Les SSD gèrent eux-mêmes les blocs défectueux ; l'analyse en lecture seule et les données de santé restent disponibles.",
+    "Tabs": {
+      "Health": "Santé et S.M.A.R.T.",
+      "Surface": "Analyse de surface",
+      "Repair": "Réparation et système de fichiers"
+    },
+    "QuickCheck": "Vérification rapide",
+    "QuickCheckHint": "Lit les valeurs S.M.A.R.T./NVMe et le bit « sale » des volumes ; n'écrit rien sur le disque.",
+    "Findings": "Constats",
+    "NoSmartTable": "Ce disque ne fournit pas de table d'attributs S.M.A.R.T. ATA. Les disques NVMe affichent leurs valeurs dans la liste de gauche ; certains boîtiers USB ne transmettent pas du tout S.M.A.R.T.",
+    "Value": {
+      "PowerOn": "Durée de fonctionnement",
+      "Hours": "{0:N0} heures",
+      "Wear": "Endurance utilisée",
+      "Percent": "{0} %",
+      "Written": "Total écrit",
+      "Read": "Total lu",
+      "Spare": "Réserve disponible",
+      "SpareOf": "{0} % (seuil {1} %)",
+      "UnsafeShutdowns": "Arrêts brutaux",
+      "MediaErrors": "Erreurs de support",
+      "PowerCycles": "Cycles d'alimentation"
+    },
+    "Finding": {
+      "ThresholdExceeded": "{0} a atteint le seuil de défaillance du fabricant ; le disque pourrait lâcher bientôt. Sauvegardez vos données maintenant.",
+      "Reallocated": "{0:N0} secteurs ont été déplacés vers la réserve. Si ce nombre augmente, le disque se dégrade.",
+      "Pending": "{0:N0} secteurs sont illisibles (en attente). Récupérez d'abord vos données, puis analysez et réparez.",
+      "Uncorrectable": "{0:N0} secteurs non corrigibles ; le risque de perte de données est élevé.",
+      "ReportedUncorrectable": "Le disque a signalé {0:N0} erreurs de lecture non corrigibles.",
+      "NvmeCritical": "Le disque NVMe signale un avertissement critique (code {0}). Sauvegardez vos données maintenant.",
+      "NvmeSpare": "Il ne reste que {0} % des blocs de réserve ; sous le seuil.",
+      "Worn": "{0} % de l'endurance flash est utilisée ; prévoyez le remplacement.",
+      "NvmeMediaErrors": "Le disque a enregistré {0:N0} erreurs de support/intégrité. Si ce nombre augmente, sauvegardez vos données importantes.",
+      "WindowsUnhealthy": "Windows signale ce disque comme défaillant.",
+      "WindowsWarning": "Windows signale un avertissement pour ce disque.",
+      "Hot": "Le disque est à {0} °C ; au-delà de {1} °C, c'est trop chaud pour ce type. Vérifiez le refroidissement.",
+      "AllGood": "Le disque ne signale aucun problème dans ses données de santé.",
+      "NoSmart": "Le disque ne fournit pas de données S.M.A.R.T. (fréquent avec les boîtiers USB). Vérifiez-le par une analyse de surface.",
+      "Dirty": "Le volume {0} est marqué « sale » : Windows le vérifiera au prochain démarrage.",
+      "CheckScheduled": "Une réparation des secteurs défectueux de {0} est planifiée au démarrage."
+    },
+    "Smart": {
+      "Column": {
+        "Name": "Attribut",
+        "Current": "Actuel",
+        "Worst": "Pire",
+        "Threshold": "Seuil",
+        "Raw": "Valeur brute",
+        "Status": "État"
+      },
+      "Vendor": "Propre au fabricant ({0})",
+      "VendorDescription": "Une valeur définie par le fabricant ; son sens dépend du modèle. Pas un problème tant qu'elle n'approche pas du seuil.",
+      "01": {
+        "Name": "Taux d'erreurs de lecture brutes",
+        "Description": "Fréquence des erreurs que le disque a dû corriger en lisant la surface. Propre au fabricant ; l'approche du seuil est ce qui compte."
+      },
+      "02": {
+        "Name": "Performances de débit",
+        "Description": "Débit global du disque. Une baisse peut signaler un problème mécanique."
+      },
+      "03": {
+        "Name": "Temps de démarrage",
+        "Description": "Temps pour que les plateaux atteignent leur pleine vitesse. S'il s'allonge, le moteur ou les roulements s'usent."
+      },
+      "04": {
+        "Name": "Nombre de démarrages/arrêts",
+        "Description": "Nombre de mises en rotation et d'arrêts des plateaux. À titre informatif."
+      },
+      "05": {
+        "Name": "Secteurs réalloués",
+        "Description": "Secteurs déplacés vers la zone de réserve car illisibles. Au-dessus de zéro, la surface commence à se dégrader ; s'il augmente, sauvegardez."
+      },
+      "07": {
+        "Name": "Taux d'erreurs de positionnement",
+        "Description": "Fréquence à laquelle la tête a manqué la bonne piste. Propre au fabricant."
+      },
+      "08": {
+        "Name": "Performances de positionnement",
+        "Description": "Vitesse moyenne des positionnements. Une baisse peut signaler un problème mécanique."
+      },
+      "09": {
+        "Name": "Heures de fonctionnement",
+        "Description": "Durée totale de mise sous tension du disque. À titre informatif."
+      },
+      "0A": {
+        "Name": "Nombre de tentatives de démarrage",
+        "Description": "Fois où les plateaux n'ont pas démarré du premier coup. Au-dessus de zéro : problème de moteur ou d'alimentation possible."
+      },
+      "0B": {
+        "Name": "Tentatives de calibrage",
+        "Description": "Fois où le calibrage des têtes a dû être répété."
+      },
+      "0C": {
+        "Name": "Cycles d'alimentation",
+        "Description": "Nombre de mises sous et hors tension. À titre informatif."
+      },
+      "AD": {
+        "Name": "Nombre de nivellement d'usure",
+        "Description": "Nombre moyen d'effacements des cellules flash du SSD ; indique la durée de vie restante."
+      },
+      "B1": {
+        "Name": "Nombre de nivellement d'usure",
+        "Description": "Endurance consommée par les cellules flash du SSD. Plus la valeur baisse, moins il reste de vie."
+      },
+      "B7": {
+        "Name": "Erreurs de rétrogradation SATA",
+        "Description": "Fois où la liaison a dû passer à une vitesse inférieure. Souvent un problème de câble ou de connexion."
+      },
+      "B8": {
+        "Name": "Erreur de bout en bout",
+        "Description": "Données corrompues entre le cache du disque et le support. Au-dessus de zéro, problème matériel sérieux."
+      },
+      "BB": {
+        "Name": "Erreurs non corrigibles signalées",
+        "Description": "Erreurs de lecture que le disque n'a pas pu corriger et a signalées au PC. Au-dessus de zéro, risque de perte de données."
+      },
+      "BC": {
+        "Name": "Expiration de commandes",
+        "Description": "Commandes abandonnées faute de réponse du disque. Peut signaler un problème d'alimentation ou de connexion."
+      },
+      "BD": {
+        "Name": "Écritures en vol haut",
+        "Description": "Écritures faites avec la tête plus haute que la normale ; signe possible de chocs ou de vibrations."
+      },
+      "BE": {
+        "Name": "Température du flux d'air",
+        "Description": "Température de l'air dans le disque (°C)."
+      },
+      "BF": {
+        "Name": "Taux d'erreurs dues aux chocs",
+        "Description": "Erreurs causées par des chocs ou des impacts."
+      },
+      "C0": {
+        "Name": "Rétractations à la coupure",
+        "Description": "Nombre de stationnements d'urgence des têtes lors d'une coupure de courant."
+      },
+      "C1": {
+        "Name": "Cycles de chargement",
+        "Description": "Nombre d'entrées et sorties des têtes de la zone de stationnement. À titre informatif."
+      },
+      "C2": {
+        "Name": "Température",
+        "Description": "Température actuelle du disque (°C). Au-delà de 55 °C pour un disque dur ou 70 °C pour un SSD/NVMe, c'est élevé."
+      },
+      "C3": {
+        "Name": "Corrections ECC matérielles",
+        "Description": "Lectures corrigées par le code correcteur du disque. Propre au fabricant."
+      },
+      "C4": {
+        "Name": "Événements de réallocation",
+        "Description": "Tentatives de déplacement de secteurs vers la réserve. Au-dessus de zéro, la surface commence à se dégrader."
+      },
+      "C5": {
+        "Name": "Secteurs en attente",
+        "Description": "Secteurs défectueux « logiques » illisibles, en attente de réallocation à la prochaine écriture. Au-dessus de zéro, récupérez d'abord vos données."
+      },
+      "C6": {
+        "Name": "Secteurs non corrigibles",
+        "Description": "Secteurs illisibles lors de l'analyse hors ligne. Au-dessus de zéro, le risque de perte de données est élevé."
+      },
+      "C7": {
+        "Name": "Erreurs CRC UltraDMA",
+        "Description": "Données corrompues sur le câble. Généralement un problème de câble SATA ou de connexion, pas du disque lui-même."
+      },
+      "E7": {
+        "Name": "Durée de vie restante du SSD",
+        "Description": "Durée de vie restante estimée du SSD (pourcentage). Sous 10, prévoyez de le remplacer."
+      },
+      "E9": {
+        "Name": "Indicateur d'usure du support",
+        "Description": "Niveau d'usure de la mémoire flash ; décompte depuis 100."
+      },
+      "F1": {
+        "Name": "Total de LBA écrits",
+        "Description": "Total des données écrites sur le disque (en LBA). À titre informatif."
+      },
+      "F2": {
+        "Name": "Total de LBA lus",
+        "Description": "Total des données lues sur le disque (en LBA). À titre informatif."
+      }
+    },
+    "SmartStatus": {
+      "Ok": "Bon",
+      "Warning": "Avertissement",
+      "Failing": "Seuil atteint",
+      "Info": "Info"
+    },
+    "StartScan": "Lancer l'analyse",
+    "FullScan": "Lire tous les secteurs",
+    "FullScanHint": "Désactivé : quelques échantillons par cellule, la carte se remplit en quelques minutes. Activé : tout le disque est lu ; sur un gros disque dur, cela peut prendre des heures.",
+    "ReadOnlyNote": "L'analyse ne fait que lire ; rien n'est écrit sur le disque.",
+    "Metric": {
+      "Speed": "Vitesse de lecture",
+      "Elapsed": "Écoulé",
+      "Remaining": "Restant"
+    },
+    "Speed": "{0:N1} Mo/s",
+    "Lba": "{0:N0} / {1:N0}",
+    "TimeHours": "{0}:{1:00}:{2:00}",
+    "TimeMinutes": "{0:00}:{1:00}",
+    "MapIntro": "Lancez l'analyse : le disque est divisé en milliers de cellules, colorées selon leur temps de réponse en lecture. Cliquez sur une cellule pour voir sa plage LBA et le fichier qui s'y trouve.",
+    "Legend": {
+      "Title": "Légende",
+      "Optimal": "Optimal (< 50 ms)",
+      "Slow": "Lent (50–150 ms)",
+      "Degraded": "Dégradé (> 150 ms)",
+      "Bad": "Secteur défectueux (lecture échouée)",
+      "Repaired": "Réparé / réaffecté",
+      "Pending": "Pas encore lu"
+    },
+    "State": {
+      "Pending": "Pas encore lu",
+      "Optimal": "Optimal",
+      "Slow": "Lent — signe possible de vieillissement",
+      "Degraded": "Dégradé — la zone peine",
+      "Bad": "Secteur défectueux — illisible",
+      "Repaired": "Réparé"
+    },
+    "Block": {
+      "Title": "Cellule sélectionnée",
+      "Hint": "Cliquez sur une cellule de la carte pour voir ses détails.",
+      "Range": "LBA {0:N0} – {1:N0} ({2:N0} secteurs)",
+      "Offset": "Décalage {0:N0} octets · {1}",
+      "Latency": "Réponse la plus lente {0:N1} ms · {1:N1} Mo/s",
+      "NotRead": "Cette cellule n'a pas encore été lue.",
+      "BadLbas": "LBA illisibles : {0}",
+      "FindFile": "Trouver le fichier stocké ici",
+      "Repair": "Réparer cette zone"
+    },
+    "File": {
+      "OutsideVolumes": "Cette zone n'appartient à aucun volume (table de partitions ou espace non alloué).",
+      "System": "{0} (fichier système ou d'échange ; non récupérable)",
+      "NotNtfs": "{0} n'est pas en NTFS ; l'association aux fichiers n'est possible qu'en NTFS.",
+      "Free": "Volume {0}, cluster {1:N0} : espace libre ou métadonnées du système de fichiers."
+    },
+    "Salvage": {
+      "Button": "Récupérer les données de ce fichier",
+      "Hint": "Copie chaque octet lisible du fichier dans le dossier choisi (les zones endommagées sont retentées plusieurs fois, secteur par secteur). Le fichier source n'est pas modifié.",
+      "PickFolder": "Dossier pour le fichier récupéré (de préférence sur un autre disque)",
+      "Title": "Récupérer les données",
+      "SameDrive": "Le dossier choisi est sur le même disque que le fichier endommagé. Écrire sur un disque défaillant peut aggraver la situation. Continuer quand même ?",
+      "Complete": "Le fichier a été récupéré entièrement : {0}",
+      "Partial": "Récupéré : {0}. {1} lisibles, {2} illisibles (remplis de zéros ; détails dans le fichier .unreadable.txt).",
+      "Progress": "Récupération : {0}"
+    },
+    "ScanFailed": "L'analyse s'est arrêtée : {0}",
+    "ScanDenied": "Windows n'a pas autorisé l'accès direct en lecture au disque.",
+    "ScanSummary": "Optimal {0:N0} · lent {1:N0} · dégradé {2:N0} · défectueux {3:N0} cellules · {4} lus",
+    "ScanCancelled": "Analyse annulée ; les cellules déjà lues restent sur la carte.",
+    "ScanBadHdd": "Des secteurs illisibles ont été trouvés dans {0:N0} cellules. Récupérez d'abord les fichiers touchés, puis réparez dans l'onglet Réparation.",
+    "ScanBadFlash": "Des secteurs illisibles ont été trouvés dans {0:N0} cellules. Sur un SSD, c'est un signe sérieux : copiez dès maintenant vos fichiers importants sur un autre disque.",
+    "ScanClean": "Aucun secteur illisible n'a été trouvé.",
+    "Repair": {
+      "Title": "Réparation des secteurs défectueux",
+      "Confirm": "Le volume {0} sera analysé et réparé (chkdsk /r). Cela peut prendre des heures selon sa taille et le volume est déconnecté pendant ce temps : fermez les fichiers ouverts dessus. Récupérez d'abord les données importantes. Continuer ?",
+      "ConfirmSystem": "{0} est utilisé par Windows : la réparation s'exécutera au prochain démarrage, avant Windows, et peut durer des heures selon la taille du volume. Récupérez d'abord les données importantes. Planifier ?",
+      "Volume": "Volume",
+      "Button": "Réparer les secteurs défectueux (chkdsk /r)",
+      "Hint": "Déplace les données lisibles vers des zones saines, marque les clusters défectueux et laisse le disque réaffecter ses secteurs en attente. Disques durs uniquement.",
+      "ScheduledNote": "Une réparation de ce volume est planifiée au démarrage.",
+      "Unschedule": "Annuler la réparation planifiée",
+      "HowTitle": "Comment ça marche",
+      "StepA": "1. Récupération : dans l'analyse de surface, cliquez sur une cellule défectueuse, trouvez le fichier et récupérez ses données lisibles sur un autre disque.",
+      "StepB": "2. Réaffectation : lorsque chkdsk /r réécrit les zones défectueuses, le disque déplace ses secteurs « logiques » en attente vers sa réserve. Zelora Tune n'écrit jamais directement sur les secteurs bruts.",
+      "StepC": "3. Marquage des clusters défectueux : le système de fichiers marque les clusters illisibles et ne les utilise plus. Pour le volume Windows, cela s'exécute au démarrage."
+    },
+    "Check": {
+      "OnlineScan": "Analyse en ligne (chkdsk /scan)",
+      "OnlineScanHint": "Vérifie le système de fichiers en lecture seule pendant l'utilisation du volume ; sans risque pour tout type de disque.",
+      "Output": "Sortie de chkdsk",
+      "NotSupported": "Le système de fichiers {0} ne peut pas être vérifié avec chkdsk.",
+      "RepairLocked": "La réparation des secteurs défectueux n'est disponible que pour les disques durs.",
+      "Scheduled": "La réparation de {0} est planifiée ; elle s'exécutera au prochain redémarrage, avant Windows.",
+      "Clean": "Aucun problème n'a été trouvé.",
+      "Fixed": "Des erreurs ont été trouvées et corrigées.",
+      "Cleaned": "Le système de fichiers a été nettoyé ; aucune erreur.",
+      "Failed": "La vérification n'a pas pu se terminer ou des erreurs subsistent. Consultez la sortie ; planifiez une réparation si besoin.",
+      "ExitCode": "chkdsk s'est terminé avec le code {0}.",
+      "Unscheduled": "La réparation planifiée de {0} a été annulée."
+    },
+    "Export": {
+      "Title": "Enregistrer le rapport de diagnostic",
+      "Hint": "Enregistre la carte des secteurs, la table S.M.A.R.T. et les constats dans un rapport.",
+      "Saved": "Rapport enregistré : {0}"
+    },
+    "Report": {
+      "Title": "Rapport de diagnostic Docteur Disque",
+      "Capacity": "Capacité",
+      "Media": "Type",
+      "Serial": "Numéro de série",
+      "Sector": "Taille de secteur (octets)",
+      "Volumes": "Volumes",
+      "Health": "Santé",
+      "Temperature": "Température",
+      "SurfaceScan": "Analyse de surface — carte des secteurs",
+      "BadLbas": "LBA illisibles"
+    },
+    "Problems": {
+      "Title": "Zones à problèmes",
+      "Summary": "{0:N0} défectueuses, {1:N0} dégradées, {2:N0} lentes",
+      "None": "L'analyse n'a trouvé aucune zone à problème.",
+      "Salvage": "Récupérer",
+      "SalvageHint": "Trouve le fichier stocké dans cette zone et récupère ses données lisibles dans le dossier choisi. La source n'est pas modifiée.",
+      "Repair": "Réparer les secteurs défectueux",
+      "RepairHint": "Exécute chkdsk /r sur le volume contenant les zones à problèmes : les données lisibles sont déplacées vers un espace sain et les clusters défectueux marqués. Récupérez d'abord les fichiers importants.",
+      "Latency": "{0:N0} ms",
+      "NoFile": "Aucun fichier utilisateur à récupérer dans cette zone : {0}",
+      "NoVolume": "Les zones à problèmes n'appartiennent à aucun volume ; aucun système de fichiers à réparer.",
+      "Repaired": "{0} a été réparé : les zones défectueuses sont isolées et affichées en cyan sur la carte. Relancez l'analyse pour confirmer."
+    },
+    "Benchmark": {
+      "Title": "Test de vitesse de lecture et d'écriture",
+      "Start": "Mesurer la vitesse",
+      "SizeHint": "Taille du fichier de test. Un fichier plus gros mesure aussi la vitesse soutenue une fois le cache du disque plein.",
+      "SequentialRead": "Lecture séquentielle",
+      "SequentialWrite": "Écriture séquentielle",
+      "RandomRead": "Lecture aléatoire 4K",
+      "RandomWrite": "Écriture aléatoire 4K",
+      "Random": "{0:N1} Mo/s · {1:N0} IOPS",
+      "Info": "Mesuré sur {0} avec un fichier de test de {1}, sans le cache de Windows.",
+      "Note": "Le test écrit un fichier temporaire sur le volume et le supprime aussitôt ; les données existantes ne sont pas touchées. Les résultats 4K sont mesurés une requête à la fois (QD1).",
+      "Failed": "Le test de vitesse n'a pas pu s'exécuter sur {0} : {1}",
+      "Stage": {
+        "SequentialWrite": "Mesure de l'écriture séquentielle…",
+        "SequentialRead": "Mesure de la lecture séquentielle…",
+        "RandomWrite": "Mesure de l'écriture aléatoire 4K…",
+        "RandomRead": "Mesure de la lecture aléatoire 4K…"
+      }
+    },
+    "Item": {
+      "Scanning": "analyse {0:N0} %",
+      "Scanned": "analysé"
+    }
+  }
+}

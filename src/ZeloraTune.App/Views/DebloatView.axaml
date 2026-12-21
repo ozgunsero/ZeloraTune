@@ -1,0 +1,282 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="using:ZeloraTune.App.ViewModels.Debloat"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:views="using:ZeloraTune.App.Views"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.DebloatView"
+             x:DataType="d:DebloatViewModel">
+
+  <UserControl.Resources>
+    <!-- One tweak: what it does, its side effect, live state and the switch (a pending change until applied). -->
+    <DataTemplate x:Key="RuleRow" x:DataType="d:DebloatRuleViewModel">
+      <Border Classes="card rule" Classes.pending="{Binding IsPending}" ToolTip.Tip="{Binding SideEffectText}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="4">
+            <WrapPanel ItemSpacing="8" LineSpacing="4">
+              <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" VerticalAlignment="Center" />
+              <Border Classes="badge" Classes.safe="{Binding IsSafe}" Classes.moderate="{Binding IsModerate}" Classes.high="{Binding IsAdvanced}" VerticalAlignment="Center">
+                <TextBlock Text="{Binding RiskText}" />
+              </Border>
+              <Border Classes="badge" Classes.safe="{Binding IsApplied}" Classes.moderate="{Binding IsPartial}"
+                      Classes.neutral="{Binding IsNeutralState}" VerticalAlignment="Center">
+                <TextBlock Text="{Binding StateText}" />
+              </Border>
+              <Border Classes="badge" IsVisible="{Binding IsPending}" VerticalAlignment="Center">
+                <TextBlock Text="{l:Loc Debloat.PendingBadge}" />
+              </Border>
+            </WrapPanel>
+            <TextBlock Classes="muted" Text="{Binding Description}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding SideEffectText}" TextWrapping="Wrap" FontSize="12" Opacity="0.85" />
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.RestartsExplorerNote}" FontSize="11.5" IsVisible="{Binding Info.RestartsExplorer}" />
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.RequiresRestartNote}" FontSize="11.5" IsVisible="{Binding RequiresRestart}" />
+            <TextBlock Classes="warning" Text="{Binding ErrorText}" IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsOn}" IsEnabled="{Binding IsAvailable}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Border.rule">
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="Border.rule.pending">
+      <Setter Property="BorderBrush" Value="{DynamicResource BadgeForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.tile">
+      <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="14,10" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+    </Style>
+    <!-- Five tabs: compact headers keep them on one row -->
+    <Style Selector="TabControl.compact > TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
+    <Style Selector="ListBox.rows ListBoxItem">
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace" />
+      <Setter Property="FontSize" Value="11.5" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="28,8,28,20">
+    <StackPanel Spacing="12">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h1" Text="{l:Loc Nav.Debloat}" />
+        <TextBlock Classes="muted" Text="{l:Loc Module.Debloat.Description}" />
+      </StackPanel>
+
+      <!-- Live summary, pending changes and the batch actions -->
+      <Border Classes="card" Padding="18,14">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SummaryText}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding PendingText}" />
+            <TextBlock Classes="muted" Text="{Binding StatusText}" TextWrapping="Wrap" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshCommand}" Padding="16,10" />
+            <Button Content="{l:Loc Debloat.Discard}" Command="{Binding DiscardCommand}" Padding="16,10" />
+            <Button Classes="accent" Content="{l:Loc Debloat.ApplyChanges}" Command="{Binding ApplyChangesCommand}" Padding="22,10" ToolTip.Tip="{l:Loc Debloat.ApplyHint}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- Presets only flip switches; nothing changes before "Apply changes" -->
+      <StackPanel Spacing="6">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Classes="label" Text="{l:Loc Debloat.Presets.Title}" VerticalAlignment="Center" />
+          <TextBlock Classes="muted" Text="{l:Loc Debloat.Presets.Hint}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <ItemsControl ItemsSource="{Binding Presets}" IsEnabled="{Binding IsIdle}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <UniformGrid Rows="1" ColumnSpacing="10" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="d:DebloatPresetViewModel">
+              <Button Classes="tile" Command="{Binding $parent[UserControl].((d:DebloatViewModel)DataContext).ApplyPresetCommand}" CommandParameter="{Binding}">
+                <StackPanel Spacing="2">
+                  <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                  <TextBlock Classes="muted" Text="{Binding Description}" FontSize="12" TextWrapping="Wrap" />
+                </StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <!-- UI tweaks show after Explorer restarts -->
+      <Border Classes="card" Padding="16,12" IsVisible="{Binding ExplorerRestartPending}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+          <Path Classes="icon" Data="{x:Static vm:IconData.Info}" Width="20" Height="20" VerticalAlignment="Center" />
+          <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+            <TextBlock Text="{l:Loc Debloat.Explorer.Title}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.Explorer.Text}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Grid.Column="2" Classes="accent" Content="{l:Loc Debloat.Explorer.Restart}" Command="{Binding RestartExplorerCommand}" VerticalAlignment="Center" Padding="16,8" />
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+        <ProgressBar Minimum="0" Maximum="100" Height="4" MinHeight="4"
+                     Value="{Binding ProgressPercent, FallbackValue=0, TargetNullValue=0}"
+                     IsIndeterminate="{Binding ProgressPercent, Converter={x:Static ObjectConverters.IsNull}}" />
+        <TextBlock Classes="muted" Text="{Binding ProgressText}" IsVisible="{Binding ProgressText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+    </StackPanel>
+
+    <TabControl Grid.Row="1" Classes="compact" SelectedIndex="{Binding SelectedTab}" Margin="0,8,0,0">
+      <!-- A: pre-installed Store apps -->
+      <TabItem Header="{l:Loc Debloat.Tabs.Apps}">
+        <DockPanel Margin="0,10,0,0">
+          <Border DockPanel.Dock="Top" Classes="card" Padding="16,12" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding AppSummaryText}" FontWeight="SemiBold" />
+                <TextBlock Classes="muted" Text="{l:Loc Debloat.Apps.Intro}" TextWrapping="Wrap" />
+                <CheckBox Content="{l:Loc Debloat.Apps.Deprovision}" IsChecked="{Binding DeprovisionApps}" ToolTip.Tip="{l:Loc Debloat.Apps.DeprovisionHint}" />
+                <TextBlock Classes="muted" Text="{Binding AppStatusText}" TextWrapping="Wrap" IsVisible="{Binding AppStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center">
+                <Button Classes="accent" Content="{l:Loc Debloat.Apps.Remove}" Command="{Binding RemoveAppsCommand}" Padding="18,10" HorizontalAlignment="Stretch" />
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Button Content="{l:Loc Common.SelectAll}" Command="{Binding SelectAllAppsCommand}" Padding="10,3" FontSize="12" />
+                  <Button Content="{l:Loc Common.SelectNone}" Command="{Binding SelectNoAppsCommand}" Padding="10,3" FontSize="12" />
+                </StackPanel>
+              </StackPanel>
+            </Grid>
+          </Border>
+          <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding AppFilter}" Margin="0,0,0,8"
+                               IsVisible="{Binding $parent[UserControl].((d:DebloatViewModel)DataContext).HasApps}" />
+          <Border Classes="card" Padding="6">
+            <Grid>
+              <TextBlock Classes="muted" Text="{l:Loc Debloat.Apps.None}" Margin="16" IsVisible="{Binding NoApps}" TextWrapping="Wrap" />
+              <ListBox Classes="rows" ItemsSource="{Binding VisibleApps}" Background="Transparent" IsEnabled="{Binding IsIdle}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="d:AppxPackageViewModel">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                      <CheckBox IsChecked="{Binding IsChecked}" IsEnabled="{Binding CanCheck}" MinWidth="0" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                        <WrapPanel ItemSpacing="8" LineSpacing="4">
+                          <TextBlock Text="{Binding DisplayName}" FontWeight="Medium" VerticalAlignment="Center" />
+                          <Border Classes="badge" Classes.safe="{Binding IsSafe}" Classes.moderate="{Binding IsCaution}" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding CategoryText}" />
+                          </Border>
+                          <Border Classes="badge neutral" IsVisible="{Binding IsProvisioned}" VerticalAlignment="Center" ToolTip.Tip="{l:Loc Debloat.Apps.ProvisionedHint}">
+                            <TextBlock Text="{l:Loc Debloat.Apps.Provisioned}" />
+                          </Border>
+                          <Border Classes="badge neutral" IsVisible="{Binding IsProvisionedOnly}" VerticalAlignment="Center" ToolTip.Tip="{l:Loc Debloat.Apps.ProvisionedHint}">
+                            <TextBlock Text="{l:Loc Debloat.Apps.ProvisionedOnly}" />
+                          </Border>
+                          <Border Classes="badge safe" IsVisible="{Binding IsRemoved}" VerticalAlignment="Center">
+                            <TextBlock Text="{l:Loc Debloat.Apps.Removed}" />
+                          </Border>
+                        </WrapPanel>
+                        <TextBlock Classes="muted mono" Text="{Binding DetailText}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding DetailText}" />
+                        <TextBlock Classes="warning" Text="{Binding ErrorText}" IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      </StackPanel>
+                      <Button Grid.Column="2" Content="{l:Loc Debloat.Apps.OpenStore}" ToolTip.Tip="{l:Loc Debloat.Apps.OpenStoreHint}" Padding="10,4" VerticalAlignment="Center"
+                              IsVisible="{Binding IsRemoved}"
+                              Command="{Binding $parent[UserControl].((d:DebloatViewModel)DataContext).OpenStoreCommand}" CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- B: telemetry, tracking and ads -->
+      <TabItem Header="{l:Loc Debloat.Tabs.Privacy}">
+        <ScrollViewer Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.Tabs.PrivacyIntro}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding PrivacyRules}" ItemTemplate="{StaticResource RuleRow}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- C: AI, widgets and annoyances -->
+      <TabItem Header="{l:Loc Debloat.Tabs.Modern}">
+        <ScrollViewer Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.Tabs.ModernIntro}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding ModernRules}" ItemTemplate="{StaticResource RuleRow}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+
+      <!-- Hidden auto-starts: services and boot/logon tasks Task Manager's Startup list does not show -->
+      <TabItem Header="{l:Loc Debloat.Tabs.Background}">
+        <DockPanel Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+          <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,8">
+            <TextBlock Text="{Binding BackgroundSummaryText}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.Tabs.BackgroundIntro}" TextWrapping="Wrap" />
+          </StackPanel>
+          <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding BackgroundFilter}" Margin="0,0,0,8"
+                               IsVisible="{Binding $parent[UserControl].((d:DebloatViewModel)DataContext).HasBackground}" />
+          <Border Classes="card" Padding="6">
+            <Grid>
+              <TextBlock Classes="muted" Text="{l:Loc Debloat.Background.None}" Margin="16" IsVisible="{Binding NoBackground}" TextWrapping="Wrap" />
+              <ListBox Classes="rows" ItemsSource="{Binding VisibleBackground}" Background="Transparent">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="d:BackgroundItemViewModel">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                      <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <WrapPanel ItemSpacing="8" LineSpacing="4">
+                          <TextBlock Text="{Binding Name}" FontWeight="Medium" VerticalAlignment="Center" />
+                          <Border Classes="badge neutral" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding KindText}" />
+                          </Border>
+                          <Border Classes="badge" IsVisible="{Binding IsPending}" VerticalAlignment="Center">
+                            <TextBlock Text="{l:Loc Debloat.PendingBadge}" />
+                          </Border>
+                          <Border Classes="badge moderate" IsVisible="{Binding IsProtected}" VerticalAlignment="Center" ToolTip.Tip="{l:Loc Performance.ProtectedHint}">
+                            <TextBlock Text="{l:Loc Performance.Protected}" />
+                          </Border>
+                        </WrapPanel>
+                        <TextBlock Classes="muted" Text="{Binding Publisher}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="muted mono" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Entry.Command}" />
+                        <TextBlock Classes="warning" Text="{Binding ErrorText}" IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                      </StackPanel>
+                      <ToggleSwitch Grid.Column="1" IsChecked="{Binding IsOn}" IsEnabled="{Binding CanToggle}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- D: power-user UI and performance tweaks -->
+      <TabItem Header="{l:Loc Debloat.Tabs.Tweaks}">
+        <ScrollViewer Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="muted" Text="{l:Loc Debloat.Tabs.TweaksIntro}" TextWrapping="Wrap" />
+            <ItemsControl ItemsSource="{Binding TweakRules}" ItemTemplate="{StaticResource RuleRow}" />
+          </StackPanel>
+        </ScrollViewer>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

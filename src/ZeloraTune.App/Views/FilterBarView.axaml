@@ -1,0 +1,145 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:f="using:ZeloraTune.App.ViewModels.Filtering"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.FilterBarView"
+             x:DataType="f:FilterViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="ToggleButton.chip">
+      <Setter Property="CornerRadius" Value="999" />
+      <Setter Property="Padding" Value="10,3" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Button.filters.active">
+      <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AccentGradientBrush}" />
+      <Setter Property="BorderThickness" Value="1.5" />
+    </Style>
+  </UserControl.Styles>
+
+  <!--
+    Search · filters (flyout) · sort · direction · clear · "12 / 340 shown" on one row; in a narrow column (code-behind)
+    the search box takes the first row on its own and the controls move to a second row, so nothing overlaps.
+  -->
+  <Grid x:Name="Layout" ColumnDefinitions="*,Auto,Auto,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8">
+    <TextBox x:Name="SearchBox" Text="{Binding SearchText}" PlaceholderText="{l:Loc Filter.Search}" IsVisible="{Binding Spec.Search}" MinWidth="0"
+             VerticalAlignment="Center" />
+    <TextBlock x:Name="LeadingResult" Classes="muted" Text="{Binding ResultText}" VerticalAlignment="Center" IsVisible="{Binding !Spec.Search}" TextWrapping="NoWrap"
+               TextTrimming="CharacterEllipsis" />
+
+    <Button x:Name="FiltersButton" Grid.Column="1" Classes="filters" Classes.active="{Binding IsActive}" IsVisible="{Binding HasPanel}" Padding="12,6" VerticalAlignment="Stretch">
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Path Classes="icon" Data="M4,5.5 H20 L14,12.5 V18.5 L10,20 V12.5 Z" Width="14" Height="14" />
+        <TextBlock Text="{Binding FiltersText}" VerticalAlignment="Center" />
+      </StackPanel>
+      <Button.Flyout>
+        <Flyout Placement="BottomEdgeAlignedRight">
+          <ScrollViewer MaxHeight="560">
+            <StackPanel Spacing="12" Width="380" Margin="4">
+              <!-- Size -->
+              <StackPanel Spacing="6" IsVisible="{Binding Spec.Size}">
+                <TextBlock Classes="label" Text="{l:Loc Filter.Size}" />
+                <Grid ColumnDefinitions="*,Auto,*,Auto" ColumnSpacing="6">
+                  <NumericUpDown Value="{Binding MinSize}" Minimum="0" FormatString="N0" PlaceholderText="{l:Loc Filter.Min}" ShowButtonSpinner="False" />
+                  <TextBlock Grid.Column="1" Text="–" VerticalAlignment="Center" />
+                  <NumericUpDown Grid.Column="2" Value="{Binding MaxSize}" Minimum="0" FormatString="N0" PlaceholderText="{l:Loc Filter.Max}" ShowButtonSpinner="False" />
+                  <ComboBox Grid.Column="3" ItemsSource="{Binding SizeUnits}" SelectedItem="{Binding SelectedSizeUnit}" MinWidth="76">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="vm:Choice">
+                        <TextBlock Text="{Binding Label}" />
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                </Grid>
+              </StackPanel>
+
+              <!-- Date -->
+              <StackPanel Spacing="6" IsVisible="{Binding DateLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                <TextBlock Classes="label" Text="{Binding DateLabel}" />
+                <ComboBox ItemsSource="{Binding DatePresets}" SelectedItem="{Binding SelectedDatePreset}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Choice">
+                      <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsCustomDate}">
+                  <CalendarDatePicker SelectedDate="{Binding DateFrom}" PlaceholderText="{l:Loc Filter.From}" HorizontalAlignment="Stretch" />
+                  <CalendarDatePicker Grid.Column="1" SelectedDate="{Binding DateTo}" PlaceholderText="{l:Loc Filter.To}" HorizontalAlignment="Stretch" />
+                </Grid>
+              </StackPanel>
+
+              <!-- Chip groups -->
+              <ItemsControl ItemsSource="{Binding ChipGroups}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="12" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="f:FilterChipGroupViewModel">
+                    <StackPanel Spacing="6">
+                      <TextBlock Classes="label" Text="{Binding Label}" />
+                      <ItemsControl ItemsSource="{Binding Chips}">
+                        <ItemsControl.ItemsPanel>
+                          <ItemsPanelTemplate>
+                            <WrapPanel ItemSpacing="6" LineSpacing="6" />
+                          </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="f:FilterChipViewModel">
+                            <ToggleButton Classes="chip" Content="{Binding Label}" IsChecked="{Binding IsSelected}" />
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+
+              <!-- Ticked / not ticked -->
+              <StackPanel Spacing="6" IsVisible="{Binding Spec.CheckState}">
+                <TextBlock Classes="label" Text="{l:Loc Filter.CheckState}" />
+                <ComboBox ItemsSource="{Binding CheckStates}" SelectedItem="{Binding SelectedCheckState}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Choice">
+                      <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+
+              <Button Content="{l:Loc Filter.Clear}" Command="{Binding ResetCommand}" HorizontalAlignment="Left" />
+            </StackPanel>
+          </ScrollViewer>
+        </Flyout>
+      </Button.Flyout>
+    </Button>
+
+    <!-- Sort -->
+    <ComboBox x:Name="SortBox" Grid.Column="2" ItemsSource="{Binding Sorts}" SelectedItem="{Binding SelectedSort}" IsVisible="{Binding HasSort}" MinWidth="130"
+              ToolTip.Tip="{l:Loc Filter.SortBy}" VerticalAlignment="Center">
+      <ComboBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:Choice">
+          <TextBlock Text="{Binding Label}" />
+        </DataTemplate>
+      </ComboBox.ItemTemplate>
+    </ComboBox>
+    <Button x:Name="DirectionButton" Grid.Column="3" Command="{Binding ToggleDirectionCommand}" IsVisible="{Binding HasSort}" Padding="8,6" VerticalAlignment="Stretch"
+            ToolTip.Tip="{l:Loc Filter.Direction}">
+      <Panel>
+        <Path Classes="icon" Data="M12,5 V19 M6,13 L12,19 L18,13" Width="14" Height="14" IsVisible="{Binding Descending}" />
+        <Path Classes="icon" Data="M12,19 V5 M6,11 L12,5 L18,11" Width="14" Height="14" IsVisible="{Binding !Descending}" />
+      </Panel>
+    </Button>
+
+    <StackPanel x:Name="TrailingPanel" Grid.Column="4" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+      <TextBlock Classes="muted" Text="{Binding ResultText}" VerticalAlignment="Center" IsVisible="{Binding Spec.Search}" TextWrapping="NoWrap" />
+      <Button Content="{l:Loc Filter.Clear}" Command="{Binding ResetCommand}" IsVisible="{Binding IsActive}" Padding="10,4" FontSize="12" />
+    </StackPanel>
+  </Grid>
+</UserControl>

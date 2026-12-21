@@ -1,0 +1,5 @@
+#!/bin/sh
+# Copyright 2026 Sero Yazılım
+# SPDX-License-Identifier: Apache-2.0
+# Launcher installed as /usr/bin/zeloratune.
+exec /usr/lib/zeloratune/ZeloraTune "$@"

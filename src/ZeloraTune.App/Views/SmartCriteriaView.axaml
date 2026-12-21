@@ -1,0 +1,93 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:ZeloraTune.App.ViewModels.Settings"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.SmartCriteriaView"
+             x:DataType="s:SmartCleanupSettingsViewModel">
+
+  <!-- The rules that decide what Smart cleanup suggests: every value is the user's to change. -->
+  <UserControl.Styles>
+    <Style Selector="Grid.criterion">
+      <Setter Property="Margin" Value="0,5" />
+    </Style>
+    <Style Selector="Grid.criterion NumericUpDown">
+      <Setter Property="Width" Value="112" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="2">
+    <TextBlock Classes="muted" Text="{l:Loc Settings.Smart.Intro}" Margin="0,0,0,6" />
+
+    <TextBlock Classes="label" Text="{l:Loc Settings.Smart.ForgottenTitle}" Margin="0,6,0,2" />
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.InstallerAge}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.InstallerAgeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding InstallerAgeDays}" Minimum="1" Maximum="3650" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.ArchiveAge}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.ArchiveAgeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding ArchiveAgeDays}" Minimum="1" Maximum="3650" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.PartialAge}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.PartialAgeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding PartialDownloadAgeDays}" Minimum="0" Maximum="365" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.UnusedAge}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.UnusedAgeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding UnusedAgeDays}" Minimum="7" Maximum="3650" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <TextBlock Text="{l:Loc Settings.Smart.LargeFileMb}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      <NumericUpDown Grid.Column="1" Value="{Binding LargeFileMinimumMb}" Minimum="10" Increment="100" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.BuildAge}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.BuildAgeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding BuildOutputAgeDays}" Minimum="7" Maximum="3650" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <TextBlock Text="{l:Loc Settings.Smart.BuildMinMb}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      <NumericUpDown Grid.Column="1" Value="{Binding BuildOutputMinimumMb}" Minimum="1" Increment="10" FormatString="N0" />
+    </Grid>
+
+    <TextBlock Classes="label" Text="{l:Loc Settings.Smart.PicturesTitle}" Margin="0,10,0,2" />
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.Similarity}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.SimilarityHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding SimilarityThreshold}" Minimum="1" Maximum="20" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.Blur}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.BlurHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding BlurThreshold}" Minimum="5" Maximum="500" Increment="5" FormatString="N0" />
+    </Grid>
+    <Grid Classes="criterion" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+      <StackPanel>
+        <TextBlock Text="{l:Loc Settings.Smart.Screenshot}" TextWrapping="Wrap" />
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Settings.Smart.ScreenshotHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <NumericUpDown Grid.Column="1" Value="{Binding ScreenshotConfidencePercent}" Minimum="30" Maximum="100" Increment="5" FormatString="N0" />
+    </Grid>
+
+    <Button Content="{l:Loc Common.ResetSection}" Command="{Binding ResetCommand}" Padding="10,4" HorizontalAlignment="Left" Margin="0,8,0,0" />
+  </StackPanel>
+</UserControl>

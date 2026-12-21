@@ -2,6 +2,158 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.7.0.3] - 2026-12-21
+
+### Security
+
+- **Per-user data moved into the admin-only folder.** The installed copy kept its settings, cleanup history, restart
+  reasons and disabled-service list in `%APPDATA%\ZeloraTune`, a folder the user's non-elevated processes can write.
+  Because the app runs with administrator rights, its writes there (temporary file, atomic replace, preserved copies of
+  corrupt or newer settings) could be redirected with junctions or object-manager links into an arbitrary file write as
+  administrator, and what it read back was attacker-controlled. The data now lives in
+  `%ProgramData%\ZeloraTune\Users\<SID>` (Administrators and SYSTEM only). Existing files are copied over once, opened
+  without following links (hard links refused, 4 MB limit); the old folder is never written to.
+- **Game and work mode cannot be used to stop security software.** The service lists come from settings; whatever they
+  contain, the app now also refuses Defender for Endpoint, Security Center, System Guard, credential, Group Policy,
+  BitLocker, Windows Hello, Sysmon and core broker services, and every service Windows starts as a protected
+  (anti-malware) process — this covers third-party antivirus and EDR products. Lists carried over from the old settings
+  file are dropped, so the defaults apply until you choose again.
+- **Translation overrides are trusted only from the admin-only folder.** Partial `{culture}.json` files that override
+  the bundled texts — including confirmation dialogs — are read from the protected per-user folder
+  (`…\Users\<SID>\Locales`) instead of `%APPDATA%`, so a non-elevated process can no longer rewrite what a warning says.
+
+### Added
+
+- **Updates from GitHub.** Settings → About shows the update status with "Check for updates" and "Update"; a quiet check
+  runs 20 seconds after start (can be switched off: Settings → General → "Check for updates automatically"). The
+  installed copy downloads the executable for its architecture from this project's GitHub release into the admin-only
+  folder, installs it only when its size and SHA-256 match the release's `SHA256SUMS.txt`, then closes, updates in place
+  and reopens. Only HTTPS downloads from this repository's release URLs are accepted; nothing is installed without
+  asking. A portable copy opens the release page instead.
+- `build/publish.ps1` writes `SHA256SUMS.txt` next to the executables.
+
+## [1.7.0.2] - 2026-10-24
+
+### Changed
+
+- **Disk Doctor: salvage and repair right on the scan tab.** After a scan, a "Problem areas" list under the sector map
+  shows every bad, degraded and slow area (worst first) with a "Salvage" button per row (finds the file stored there and
+  copies its readable data elsewhere) and a "Repair bad sectors" button for all of them (chkdsk /r on the volume that holds
+  them, progress and result shown in place; hard disks only). The selected cell has a "Repair this area" button too.
+  Areas fixed by a completed repair turn cyan on the map.
+- **Disk Doctor remembers every disk.** Scan results, the sector map, problem areas, S.M.A.R.T. data and the speed test
+  are kept per disk: switching to another disk and back shows them again (S.M.A.R.T. is not read twice).
+- **Scans go on in the background.** The disk list stays usable during a scan; another disk can be opened and scanned
+  at the same time, and the list shows "scanning 42 %" / "scanned" next to each disk. Cancel stops only the disk on screen.
+
+### Added
+
+- **Disk Doctor speed test** on the Health tab: sequential read/write and 4K random read/write (MB/s and IOPS) with a
+  temporary 256 MB / 1 GB / 4 GB file on the chosen volume, bypassing the Windows cache (`NO_BUFFERING` +
+  `WRITE_THROUGH`). The file is opened delete-on-close, so it is removed even when the test is cancelled; the test does
+  not start without enough free space. Results are included in the HTML/PDF/JSON report.
+
+### Fixed
+
+- The scan progress shown on screen could stay behind when a scan paused on a slow area (redraws are throttled; the
+  last update is now always shown shortly after).
+
+## [1.7.0.1] - 2026-10-24
+
+### Changed
+
+- **System drive space warning at 10 %**: the health score reports the system drive as low on space below 10 % free
+  (was 20 %) and as critical below 5 % (was 10 %).
+
+### Fixed
+
+- **Disk Doctor closed the app when a scan started**: the sector map was drawn while most cells were still unread
+  (empty) and failed on them. Unread cells are now drawn as "not read yet"; a test draws a partly scanned map.
+
+## [1.7.0] - 2026-10-24
+
+### Added
+
+- **Disk Doctor** (sidebar, under Storage) for every physical disk:
+  - **Health & S.M.A.R.T.**: ATA attributes with current/worst/threshold/raw values and a plain-language explanation
+    of 32 common attributes, the NVMe health log (temperature, endurance used, data written/read, spare, unsafe
+    shutdowns, media errors), Windows' own health status, the volumes' dirty bit and an overall verdict with findings.
+    Temperature warnings above 55 °C (hard disks) and 70 °C (SSD/NVMe).
+  - **Surface scan**: the physical disk is read with `FILE_FLAG_NO_BUFFERING` (cache bypassed), sampled (minutes) or
+    every sector (hours), and drawn live on a sector map of up to 2,500 cells colored by read response — optimal
+    (< 50 ms), slow (50–150 ms), degraded (> 150 ms), bad (read failed, pulsing). A failed read is retried sector by
+    sector to log the exact unreadable LBAs. Live read speed with a sparkline, temperature, LBA counter, elapsed time
+    and ETA. Clicking a cell shows its LBA range, byte offset, latency and — on NTFS — the file stored there
+    (`FSCTL_LOOKUP_STREAM_FROM_CLUSTER`).
+  - **Data salvage**: copies every readable byte of a damaged file to another folder (several passes, sector by sector
+    around errors; unreadable sectors are zero-filled and listed). The source is only read.
+  - **Repair & file system**: `chkdsk /scan` online on any drive, with live output; bad sector repair (`chkdsk /r`) on
+    hard disks only — scheduled for the next start for the Windows volume (like chkdsk does, cancellable) with the
+    restart prompt. Write-based repair is locked on SSD/NVMe to avoid needless flash wear. Zelora Tune never writes raw
+    sectors: remapping happens when the file system rewrites the bad area.
+  - **Diagnostic report** as HTML (with the sector map), PDF and JSON.
+- **Restart prompt after system-wide changes** (previously listed under 1.6.1, now released with 1.7.0).
+
+## [1.6.1] - 2026-10-24
+
+### Added
+
+- **Restart prompt after system-wide changes**: a "Restart needed" banner above every page, with the reasons, when a
+  change only takes full effect after a restart — debloat tweaks that set policies or services (telemetry, sponsored
+  apps, Copilot, Recall, widgets, Cortana, OneDrive) and hidden startup services switched off, files the junk cleaner or
+  force uninstall delete at the next restart, uninstallers that ask for a restart (exit code 3010/1641), services removed
+  by force uninstall and restored backups that contain services. "Restart now" asks first, then restarts after a
+  30-second countdown that can still be cancelled (`shutdown /r` / `shutdown /a`); "Later" hides it until the next such
+  change. The request survives closing the app and clears itself once the computer has restarted.
+- Debloat tweaks that need a restart say so under their description.
+
+## [1.6.0] - 2026-10-22
+
+### Added
+
+- **Debloater & Privacy page** (sidebar, between Speed & startup and Uninstaller) with five tabs:
+  - **Pre-installed apps**: removable Store apps from a fixed catalog, marked "safe to remove" or "Windows ecosystem".
+    Removal is for the current user, optionally also stops Windows installing them for new accounts, takes a restore
+    point first and offers "Open in Store" to reinstall. The Store, App Installer (winget), VCLibs, UI.Xaml, .NET and
+    Windows App Runtime frameworks are hard-locked: never listed and refused even if passed in.
+  - **Telemetry, tracking & ads**, **AI, widgets & annoyances**, **UI & performance**: 24 tweaks (telemetry services
+    and tasks, advertising ID, Bing in Start, lock screen tips, suggestions, error reporting, sponsored app installs,
+    Copilot, Recall, widgets, Cortana, OneDrive, classic context menu, file extensions, hidden files, This PC,
+    Game DVR, mouse acceleration, Ultimate Performance plan, hibernation, SysMain, search indexing). Every tweak reads
+    its live state (registry, service start type, task, power plan) — applied, Windows default, partly applied or not
+    on this Windows version — shows a Safe / Moderate / Advanced badge and its side effect, and reverts to the Windows
+    default it documents. Switches are pending changes; "Apply changes" applies and reverts them together after a
+    restore point and a backup of every registry key and service they modify (restorable from Backups).
+  - **Hidden startup items**: third-party services that start with Windows and boot/logon scheduled tasks, which Task
+    Manager's Startup list does not show. Switching a service off sets it to manual start.
+  - Presets (Safe / Recommended, Gaming & low latency, Strict / Minimalist) only flip switches (Strict also ticks the
+    safe-to-remove apps); nothing changes until the user confirms.
+  - "Restart Explorer" after UI tweaks: Explorer is restarted with the user's normal rights, never elevated.
+
+### Changed
+
+- **Speed & startup lists exactly what Task Manager's Startup apps shows**: Run keys, Startup folders and — new —
+  Store app startup tasks. Services and scheduled tasks moved to the Debloater page's Hidden startup items tab.
+- Microsoft apps installed like any other (OneDrive, Edge, Store apps) are no longer hidden as Windows components;
+  only Microsoft programs in the Windows folder are.
+
+### Fixed
+
+- **Store apps kept starting after being switched off**: e.g. the ChatGPT desktop app starts through its Store startup
+  task, which the startup page did not list; a service whose display name is "ChatGPT" (the Codex sandbox service)
+  was shown instead, so switching it off changed nothing. Store startup tasks are now listed and switched like
+  Settings and Task Manager do, and service rows name the service.
+- **OneDrive missing from the startup list** while Task Manager showed it enabled (it was hidden as a Microsoft
+  component).
+
+## [1.5.0.2] - 2026-10-22
+
+### Fixed
+
+- **Game mode could not be switched on**: closing background apps called `user32!PostMessage`, which does not exist
+  (the export is `PostMessageW`), so turning game mode on failed with "Unable to find an entry point". A new test checks
+  every native import against the real DLL exports.
+
 ## [1.5.0.1] - 2026-10-19
 
 ### Fixed

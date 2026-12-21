@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Sero Yazılım · SPDX-License-Identifier: Apache-2.0 -->
+<component type="desktop-application">
+  <id>tr.com.ozgunsero.zeloratune</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
+  <name>Zelora Tune with AI</name>
+  <summary>Clean up, optimize and keep your PC healthy</summary>
+  <summary xml:lang="tr">Bilgisayarınızı temizleyin, hızlandırın ve sağlıklı tutun</summary>
+  <developer id="tr.com.ozgunsero">
+    <name>Sero Yazılım</name>
+  </developer>
+  <description>
+    <p>
+      A native system cleaner and optimizer: health dashboard, storage analyzer, junk cleaner (caches, trash, browser
+      data, package cache, journal, old snaps and unused Flatpak runtimes), duplicate finder, on-device smart cleanup,
+      startup manager, game mode and an uninstaller for packages, Flatpak, Snap and AppImage apps.
+    </p>
+    <p xml:lang="tr">
+      Yerel bir sistem temizleyici ve iyileştirici: sağlık paneli, depolama analizi, gereksiz dosya temizleyici
+      (önbellekler, çöp kutusu, tarayıcı verileri, paket önbelleği, sistem günlüğü, eski snap'ler ve kullanılmayan
+      Flatpak bileşenleri), kopya dosya bulucu, cihaz üzerinde akıllı temizlik, başlangıç yöneticisi, oyun modu ve
+      paket, Flatpak, Snap ve AppImage uygulamaları için kaldırıcı.
+    </p>
+  </description>
+  <launchable type="desktop-id">zeloratune.desktop</launchable>
+  <url type="homepage">https://ozgunsero.com.tr</url>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.5.0.1" date="2026-10-19" />
+  </releases>
+</component>

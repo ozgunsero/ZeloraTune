@@ -1,0 +1,120 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:j="using:ZeloraTune.App.ViewModels.Junk"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:views="using:ZeloraTune.App.Views"
+             x:Class="ZeloraTune.App.Views.JunkView"
+             x:DataType="j:JunkViewModel">
+
+  <DockPanel>
+    <!-- Header with the action bar -->
+    <StackPanel DockPanel.Dock="Top" Margin="28,8,28,12" Spacing="12">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h1" Text="{l:Loc Nav.Junk}" />
+        <TextBlock Classes="muted" Text="{l:Loc Module.Junk.Description}" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="18,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SelectedText}" FontSize="18" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{Binding ResultText}" IsVisible="{Binding ResultText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="{l:Loc Common.Scan}" Command="{Binding ScanCommand}" IsVisible="{Binding !IsScanning}" Padding="18,10" />
+            <Button Content="{l:Loc Common.Cancel}" Command="{Binding ScanCancelCommand}" IsVisible="{Binding IsScanning}" Padding="18,10" />
+            <Button Classes="accent" Content="{l:Loc Common.Clean}" Command="{Binding CleanCommand}" Padding="22,10" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+        <ProgressBar Minimum="0" Maximum="100" Height="4" MinHeight="4"
+                     Value="{Binding ProgressPercent, FallbackValue=0, TargetNullValue=0}"
+                     IsIndeterminate="{Binding ProgressPercent, Converter={x:Static ObjectConverters.IsNull}}" />
+        <TextBlock Classes="muted" Text="{Binding ProgressText}" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="{l:Loc Junk.SelectRecommended}" Command="{Binding SelectRecommendedCommand}" Padding="10,4" />
+        <Button Content="{l:Loc Common.SelectAll}" Command="{Binding SelectAllCommand}" Padding="10,4" />
+        <Button Content="{l:Loc Common.SelectNone}" Command="{Binding SelectNoneCommand}" Padding="10,4" />
+      </StackPanel>
+    </StackPanel>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="28,0,28,28" Spacing="14" MaxWidth="1100" HorizontalAlignment="Stretch">
+
+        <!-- Items that could not be removed -->
+        <Border Classes="card" IsVisible="{Binding HasProblems}">
+          <Expander Header="{l:Loc Junk.Problems}" HorizontalAlignment="Stretch">
+            <ItemsControl ItemsSource="{Binding Problems}" MaxHeight="220">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="x:String">
+                  <TextBlock Classes="muted" Text="{Binding}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" ToolTip.Tip="{Binding}" />
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </Expander>
+        </Border>
+
+        <views:FilterBarView DataContext="{Binding Filter}" />
+
+        <ItemsControl ItemsSource="{Binding Groups}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="14" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="j:JunkGroupViewModel">
+              <Border Classes="card" IsVisible="{Binding HasVisibleCategories}">
+                <StackPanel Spacing="4">
+                  <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,6">
+                    <TextBlock Classes="h2" Text="{Binding Title}" />
+                    <TextBlock Grid.Column="1" Text="{Binding TotalText}" FontWeight="SemiBold" />
+                  </Grid>
+                  <ItemsControl ItemsSource="{Binding VisibleCategories}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="j:JunkCategoryViewModel">
+                        <StackPanel Margin="0,6">
+                          <Grid ColumnDefinitions="Auto,*,Auto">
+                            <CheckBox IsChecked="{Binding IsChecked}" VerticalAlignment="Top" Margin="0,-4,6,0" />
+                            <StackPanel Grid.Column="1" Spacing="2">
+                              <StackPanel Orientation="Horizontal" Spacing="8">
+                                <TextBlock Text="{Binding Name}" FontWeight="Medium" />
+                                <Border Classes="badge" Classes.moderate="{Binding IsModerateRisk}" Classes.high="{Binding IsHighRisk}">
+                                  <TextBlock Text="{Binding RiskText}" />
+                                </Border>
+                              </StackPanel>
+                              <TextBlock Classes="muted" Text="{Binding Description}" />
+                              <TextBlock Classes="warning" Text="{Binding WarningText}" IsVisible="{Binding WarningText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                              <Expander Header="{Binding CountText}" IsVisible="{Binding HasItems}" Padding="0" Margin="0,4,0,0" HorizontalAlignment="Stretch">
+                                <ListBox ItemsSource="{Binding Items}" MaxHeight="220" Background="Transparent">
+                                  <ListBox.ItemTemplate>
+                                    <DataTemplate x:DataType="j:JunkItemViewModel">
+                                      <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock Text="{Binding Path}" FontSize="12" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" />
+                                        <TextBlock Grid.Column="1" Text="{Binding SizeText}" FontSize="12" Margin="12,0,0,0" />
+                                      </Grid>
+                                    </DataTemplate>
+                                  </ListBox.ItemTemplate>
+                                </ListBox>
+                              </Expander>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Top" Margin="12,0,0,0" />
+                          </Grid>
+                        </StackPanel>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

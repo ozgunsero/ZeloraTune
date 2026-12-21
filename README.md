@@ -19,7 +19,18 @@ The core engine is platform-independent, so Linux and macOS support can be added
   shot to keep, blurry photos, screenshots and forgotten files (old installers, unfinished downloads, "(1)" copies,
   old archives, stale build folders). Nothing leaves the PC and nothing is deleted automatically; removal goes to
   the Recycle Bin after confirmation.
-* **Speed & startup:** startup manager with impact estimates, one-click memory boost, work mode.
+* **Disk Doctor:** S.M.A.R.T. and NVMe health with plain-language explanations, a read-only surface scan that
+  bypasses the cache and draws a live sector map (latency per LBA range, exact bad LBAs, the file stored there),
+  salvage of damaged files, `chkdsk` online scan and bad sector repair (hard disks only), HTML/PDF/JSON report.
+* **Speed & startup:** the same startup apps Task Manager shows (Run keys, Startup folders, Store apps) with impact
+  estimates, one-click memory boost, work mode.
+* **Debloater & privacy:** 24 reversible Windows tweaks (telemetry, ads, Bing in Start, Copilot, Recall, widgets,
+  classic context menu, power and Explorer settings) that show their live state, Safe / Recommended, Gaming and
+  Strict presets, removal of pre-installed Store apps (the Store, winget and runtimes are locked) and the hidden
+  startup services and tasks Task Manager does not list. Restore point and backup first; every tweak returns to the
+  Windows default with one click.
+* **Restart prompt:** after a change that only takes full effect after a restart, a banner above every page offers to
+  restart now (30-second countdown, cancellable) or later.
 * **Game mode:** one click in Settings closes unimportant background apps and stops non-essential services;
   everything starts again when it is switched off.
 * **Registry cleaner:** invalid entries of removed programs (missing DLLs, obsolete uninstall entries, App Paths,
@@ -30,6 +41,8 @@ The core engine is platform-independent, so Linux and macOS support can be added
 * **Backups & restore:** everything Zelora Tune with AI removes is quarantined and can be restored with one click;
   Windows restore points are created before risky changes.
 * **Automation:** scheduled and low-disk-space cleanups through Task Scheduler, silent, without a UAC prompt.
+* **Updates:** checks this project's GitHub releases, downloads the new version, verifies its SHA-256 checksum and
+  updates the installed copy in place after asking (portable: opens the release page).
 * Five languages, eight themes (System, Light, Dark, Sunset Ocean, Forest, Neon Night, Sakura, Nordic),
   Mica/Acrylic glass, tray mode with a themed menu.
 
@@ -78,7 +91,7 @@ installer and uninstaller in a single file. Installing unpacks the full folder; 
 
 **Türkçe** (primary), English, Deutsch, Français, Italiano. Turkish is the master dictionary and the fallback for
 any untranslated text. Translations are plain JSON in [`Locales/`](Locales/). To fix or extend a
-translation without rebuilding, drop a partial `{culture}.json` into `%APPDATA%\ZeloraTune\Locales`
+translation without rebuilding, drop a partial `{culture}.json` into `%ProgramData%\ZeloraTune\Users\<your SID>\Locales` (admin rights needed)
 (portable: `ZeloraTune.Data\Locales`).
 
 ## Security

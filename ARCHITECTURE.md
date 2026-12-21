@@ -3,7 +3,7 @@
 Native PC cleanup & optimization suite. **Windows x64/ARM64 first**, Linux and macOS later, using
 **.NET 10 (LTS)**, **Avalonia UI** and **MVVM + Clean Architecture**.
 
-The product name is **Zelora Tune with AI** (`ZeloraTune.exe`, data in `%APPDATA%\ZeloraTune`). The projects and
+The product name is **Zelora Tune with AI** (`ZeloraTune.exe`, data in `%ProgramData%\ZeloraTune\Users\<SID>`). The projects and
 namespaces keep the original `ZeloraTune.*` code name, which never appears in the UI.
 
 ## Dependency rule
@@ -37,7 +37,7 @@ flowchart TB
     Linux["ZeloraTune.Platform.Linux (future)"]
     Mac["ZeloraTune.Platform.MacOS (future)"]
     Locales[("/Locales/*.json")]
-    SettingsFile[("%APPDATA%/ZeloraTune/settings.json")]
+    SettingsFile[("%ProgramData%/ZeloraTune/Users/SID/settings.json")]
 
     VMs --> PortableIf
     VMs --> PlatformIf
@@ -127,7 +127,7 @@ LICENSE · NOTICE · THIRD-PARTY-NOTICES.txt
   `FrozenDictionary` and swaps it in atomically, so lookups need no lock.
 * A language switch raises `PropertyChanged("Item[]")`. Every `{Binding [Key]}` refreshes at once and nothing restarts.
 * Culture resolution: exact match, then the same language (`de-AT` → `de-DE`), then the default.
-* A file in the user's `%APPDATA%\ZeloraTune\Locales` overrides the bundled translation key by key. An optional
+* A file in the user's data folder (`Locales` sub-folder; installed: admin-only, see Security model) overrides the bundled translation key by key. An optional
   `FileSystemWatcher` reloads translations live.
 * Helpers: `Format` (culture-aware; a broken translation never crashes), `Plural` (zero/one/other),
   `FormatBytes` (localized units, about 3 significant digits) and `Render(LocalizedMessage)`.
@@ -175,6 +175,7 @@ LICENSE · NOTICE · THIRD-PARTY-NOTICES.txt
 | Junk | `JunkCatalog` + `WindowsJunkScanner` (temp, caches, dumps, update leftovers, per-profile browser data) · `JunkCleanerService` | Saved passwords and bookmarks are never touched unless the user opts in; locked files follow the locked-file policy. |
 | Duplicates | Size → partial xxHash64 (head + tail) → full xxHash128 / BLAKE3 / SHA-256 | Hard links are collapsed; at least one copy of every group is always kept. |
 | Speed & startup | `WindowsStartupManager` (Run keys, Startup folders, tasks, services; `StartupApproved` flags) · `WindowsPerformanceBooster` (`EmptyWorkingSet`, Game/Work mode service suspension) | Toggles are reversible like Task Manager's; removals are quarantined; a journal restarts suspended services after a crash. |
+| Debloater & privacy | `WindowsDebloatService` (`DebloatCatalog` tweaks, `AppxBloatCatalog` apps, `IDebloatHost`) · hidden auto-starts from `WindowsStartupManager` | Live state per tweak; restore point + vault backup of every key/service changed; every tweak reverts to its documented Windows default; Store/winget/runtimes hard-locked. |
 | Uninstaller | `WindowsUninstaller` (HKLM 32/64 + HKCU + `PackageManager`) · `WindowsLeftoverScanner` | Force removal takes a restore point and quarantines the registration; only high-confidence leftovers are pre-checked; everything removed is quarantined. |
 | Backups & restore | `QuarantineVault` · `WindowsRestorePointService` (`SRSetRestorePointW`, WMI `SystemRestore`) | One-click restore of every quarantined item; entries expire after the retention period (purged at startup). |
 
@@ -193,7 +194,7 @@ application folder. `Program.Main` decides the role:
 | `--scheduled-clean`, `--low-disk-check` | headless cleanup (Task Scheduler), then exit |
 | `--uninstall [--quiet]` | uninstaller used by "Apps & features" |
 | `--install [--install-dir=…] [--desktop-shortcut]` | silent install for scripted deployment |
-| from `%ProgramFiles%\Zelora Tune` | installed app (data in `%APPDATA%\ZeloraTune`) |
+| from `%ProgramFiles%\Zelora Tune` | installed app (data in `%ProgramData%\ZeloraTune\Users\<SID>`) |
 | with `ZeloraTune.Data` next to it, or `--portable` | portable app (data next to the exe) |
 | anything else (first run of a download) | setup window: install / update / run portable |
 
@@ -226,6 +227,15 @@ can modify may ever be executed, loaded or trusted with admin rights.**
   desktop shell's token (`CreateProcessWithTokenW`); so do apps reopened after game mode.
 * **Prompt-less elevation only for protected binaries** — the scheduled cleanup and launch-at-sign-in tasks run with
   highest privileges, so they are registered only when the executable's folder is admin-only (the installed copy).
+* **Per-user data inside the protected folder** — the installed copy keeps settings, cleanup history, restart
+  reasons, disabled startup services and user locale overrides in `%ProgramData%\ZeloraTune\Users\<SID>` (inherits
+  the admin-only ACL). Up to 1.7.0.2 these lived in `%APPDATA%\ZeloraTune`, where the elevated process's writes could
+  be redirected through junctions or object-manager links and what it read back (game mode service list, translated
+  confirmation texts) was attacker-controlled. `LegacyUserData` copies the old files once — opened without following
+  links, hard links refused, booster service lists dropped — and never writes to the old folder. The portable copy keeps
+  its data next to its (user-writable) executable, which it has to trust anyway.
+* **Service guard** — game and work mode never stop a hard-coded set of system and security services, nor any service
+  that runs as a protected (anti-malware) process, whatever the settings list.
 * **Link-safe file operations** — deletion never follows junctions; shredding opens the file with
   `FILE_FLAG_OPEN_REPARSE_POINT` and refuses reparse points and hard links on that handle.
 
@@ -259,6 +269,70 @@ WM_CLOSE to their windows first, termination only if ignored — stops non-essen
 sets. Every app (path + original command line) and service is written to the journal *before* it is touched, so
 `RecoverInterruptedSessionAsync` restores them after a crash. Ending the session (switch off, app exit) restarts the
 services, then reopens the apps with the user's normal rights.
+
+## Debloater & privacy
+
+`IDebloatService` (Windows: `WindowsDebloatService`) is declarative. `DebloatCatalog` lists every tweak as parts —
+registry values (applied value and Windows default; a `null` default means "value absent", as for policies), a key
+whose presence is the tweak (classic context menu), service start types, scheduled tasks, the Ultimate Performance plan
+(duplicated once under a fixed GUID; reverting activates Balanced and deletes the copy) and hibernation. The live state
+is read from those parts — applied, Windows default, partly applied, or not available (Windows build too old, or no
+part present: missing services and tasks are skipped). Applying or reverting writes the parts and reads the state back,
+so a value blocked by policy or security software is reported, not assumed. Reverting a policy also removes the policy
+key it left empty. Everything system-facing goes through `IDebloatHost`, so the core tests run the real service against
+a throwaway HKCU key and in-memory services, tasks, power plans and packages.
+
+The page treats every switch as a pending change. "Apply changes" asks for confirmation (listing each change), calls
+`ISafetyEngine.PrepareAsync(SystemTweaks)` for a restore point and `ISafetyEngine.BackupAsync` — a vault entry without
+deletion — for the registry keys and services `GetBackupArtifacts` reports, then applies. Presets only flip switches.
+
+Pre-installed apps come from `PackageManager` (installed for the user and provisioned) and are listed only when
+`AppxBloatCatalog` names them; the Store, App Installer, VCLibs, UI.Xaml, .NET and Windows App Runtime are protected and
+refused by `RemovePackagesAsync` whatever the caller passes (the family name must also match the package name).
+Removal is per user, optionally deprovisioned; "Open in Store" reinstalls with the user's normal rights.
+
+Explorer restarts with a token copied from the shell *before* it is ended (`UnelevatedProcess.DuplicateShellToken`); if
+Windows does not restart the shell itself within a few seconds, that token starts it, so Explorer never inherits the
+app's administrator rights.
+
+The startup page lists exactly Task Manager's Startup apps — Run keys, Startup folders and Store app startup tasks
+(`StoreStartupTasks`: `AppModel\SystemAppData\{family}\{task}\State`, 1 = disabled by the user, 2 = enabled, as Settings
+writes it). Services and boot/logon tasks are the debloat page's "Hidden startup items". A Microsoft program counts as
+part of Windows (hidden by default) only when it runs from the Windows folder.
+
+## Disk Doctor
+
+`IDiskDoctorService` (Windows: `WindowsDiskDoctorService`) never writes to raw sectors. Disks come from
+`MSFT_PhysicalDisk` plus the drive geometry (`IOCTL_DISK_GET_DRIVE_GEOMETRY_EX`); volumes are placed on their disk with
+`IOCTL_VOLUME_GET_VOLUME_DISK_EXTENTS`, so a disk offset maps to volume → cluster → file
+(`FSCTL_LOOKUP_STREAM_FROM_CLUSTER`). Health: ATA attributes from `MSStorageDriver_FailurePredictData`/`…Thresholds`
+(`SmartParser.ParseAta`), the NVMe health log page through `IOCTL_STORAGE_QUERY_PROPERTY`
+(`StorageDeviceProtocolSpecificProperty`, `SmartParser.ParseNvme`), `MSFT_StorageReliabilityCounter` as a fallback, and
+`SmartParser.Evaluate` for the verdict and findings; the dirty bit is `FSCTL_IS_VOLUME_DIRTY`.
+
+`SurfaceScanner` plans up to 2,500 4 KiB-aligned cells and reads them through `IRawDisk` (`WindowsRawDisk`:
+`\\.\PhysicalDriveN`, `GENERIC_READ`, `FILE_FLAG_NO_BUFFERING`, page-aligned native buffer, `SetFilePointerEx` +
+`ReadFile`) — sampled or completely — classifying each cell by its slowest response (`SectorLatency`). A failed chunk is
+re-read sector by sector to record the exact bad LBAs (capped per cell); a vanished device stops the scan. The page draws
+the cells with `SectorMap`, a single-pass custom control (no element per cell), refreshed at most every 80 ms.
+
+`FileSalvager` copies a damaged file through `UnbufferedFile` (64 KiB reads, three passes, then sector by sector; what
+stays unreadable is zero-filled and listed). `ChkdskRunner` streams chkdsk's OEM-encoded output split on `\r` and `\n`
+(the progress line is redrawn); only the read-only `/scan` can be cancelled. A `/r` repair of a volume Windows uses
+(system or page-file volume) is scheduled through `BootTimeCheck` — an `autocheck autochk /r \??\X:` line before the
+default entry of `BootExecute`, as chkdsk itself does — and raises the restart prompt; it is refused on flash media.
+`DiskReportWriter` writes the report as JSON (`Utf8JsonWriter`), HTML and PDF (SkiaSharp `SKDocument`).
+
+## Restart prompt
+
+`RestartBannerViewModel` (a singleton the shell shows above every page) collects `RestartReason`s from the pages that
+make changes Windows applies only after a restart: debloat tweaks flagged `DebloatRuleInfo.RequiresRestart` and hidden
+startup services, `ScheduledForReboot` outcomes (junk cleaner, force uninstall, restore), uninstallers returning 3010/1641
+and services deleted by force uninstall. "Restart now" confirms, then `IPlatformRestart` (Windows: `WindowsRestart`,
+`shutdown /r /t 30 /d p:4:1`) schedules the restart, which the banner can still cancel (`shutdown /a`). The reasons are
+stored with the boot time in the data folder, so they survive closing the app and are dropped once the computer has
+restarted; only known reason names are read back. UI tests replace `IPlatformRestart` with a recorder by default, so no
+test can restart the machine.
 
 ## Registry cleaner and force uninstall
 

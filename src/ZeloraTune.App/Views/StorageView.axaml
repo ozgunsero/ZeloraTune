@@ -1,0 +1,184 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:st="using:ZeloraTune.App.ViewModels.Storage"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:views="using:ZeloraTune.App.Views"
+             xmlns:controls="using:ZeloraTune.App.Controls"
+             x:Class="ZeloraTune.App.Views.StorageView"
+             x:DataType="st:StorageViewModel">
+
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="28,8,28,28" Spacing="18" MaxWidth="1400">
+
+      <!-- Header -->
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Storage}" />
+          <TextBlock Classes="muted" Text="{l:Loc Module.Storage.Description}" />
+        </StackPanel>
+        <Button Grid.Column="1" VerticalAlignment="Center" Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshVolumesCommand}" />
+      </Grid>
+
+      <!-- Drive cards -->
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoadingVolumes}" Height="3" MinHeight="3" />
+      <ItemsControl ItemsSource="{Binding Volumes}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel ItemSpacing="14" LineSpacing="14" />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="st:VolumeCardViewModel">
+            <Border Classes="card" Width="330">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="h2" Text="{Binding Title}" TextTrimming="CharacterEllipsis" />
+                  <Border Grid.Column="1" Classes="badge" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding MediaText}" />
+                  </Border>
+                </Grid>
+                <TextBlock Classes="muted" Text="{Binding Hardware}" TextTrimming="CharacterEllipsis" />
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding UsedPercent}" Height="6" MinHeight="6" CornerRadius="3" />
+                <TextBlock Classes="muted" Text="{Binding CapacityText}" />
+                <TextBlock Text="{Binding RecommendationText}" TextWrapping="Wrap" FontSize="12.5" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{Binding OptimizeText}" Command="{Binding OptimizeCommand}" IsEnabled="{Binding CanOptimize}" />
+                  <Button Content="{l:Loc Storage.Analyze}" Command="{Binding AnalyzeCommand}" IsVisible="{Binding CanAnalyze}" />
+                </StackPanel>
+                <ProgressBar IsVisible="{Binding IsBusy}" Minimum="0" Maximum="100"
+                             Value="{Binding ProgressPercent, FallbackValue=0, TargetNullValue=0}"
+                             IsIndeterminate="{Binding ProgressPercent, Converter={x:Static ObjectConverters.IsNull}}"
+                             Height="4" MinHeight="4" />
+                <TextBlock Classes="muted" Text="{Binding StatusText}" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- Analyzer -->
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{l:Loc Storage.Analyzer}" />
+          <WrapPanel ItemSpacing="10" LineSpacing="10">
+            <ComboBox ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume}" MinWidth="240">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="st:VolumeCardViewModel">
+                  <TextBlock Text="{Binding Title}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Content="{l:Loc Storage.ChooseFolder}" Command="{Binding ChooseFolderCommand}" />
+            <Border Classes="badge" VerticalAlignment="Center" IsVisible="{Binding CustomFolder, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+              <TextBlock Text="{Binding CustomFolder}" FlowDirection="LeftToRight" />
+            </Border>
+            <Button Classes="accent" Content="{l:Loc Common.Scan}" Command="{Binding ScanCommand}" IsVisible="{Binding !IsScanning}" />
+            <Button Content="{l:Loc Common.Cancel}" Command="{Binding ScanCancelCommand}" IsVisible="{Binding IsScanning}" />
+          </WrapPanel>
+          <StackPanel Spacing="6" IsVisible="{Binding IsScanning}">
+            <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4" />
+            <TextBlock Classes="muted" Text="{Binding ProgressText}" />
+          </StackPanel>
+          <TextBlock Classes="muted" Text="{Binding StatusText}" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <TextBlock Classes="muted" Text="{l:Loc Storage.EmptyState}" IsVisible="{Binding ShowEmptyState}" />
+        </StackPanel>
+      </Border>
+
+      <!-- Results -->
+      <Border Classes="card" IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="{Binding SummaryText}" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{Binding InaccessibleText}" />
+          </StackPanel>
+
+          <TabControl>
+            <!-- Overview: breadcrumb + treemap + tree-grid -->
+            <TabItem Header="{l:Loc Storage.Tabs.Overview}">
+              <StackPanel Spacing="10" Margin="0,10,0,0">
+                <StackPanel Orientation="Horizontal" Spacing="6">
+                  <Button Content="{l:Loc Storage.Up}" Command="{Binding UpCommand}" IsEnabled="{Binding CanGoUp}" Padding="10,4" />
+                  <ItemsControl ItemsSource="{Binding Breadcrumbs}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="2" />
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="st:StorageNodeViewModel">
+                        <Button Background="Transparent" Padding="6,2" Content="{Binding Name}"
+                                Command="{Binding $parent[ItemsControl].((st:StorageViewModel)DataContext).OpenCommand}"
+                                CommandParameter="{Binding}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+
+                <controls:Treemap Height="320" Items="{Binding TreemapItems}" ItemCommand="{Binding OpenCommand}" />
+
+                <DataGrid x:Name="ChildrenGrid" ItemsSource="{Binding Children}" Height="340" IsReadOnly="True"
+                          CanUserSortColumns="True" GridLinesVisibility="None" HeadersVisibility="Column"
+                          DoubleTapped="OnChildDoubleTapped">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn x:DataType="st:StorageNodeViewModel" Header="{l:Loc Common.Name}" Binding="{Binding Name}" Width="3*" SortMemberPath="Name" />
+                    <DataGridTextColumn x:DataType="st:StorageNodeViewModel" Header="{l:Loc Common.Size}" Binding="{Binding SizeText}" Width="*" SortMemberPath="SizeBytes" />
+                    <DataGridTextColumn x:DataType="st:StorageNodeViewModel" Header="{l:Loc Storage.Columns.Share}" Binding="{Binding ShareText}" Width="*" SortMemberPath="Share" />
+                    <DataGridTextColumn x:DataType="st:StorageNodeViewModel" Header="{l:Loc Storage.Columns.Files}" Binding="{Binding FileCountText}" Width="*" SortMemberPath="FileCount" />
+                    <DataGridTextColumn x:DataType="st:StorageNodeViewModel" Header="{l:Loc Common.Modified}" Binding="{Binding ModifiedText}" Width="1.4*" SortMemberPath="Modified" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </StackPanel>
+            </TabItem>
+
+            <!-- Large files -->
+            <TabItem Header="{l:Loc Storage.Tabs.LargeFiles}">
+              <DockPanel Margin="0,10,0,0">
+              <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding LargeFileFilter}" Margin="0,0,0,8" />
+              <DataGrid ItemsSource="{Binding VisibleLargeFiles}" Height="480" IsReadOnly="True"
+                        CanUserSortColumns="True" GridLinesVisibility="None" HeadersVisibility="Column">
+                <DataGrid.Columns>
+                  <DataGridTextColumn x:DataType="st:LargeFileViewModel" Header="{l:Loc Common.Name}" Binding="{Binding Name}" Width="2*" SortMemberPath="Name" />
+                  <DataGridTextColumn x:DataType="st:LargeFileViewModel" Header="{l:Loc Common.Size}" Binding="{Binding SizeText}" Width="*" SortMemberPath="SizeBytes" />
+                  <DataGridTextColumn x:DataType="st:LargeFileViewModel" Header="{l:Loc Common.Path}" Binding="{Binding Folder}" Width="3*" SortMemberPath="Folder" />
+                  <DataGridTextColumn x:DataType="st:LargeFileViewModel" Header="{l:Loc Common.Modified}" Binding="{Binding ModifiedText}" Width="1.3*" SortMemberPath="Modified" />
+                  <DataGridTemplateColumn Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate x:DataType="st:LargeFileViewModel">
+                        <StackPanel Orientation="Horizontal" Spacing="6" Margin="4,2">
+                          <Button Content="{l:Loc Storage.Reveal}" Padding="8,3"
+                                  Command="{Binding $parent[DataGrid].((st:StorageViewModel)DataContext).RevealCommand}"
+                                  CommandParameter="{Binding FullPath}" />
+                          <Button Content="{l:Loc Common.Delete}" Padding="8,3"
+                                  Command="{Binding $parent[DataGrid].((st:StorageViewModel)DataContext).DeleteLargeFileCommand}"
+                                  CommandParameter="{Binding}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+              </DockPanel>
+            </TabItem>
+
+            <!-- Micro-file hotspots -->
+            <TabItem Header="{l:Loc Storage.Tabs.Hotspots}">
+              <StackPanel Spacing="10" Margin="0,10,0,0">
+                <TextBlock Classes="muted" Text="{l:Loc Storage.HotspotHint}" />
+                <DataGrid ItemsSource="{Binding Hotspots}" Height="460" IsReadOnly="True"
+                          CanUserSortColumns="True" GridLinesVisibility="None" HeadersVisibility="Column">
+                  <DataGrid.Columns>
+                    <DataGridTextColumn x:DataType="st:HotspotViewModel" Header="{l:Loc Common.Path}" Binding="{Binding Path}" Width="3*" SortMemberPath="Path" />
+                    <DataGridTextColumn x:DataType="st:HotspotViewModel" Header="{l:Loc Storage.Columns.Files}" Binding="{Binding FileCountText}" Width="*" SortMemberPath="FileCount" />
+                    <DataGridTextColumn x:DataType="st:HotspotViewModel" Header="{l:Loc Common.Total}" Binding="{Binding TotalText}" Width="*" />
+                    <DataGridTextColumn x:DataType="st:HotspotViewModel" Header="{l:Loc Storage.Columns.AverageSize}" Binding="{Binding AverageText}" Width="*" />
+                  </DataGrid.Columns>
+                </DataGrid>
+              </StackPanel>
+            </TabItem>
+          </TabControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

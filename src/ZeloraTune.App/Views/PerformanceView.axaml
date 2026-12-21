@@ -1,0 +1,128 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:p="using:ZeloraTune.App.ViewModels.Performance"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:views="using:ZeloraTune.App.Views"
+             x:Class="ZeloraTune.App.Views.PerformanceView"
+             x:DataType="p:PerformanceViewModel">
+
+  <DockPanel Margin="28,8,28,20">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
+      <TextBlock Classes="h1" Text="{l:Loc Nav.Performance}" />
+      <TextBlock Classes="muted" Text="{l:Loc Module.Performance.Description}" />
+    </StackPanel>
+
+    <TabControl SelectedIndex="{Binding SelectedTab}">
+      <!-- Startup manager -->
+      <TabItem Header="{l:Loc Performance.Tabs.Startup}">
+        <DockPanel Margin="0,12,0,0">
+          <Border DockPanel.Dock="Top" Classes="card" Padding="18,14" Margin="0,0,0,12">
+            <Grid ColumnDefinitions="*,Auto">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{Binding StartupSummary}" FontWeight="SemiBold" FontSize="16" />
+                <TextBlock Classes="muted" Text="{l:Loc Performance.ImpactNote}" />
+                <TextBlock Classes="muted" Text="{l:Loc Performance.TaskManagerNote}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" Text="{Binding StartupStatus}" IsVisible="{Binding StartupStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <CheckBox Content="{l:Loc Performance.ShowOsComponents}" IsChecked="{Binding ShowOsComponents}" />
+                <Button Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshCommand}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+          <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" IsVisible="{Binding IsLoading}" Height="3" MinHeight="3" Margin="0,0,0,8" />
+
+          <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding Filter}" Margin="0,0,0,8" />
+
+          <Border Classes="card" Padding="6">
+            <ListBox ItemsSource="{Binding VisibleEntries}" Background="Transparent">
+              <ListBox.Styles>
+                <Style Selector="ListBoxItem">
+                  <Setter Property="Padding" Value="12,8" />
+                  <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                </Style>
+              </ListBox.Styles>
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="p:StartupEntryViewModel">
+                  <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="14">
+                    <ToggleSwitch IsChecked="{Binding IsEnabled}" IsEnabled="{Binding CanToggle}" OnContent="" OffContent="" MinWidth="0" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                      <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                        <Border Classes="badge" IsVisible="{Binding IsProtected}" ToolTip.Tip="{l:Loc Performance.ProtectedHint}" VerticalAlignment="Center">
+                          <TextBlock Text="{l:Loc Performance.Protected}" />
+                        </Border>
+                      </StackPanel>
+                      <TextBlock Classes="muted" Text="{Binding Publisher}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="muted" Text="{Binding LocationText}" FontSize="11.5" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                    <Border Grid.Column="2" Classes="badge" Classes.high="{Binding IsHighImpact}" Classes.moderate="{Binding IsMediumImpact}" VerticalAlignment="Center">
+                      <TextBlock Text="{Binding ImpactText}" />
+                    </Border>
+                    <TextBlock Grid.Column="3" Classes="muted" Text="{Binding DelayText}" VerticalAlignment="Center" MinWidth="70" />
+                    <Button Grid.Column="4" Content="{l:Loc Common.Remove}" Padding="10,4" VerticalAlignment="Center" IsVisible="{Binding CanRemove}"
+                            Command="{Binding $parent[ListBox].((p:PerformanceViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+        </DockPanel>
+      </TabItem>
+
+      <!-- Booster -->
+      <TabItem Header="{l:Loc Performance.Tabs.Booster}">
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="14" Margin="0,12,0,0">
+          <StackPanel Spacing="14">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="{l:Loc Dashboard.BoostNow}" />
+                <TextBlock Classes="muted" Text="{l:Loc Performance.BoostHint}" />
+                <Button Classes="accent" Content="{l:Loc Dashboard.BoostNow}" Command="{Binding BoostNowCommand}" Padding="22,10" HorizontalAlignment="Left" />
+                <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBoosting}" Height="3" MinHeight="3" />
+                <TextBlock Text="{Binding BoostStatus}" FontWeight="SemiBold" IsVisible="{Binding BoostStatus, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="h2" Text="{l:Loc Performance.Mode.Work}" />
+                <TextBlock Classes="muted" Text="{l:Loc Performance.WorkModeHint}" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding ModeText}" FontWeight="Medium" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{l:Loc Performance.Mode.Work}" Command="{Binding StartWorkModeCommand}" />
+                  <Button Content="{l:Loc Performance.StopMode}" Command="{Binding StopModeCommand}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <Border Grid.Column="1" Classes="card">
+            <DockPanel>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                <TextBlock Classes="h2" Text="{l:Loc Performance.TopProcesses}" />
+                <Button Grid.Column="1" Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshProcessesCommand}" Padding="10,4" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Processes}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="p:ProcessViewModel">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14" Margin="0,3">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                        <Border Classes="badge" IsVisible="{Binding IsProtected}">
+                          <TextBlock Text="{l:Loc Performance.Protected}" />
+                        </Border>
+                      </StackPanel>
+                      <TextBlock Grid.Column="1" Classes="muted" Text="{Binding CpuText}" MinWidth="56" TextAlignment="Right" />
+                      <TextBlock Grid.Column="2" Text="{Binding MemoryText}" MinWidth="80" TextAlignment="Right" FontWeight="Medium" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </DockPanel>
+</UserControl>

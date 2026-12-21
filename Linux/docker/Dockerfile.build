@@ -1,0 +1,10 @@
+# Copyright 2026 Sero Yazılım
+# SPDX-License-Identifier: Apache-2.0
+#
+# Build environment: .NET 10 SDK (Debian) + dpkg-deb + rpmbuild. Used by Linux/docker/run.ps1 and run.sh.
+FROM mcr.microsoft.com/dotnet/sdk:10.0
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends rpm xz-utils file \
+ && rm -rf /var/lib/apt/lists/*
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 NUGET_PACKAGES=/nuget
+WORKDIR /work

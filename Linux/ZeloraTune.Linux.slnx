@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/shared/">
+    <Project Path="../src/ZeloraTune.Core/ZeloraTune.Core.csproj" />
+    <Project Path="../src/ZeloraTune.Infrastructure/ZeloraTune.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/ZeloraTune.App.Linux/ZeloraTune.App.Linux.csproj" />
+    <Project Path="src/ZeloraTune.Platform.Linux/ZeloraTune.Platform.Linux.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ZeloraTune.Platform.Linux.Tests/ZeloraTune.Platform.Linux.Tests.csproj" />
+  </Folder>
+</Solution>

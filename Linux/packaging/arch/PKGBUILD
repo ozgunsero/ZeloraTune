@@ -1,0 +1,37 @@
+# Copyright 2026 Sero Yazılım
+# SPDX-License-Identifier: Apache-2.0
+# Maintainer: Sero Yazılım <ozgun@ozgunsero.com.tr>
+#
+# Binary package (zeloratune-bin style) from the staged tree produced by Linux/build/build-packages.sh.
+# Arch Linux, Manjaro, EndeavourOS, CachyOS.
+
+pkgname=zeloratune
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc="Zelora Tune with AI - system cleaner and optimizer"
+arch=('x86_64' 'aarch64')
+url="https://ozgunsero.com.tr"
+license=('Apache-2.0')
+depends=('glibc' 'gcc-libs' 'zlib' 'icu' 'fontconfig' 'libx11' 'libice' 'libsm' 'polkit')
+optdepends=(
+    'udisks2: drive health (S.M.A.R.T.) on the dashboard'
+    'pacman-contrib: keep the newest package versions when cleaning the cache (paccache)'
+    'timeshift: system snapshots before risky changes'
+    'snapper: system snapshots on btrfs'
+    'flatpak: Flatpak apps and unused runtime cleanup'
+    'zenity: message boxes of the command-line uninstaller'
+)
+install=zeloratune.install
+options=('!strip' '!debug')
+source_x86_64=("stage-x64.tar.gz")
+source_aarch64=("stage-arm64.tar.gz")
+sha256sums_x86_64=('SKIP')
+sha256sums_aarch64=('SKIP')
+noextract=("stage-x64.tar.gz" "stage-arm64.tar.gz")
+
+package() {
+    local stage="stage-x64.tar.gz"
+    [ "$CARCH" = "aarch64" ] && stage="stage-arm64.tar.gz"
+    bsdtar -xf "$srcdir/$stage" -C "$pkgdir"
+    chown -R root:root "$pkgdir"
+}

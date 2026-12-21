@@ -1,0 +1,426 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="using:ZeloraTune.App.ViewModels.DiskDoctor"
+             xmlns:m="using:ZeloraTune.Core.Models"
+             xmlns:c="using:ZeloraTune.App.Controls"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.DiskDoctorView"
+             x:DataType="d:DiskDoctorViewModel">
+
+  <UserControl.Styles>
+    <Style Selector="TabControl.compact > TabItem">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="MinHeight" Value="36" />
+      <Setter Property="Padding" Value="10,4" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+      <Setter Property="FontFamily" Value="Cascadia Mono, Consolas, monospace" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="FlowDirection" Value="LeftToRight" />
+    </Style>
+    <Style Selector="TextBlock.metric">
+      <Setter Property="FontSize" Value="18" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.swatch">
+      <Setter Property="Width" Value="11" />
+      <Setter Property="Height" Value="11" />
+      <Setter Property="CornerRadius" Value="2" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,*" Margin="28,8,28,20">
+    <StackPanel Spacing="4" Margin="0,0,0,12">
+      <TextBlock Classes="h1" Text="{l:Loc Nav.DiskDoctor}" />
+      <TextBlock Classes="muted" Text="{l:Loc Module.DiskDoctor.Description}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <!-- Disk picker, verdict and report export -->
+    <Border Grid.Row="1" Classes="card" Padding="16,12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <StackPanel Spacing="6">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+            <ComboBox ItemsSource="{Binding Disks}" SelectedItem="{Binding SelectedDisk}" HorizontalAlignment="Stretch" IsEnabled="{Binding CanChangeDisk}">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="d:DiskItemViewModel">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <StackPanel Spacing="1">
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                      <TextBlock Classes="muted" Text="{Binding Detail}" FontSize="12" />
+                    </StackPanel>
+                    <Border Grid.Column="1" Classes="badge" VerticalAlignment="Center" IsVisible="{Binding HasScanState}">
+                      <TextBlock Text="{Binding ScanState}" />
+                    </Border>
+                  </Grid>
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Border Grid.Column="1" Classes="badge neutral" VerticalAlignment="Center" IsVisible="{Binding HasDisk}">
+              <TextBlock Text="{Binding SelectedDisk.MediaText, FallbackValue=''}" />
+            </Border>
+            <Border Grid.Column="2" Classes="badge" Classes.safe="{Binding IsGood}" Classes.moderate="{Binding IsCaution}" Classes.high="{Binding IsBad}"
+                    Classes.neutral="{Binding !HasSmart}" VerticalAlignment="Center">
+              <TextBlock Text="{Binding VerdictText}" />
+            </Border>
+          </Grid>
+          <TextBlock Classes="muted" Text="{Binding StatusText}" TextWrapping="Wrap" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top">
+          <Button Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshCommand}" Padding="12,8" />
+          <Button Content="HTML" Command="{Binding ExportCommand}" CommandParameter="html" Padding="12,8" ToolTip.Tip="{l:Loc Disk.Export.Hint}" />
+          <Button Content="PDF" Command="{Binding ExportCommand}" CommandParameter="pdf" Padding="12,8" ToolTip.Tip="{l:Loc Disk.Export.Hint}" />
+          <Button Content="JSON" Command="{Binding ExportCommand}" CommandParameter="json" Padding="12,8" ToolTip.Tip="{l:Loc Disk.Export.Hint}" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <TabControl Grid.Row="2" Classes="compact" Margin="0,8,0,0">
+      <!-- 1: what the drive reports about itself -->
+      <TabItem Header="{l:Loc Disk.Tabs.Health}">
+        <Grid ColumnDefinitions="290,*" ColumnSpacing="14" Margin="0,10,0,0">
+          <ScrollViewer>
+            <StackPanel Spacing="12">
+              <Border Classes="card" Padding="16">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Tabs.Health}" />
+                  <TextBlock Text="{Binding VerdictText}" FontSize="22" FontWeight="SemiBold" />
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Classes="muted" Text="{l:Loc Disk.Report.Temperature}" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding TemperatureText}" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Border Classes="badge high" IsVisible="{Binding IsHot}" VerticalAlignment="Center">
+                      <TextBlock Text="{l:Loc Disk.Hot}" />
+                    </Border>
+                  </StackPanel>
+                  <ItemsControl ItemsSource="{Binding HealthValues}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="d:HealthValueViewModel">
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                          <TextBlock Classes="muted" Text="{Binding Label}" />
+                          <TextBlock Grid.Column="1" Text="{Binding Value}" FontWeight="Medium" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <Button Classes="accent" Content="{l:Loc Disk.QuickCheck}" Command="{Binding QuickCheckCommand}" HorizontalAlignment="Left" Padding="16,8" ToolTip.Tip="{l:Loc Disk.QuickCheckHint}" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card" Padding="16">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Findings}" />
+                  <ItemsControl ItemsSource="{Binding Findings}">
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="x:String">
+                        <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,2" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+          <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="12">
+          <!-- Read/write speed test with a temporary file -->
+          <Border Classes="card" Padding="16">
+            <StackPanel Spacing="10">
+              <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+                <StackPanel VerticalAlignment="Center" Spacing="2">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Benchmark.Title}" />
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Benchmark.Note}" FontSize="11.5" TextWrapping="Wrap" />
+                </StackPanel>
+                <ComboBox Grid.Column="1" ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" MinWidth="120">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="m:DoctorVolume">
+                      <StackPanel Orientation="Horizontal" Spacing="6">
+                        <TextBlock Text="{Binding Letter}" FontWeight="SemiBold" />
+                        <TextBlock Classes="muted" Text="{Binding Label}" />
+                      </StackPanel>
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <ComboBox Grid.Column="2" ItemsSource="{Binding BenchmarkSizes}" SelectedItem="{Binding SelectedBenchmarkSize}" IsEnabled="{Binding IsIdle}"
+                          VerticalAlignment="Center" ToolTip.Tip="{l:Loc Disk.Benchmark.SizeHint}">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="x:Int64">
+                      <TextBlock Text="{Binding Converter={x:Static d:DiskDoctorConverters.Bytes}}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+                <Panel Grid.Column="3" VerticalAlignment="Center">
+                  <Button Classes="accent" Content="{l:Loc Disk.Benchmark.Start}" Command="{Binding BenchmarkCommand}" IsVisible="{Binding !IsBenchmarking}" Padding="16,8" />
+                  <Button Content="{l:Loc Common.Cancel}" Command="{Binding BenchmarkCancelCommand}" IsVisible="{Binding IsBenchmarking}" Padding="16,8" />
+                </Panel>
+              </Grid>
+              <StackPanel Spacing="4" IsVisible="{Binding IsBenchmarking}">
+                <ProgressBar Minimum="0" Maximum="100" Value="{Binding BenchmarkPercent}" Height="4" MinHeight="4" />
+                <TextBlock Classes="muted" Text="{Binding BenchmarkStageText}" />
+              </StackPanel>
+              <UniformGrid Columns="4" ColumnSpacing="10" IsVisible="{Binding HasBenchmark}">
+                <Border Classes="card" Padding="12,8">
+                  <StackPanel>
+                    <TextBlock Classes="muted" Text="{l:Loc Disk.Benchmark.SequentialRead}" FontSize="12" />
+                    <TextBlock Classes="metric" Text="{Binding SequentialReadText}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="card" Padding="12,8">
+                  <StackPanel>
+                    <TextBlock Classes="muted" Text="{l:Loc Disk.Benchmark.SequentialWrite}" FontSize="12" />
+                    <TextBlock Classes="metric" Text="{Binding SequentialWriteText}" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="card" Padding="12,8">
+                  <StackPanel>
+                    <TextBlock Classes="muted" Text="{l:Loc Disk.Benchmark.RandomRead}" FontSize="12" />
+                    <TextBlock Text="{Binding RandomReadText}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+                <Border Classes="card" Padding="12,8">
+                  <StackPanel>
+                    <TextBlock Classes="muted" Text="{l:Loc Disk.Benchmark.RandomWrite}" FontSize="12" />
+                    <TextBlock Text="{Binding RandomWriteText}" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Border>
+              </UniformGrid>
+              <TextBlock Classes="muted" Text="{Binding BenchmarkInfoText}" FontSize="11.5" IsVisible="{Binding HasBenchmark}" />
+              <TextBlock Classes="warning" Text="{Binding BenchmarkStatusText}" IsVisible="{Binding BenchmarkStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Row="1" Classes="card" Padding="8">
+            <Grid>
+              <TextBlock Classes="muted" Text="{l:Loc Disk.NoSmartTable}" TextWrapping="Wrap" Margin="12" IsVisible="{Binding !HasSmartTable}" />
+              <DataGrid ItemsSource="{Binding SmartRows}" IsReadOnly="True" IsVisible="{Binding HasSmartTable}" GridLinesVisibility="None" CanUserReorderColumns="False">
+                <DataGrid.Columns>
+                  <DataGridTextColumn x:DataType="d:SmartRowViewModel" Header="ID" Binding="{Binding IdText}" Width="Auto" />
+                  <DataGridTemplateColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Name}" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate x:DataType="d:SmartRowViewModel">
+                        <TextBlock Text="{Binding Name}" ToolTip.Tip="{Binding Description}" VerticalAlignment="Center" Margin="8,0" TextTrimming="CharacterEllipsis" />
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                  <DataGridTextColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Current}" Binding="{Binding Attribute.Current}" Width="Auto" />
+                  <DataGridTextColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Worst}" Binding="{Binding Attribute.Worst}" Width="Auto" />
+                  <DataGridTextColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Threshold}" Binding="{Binding Attribute.Threshold}" Width="Auto" />
+                  <DataGridTextColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Raw}" Binding="{Binding RawText}" Width="Auto" />
+                  <DataGridTemplateColumn x:DataType="d:SmartRowViewModel" Header="{l:Loc Disk.Smart.Column.Status}" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                      <DataTemplate x:DataType="d:SmartRowViewModel">
+                        <Border Classes="badge" Classes.safe="{Binding IsOk}" Classes.moderate="{Binding IsWarning}" Classes.high="{Binding IsFailing}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0">
+                          <TextBlock Text="{Binding StatusText}" />
+                        </Border>
+                      </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                  </DataGridTemplateColumn>
+                </DataGrid.Columns>
+              </DataGrid>
+            </Grid>
+          </Border>
+          </Grid>
+        </Grid>
+      </TabItem>
+
+      <!-- 2: read-only surface scan with the live sector map -->
+      <TabItem Header="{l:Loc Disk.Tabs.Surface}">
+        <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,300" ColumnSpacing="14" Margin="0,10,0,0">
+          <Border Grid.ColumnSpan="2" Classes="card" Padding="14,10" Margin="0,0,0,10">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+              <StackPanel Spacing="4" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <Button Classes="accent" Content="{l:Loc Disk.StartScan}" Command="{Binding ScanCommand}" IsVisible="{Binding !IsScanning}" Padding="16,8" />
+                  <Button Content="{l:Loc Common.Cancel}" Command="{Binding CancelScanCommand}" IsVisible="{Binding IsScanning}" Padding="16,8" />
+                  <CheckBox Content="{l:Loc Disk.FullScan}" IsChecked="{Binding FullScan}" IsEnabled="{Binding !IsScanning}" ToolTip.Tip="{l:Loc Disk.FullScanHint}" />
+                </StackPanel>
+                <TextBlock Classes="muted" Text="{l:Loc Disk.ReadOnlyNote}" FontSize="11.5" />
+              </StackPanel>
+              <Grid Grid.Column="1" ColumnDefinitions="*,*,*,*,*" ColumnSpacing="12" VerticalAlignment="Center">
+                <StackPanel>
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Metric.Speed}" FontSize="11.5" />
+                  <TextBlock Classes="metric" Text="{Binding SpeedText, FallbackValue='—', TargetNullValue='—'}" />
+                  <c:Sparkline Values="{Binding SpeedSeries}" Capacity="120" Height="22" Stroke="{DynamicResource AccentGradientBrush}" />
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Report.Temperature}" FontSize="11.5" />
+                  <TextBlock Classes="metric" Text="{Binding TemperatureText}" Classes.warning="{Binding IsHot}" />
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                  <TextBlock Classes="muted" Text="LBA" FontSize="11.5" />
+                  <TextBlock Classes="mono" Text="{Binding LbaText, FallbackValue='—', TargetNullValue='—'}" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="3">
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Metric.Elapsed}" FontSize="11.5" />
+                  <TextBlock Classes="metric" Text="{Binding ElapsedText, FallbackValue='—', TargetNullValue='—'}" />
+                </StackPanel>
+                <StackPanel Grid.Column="4">
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Metric.Remaining}" FontSize="11.5" />
+                  <TextBlock Classes="metric" Text="{Binding EtaText, FallbackValue='—', TargetNullValue='—'}" />
+                </StackPanel>
+              </Grid>
+            </Grid>
+          </Border>
+
+          <Grid Grid.Row="1" RowDefinitions="*,Auto" RowSpacing="12">
+            <Border Classes="card" Padding="12">
+              <DockPanel>
+                <ProgressBar DockPanel.Dock="Top" Minimum="0" Maximum="100" Value="{Binding ScanPercent}" Height="4" MinHeight="4" Margin="0,0,0,10" IsVisible="{Binding IsScanning}" />
+                <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding ScanSummaryText}" Margin="0,10,0,0" TextWrapping="Wrap"
+                           IsVisible="{Binding ScanSummaryText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <Grid>
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.MapIntro}" TextWrapping="Wrap" IsVisible="{Binding Blocks, Converter={x:Static ObjectConverters.IsNull}}" />
+                  <ScrollViewer>
+                    <c:SectorMap Blocks="{Binding Blocks}" Version="{Binding MapVersion}" SelectedIndex="{Binding SelectedBlockIndex}"
+                                 PendingBrush="{DynamicResource GaugeTrackBrush}" SelectionBrush="{DynamicResource TextPrimaryBrush}" />
+                  </ScrollViewer>
+                </Grid>
+              </DockPanel>
+            </Border>
+
+            <!-- The problem areas, with salvage per area and repair for all of them -->
+            <Border Grid.Row="1" Classes="card" Padding="12" MaxHeight="260" IsVisible="{Binding HasProblems}">
+              <DockPanel>
+                <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="4,0,4,8">
+                  <StackPanel Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Classes="label" Text="{l:Loc Disk.Problems.Title}" />
+                    <TextBlock Classes="muted" Text="{Binding ProblemSummaryText}" />
+                  </StackPanel>
+                  <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Right">
+                    <Button Classes="accent" Content="{l:Loc Disk.Problems.Repair}" Command="{Binding RepairProblemsCommand}" Padding="14,6"
+                            ToolTip.Tip="{l:Loc Disk.Problems.RepairHint}" IsVisible="{Binding CanRepair}" />
+                    <TextBlock Classes="warning" Text="{l:Loc Disk.Check.RepairLocked}" IsVisible="{Binding !CanRepair}" MaxWidth="320" />
+                  </StackPanel>
+                </Grid>
+                <StackPanel DockPanel.Dock="Bottom" Spacing="4" Margin="4,8,4,0" IsVisible="{Binding IsChecking}">
+                  <ProgressBar Minimum="0" Maximum="100" Height="4" MinHeight="4"
+                               Value="{Binding CheckPercent, FallbackValue=0, TargetNullValue=0}"
+                               IsIndeterminate="{Binding CheckPercent, Converter={x:Static ObjectConverters.IsNull}}" />
+                  <TextBlock Classes="mono" Text="{Binding LastCheckLine}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="{Binding CheckStatusText}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="4,8,4,0"
+                           IsVisible="{Binding CheckStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                <ListBox ItemsSource="{Binding ProblemCells}" Background="Transparent">
+                  <ListBox.Styles>
+                    <Style Selector="ListBoxItem">
+                      <Setter Property="Padding" Value="8,5" />
+                      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    </Style>
+                  </ListBox.Styles>
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="d:ProblemCellViewModel">
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                        <Border Classes="badge" Classes.high="{Binding IsBad}" Classes.moderate="{Binding !IsBad}" VerticalAlignment="Center" MinWidth="120">
+                          <TextBlock Text="{Binding StateText}" />
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                          <TextBlock Classes="mono" Text="{Binding RangeText}" TextTrimming="CharacterEllipsis" />
+                          <TextBlock Classes="muted mono" Text="{Binding FileText}" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasFile}" ToolTip.Tip="{Binding FileText}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="2" Classes="muted" Text="{Binding LatencyText}" VerticalAlignment="Center" />
+                        <Button Grid.Column="3" Content="{l:Loc Disk.Problems.Salvage}" Padding="12,4" VerticalAlignment="Center"
+                                ToolTip.Tip="{l:Loc Disk.Problems.SalvageHint}"
+                                Command="{Binding $parent[UserControl].((d:DiskDoctorViewModel)DataContext).SalvageCellCommand}" CommandParameter="{Binding}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </DockPanel>
+            </Border>
+            <TextBlock Grid.Row="1" Classes="muted" Text="{l:Loc Disk.Problems.None}" IsVisible="{Binding NoProblems}" Margin="4,0" />
+          </Grid>
+
+          <ScrollViewer Grid.Row="1" Grid.Column="1">
+            <StackPanel Spacing="12">
+              <Border Classes="card" Padding="14">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Legend.Title}" />
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Border Classes="swatch" Background="#10B981" /><TextBlock Text="{l:Loc Disk.Legend.Optimal}" /></StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Border Classes="swatch" Background="#FBBF24" /><TextBlock Text="{l:Loc Disk.Legend.Slow}" /></StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Border Classes="swatch" Background="#F97316" /><TextBlock Text="{l:Loc Disk.Legend.Degraded}" /></StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Border Classes="swatch" Background="#EF4444" /><TextBlock Text="{l:Loc Disk.Legend.Bad}" /></StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Border Classes="swatch" Background="#00F0FF" /><TextBlock Text="{l:Loc Disk.Legend.Repaired}" /></StackPanel>
+                </StackPanel>
+              </Border>
+              <Border Classes="card" Padding="14">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Block.Title}" />
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Block.Hint}" TextWrapping="Wrap" IsVisible="{Binding !HasSelectedBlock}" />
+                  <StackPanel Spacing="4" IsVisible="{Binding HasSelectedBlock}">
+                    <TextBlock Text="{Binding BlockStateText}" FontWeight="SemiBold" />
+                    <TextBlock Classes="mono" Text="{Binding BlockRangeText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="mono" Text="{Binding BlockOffsetText}" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding BlockLatencyText}" TextWrapping="Wrap" />
+                    <TextBlock Classes="warning" Text="{Binding BlockBadLbasText}" IsVisible="{Binding BlockBadLbasText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <Button Content="{l:Loc Disk.Block.FindFile}" Command="{Binding FindFileCommand}" Padding="12,6" Margin="0,4,0,0" />
+                    <TextBlock Classes="mono" Text="{Binding BlockFileText}" TextWrapping="Wrap" IsVisible="{Binding BlockFileText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                    <Button Classes="accent" Content="{l:Loc Disk.Salvage.Button}" Command="{Binding SalvageCommand}" Padding="12,6" ToolTip.Tip="{l:Loc Disk.Salvage.Hint}" />
+                    <Button Content="{l:Loc Disk.Block.Repair}" Command="{Binding RepairBlockCommand}" Padding="12,6" ToolTip.Tip="{l:Loc Disk.Problems.RepairHint}" IsVisible="{Binding CanRepair}" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </TabItem>
+
+      <!-- 3: bad sector repair and file system doctor -->
+      <TabItem Header="{l:Loc Disk.Tabs.Repair}">
+        <Grid ColumnDefinitions="360,*" ColumnSpacing="14" Margin="0,10,0,0">
+          <ScrollViewer>
+            <StackPanel Spacing="12">
+              <Border Classes="card" Padding="16">
+                <StackPanel Spacing="8">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Repair.Volume}" />
+                  <ComboBox ItemsSource="{Binding Volumes}" SelectedItem="{Binding SelectedVolume}" HorizontalAlignment="Stretch" IsEnabled="{Binding IsIdle}">
+                    <ComboBox.ItemTemplate>
+                      <DataTemplate x:DataType="m:DoctorVolume">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                          <TextBlock Text="{Binding Letter}" FontWeight="SemiBold" />
+                          <TextBlock Classes="muted" Text="{Binding FileSystem}" />
+                          <TextBlock Classes="muted" Text="{Binding Label}" />
+                        </StackPanel>
+                      </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                  </ComboBox>
+                  <Button Content="{l:Loc Disk.Check.OnlineScan}" Command="{Binding OnlineScanCommand}" HorizontalAlignment="Stretch" Padding="12,8" ToolTip.Tip="{l:Loc Disk.Check.OnlineScanHint}" />
+                  <Button Content="{l:Loc Common.Cancel}" Command="{Binding OnlineScanCancelCommand}" HorizontalAlignment="Stretch" Padding="12,8" IsVisible="{Binding IsChecking}" />
+                  <Button Classes="accent" Content="{l:Loc Disk.Repair.Button}" Command="{Binding RepairCommand}" HorizontalAlignment="Stretch" Padding="12,8" ToolTip.Tip="{l:Loc Disk.Repair.Hint}" />
+                  <TextBlock Classes="warning" Text="{Binding RepairLockedText}" IsVisible="{Binding RepairLockedText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <StackPanel Spacing="6" IsVisible="{Binding IsRepairScheduled}">
+                    <TextBlock Classes="warning" Text="{l:Loc Disk.Repair.ScheduledNote}" />
+                    <Button Content="{l:Loc Disk.Repair.Unschedule}" Command="{Binding CancelScheduledCommand}" Padding="12,6" />
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+              <Border Classes="card" Padding="16">
+                <StackPanel Spacing="6">
+                  <TextBlock Classes="label" Text="{l:Loc Disk.Repair.HowTitle}" />
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Repair.StepA}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Repair.StepB}" TextWrapping="Wrap" />
+                  <TextBlock Classes="muted" Text="{l:Loc Disk.Repair.StepC}" TextWrapping="Wrap" />
+                </StackPanel>
+              </Border>
+            </StackPanel>
+          </ScrollViewer>
+          <Border Grid.Column="1" Classes="card" Padding="12">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Top" Spacing="6" Margin="0,0,0,8">
+                <TextBlock Classes="label" Text="{l:Loc Disk.Check.Output}" />
+                <ProgressBar Minimum="0" Maximum="100" Height="4" MinHeight="4" IsVisible="{Binding IsChecking}"
+                             Value="{Binding CheckPercent, FallbackValue=0, TargetNullValue=0}"
+                             IsIndeterminate="{Binding CheckPercent, Converter={x:Static ObjectConverters.IsNull}}" />
+                <TextBlock Text="{Binding CheckStatusText}" FontWeight="SemiBold" TextWrapping="Wrap" IsVisible="{Binding CheckStatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <ListBox ItemsSource="{Binding CheckLog}" Background="Transparent">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <TextBlock Classes="mono" Text="{Binding}" TextWrapping="Wrap" />
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+  </Grid>
+</UserControl>

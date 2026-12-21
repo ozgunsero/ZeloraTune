@@ -1,0 +1,313 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:ZeloraTune.App.ViewModels.Smart"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:views="using:ZeloraTune.App.Views"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.SmartCleanupView"
+             x:DataType="s:SmartCleanupViewModel">
+
+  <UserControl.Resources>
+    <DataTemplate x:Key="FlaggedRow" x:DataType="s:SmartImageViewModel">
+      <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="12">
+        <CheckBox IsChecked="{Binding IsMarked}" />
+        <Border Grid.Column="1" Classes="thumb" Width="112" Height="72">
+          <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+        </Border>
+        <Button Grid.Column="2" Background="Transparent" Padding="4,2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" VerticalAlignment="Center"
+                Command="{Binding $parent[ListBox].((s:SmartCleanupViewModel)DataContext).RevealCommand}" CommandParameter="{Binding Image.Path}">
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+            <TextBlock Classes="muted" Text="{Binding Folder}" FontSize="11.5" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" ToolTip.Tip="{Binding Folder}" />
+            <TextBlock Classes="muted" Text="{Binding DetailsText}" FontSize="11.5" TextWrapping="NoWrap" />
+          </StackPanel>
+        </Button>
+        <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+          <Border Classes="badge" HorizontalAlignment="Right">
+            <TextBlock Text="{Binding ReasonText}" />
+          </Border>
+          <TextBlock Classes="muted" Text="{Binding ModifiedText}" FontSize="11.5" HorizontalAlignment="Right" TextWrapping="NoWrap" />
+        </StackPanel>
+      </Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <UserControl.Styles>
+    <Style Selector="Button.tile">
+      <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="16,12" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Left" />
+    </Style>
+    <Style Selector="ListBox.rows ListBoxItem">
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    </Style>
+    <Style Selector="Border.thumb">
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="ClipToBounds" Value="True" />
+      <Setter Property="Background" Value="{DynamicResource BadgeBrush}" />
+    </Style>
+  </UserControl.Styles>
+
+  <Grid RowDefinitions="Auto,*" Margin="28,8,28,20">
+    <StackPanel Spacing="12">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h1" Text="{l:Loc Nav.Smart}" />
+        <TextBlock Classes="muted" Text="{l:Loc Module.Smart.Description}" />
+      </StackPanel>
+
+      <!-- Summary + actions -->
+      <Border Classes="card" Padding="18,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SummaryText}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding MarkedText}" IsVisible="{Binding HasScanned}" />
+            <TextBlock Classes="muted" Text="{Binding StatusText}" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="{l:Loc Common.Scan}" Command="{Binding ScanCommand}" IsVisible="{Binding !IsScanning}" Padding="18,10" />
+            <Button Content="{l:Loc Common.Cancel}" Command="{Binding ScanCancelCommand}" IsVisible="{Binding IsScanning}" Padding="18,10" />
+            <Button Classes="accent" Content="{l:Loc Smart.Remove}" Command="{Binding RemoveCommand}" Padding="18,10"
+                    ToolTip.Tip="{l:Loc Smart.RemoveHint}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+        <ProgressBar Minimum="0" Maximum="100" Height="4" MinHeight="4"
+                     Value="{Binding ProgressPercent, FallbackValue=0, TargetNullValue=0}"
+                     IsIndeterminate="{Binding ProgressPercent, Converter={x:Static ObjectConverters.IsNull}}" />
+        <TextBlock Classes="muted" Text="{Binding ProgressText}" />
+      </StackPanel>
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="300,*" ColumnSpacing="14" Margin="0,12,0,0">
+      <!-- Left: folders + privacy note -->
+      <ScrollViewer>
+        <StackPanel Spacing="14">
+          <Border Classes="card" Padding="14">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="label" Text="{l:Loc Duplicates.Folders}" />
+              <ItemsControl ItemsSource="{Binding Roots}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="x:String">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,2">
+                      <TextBlock Text="{Binding}" FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" FlowDirection="LeftToRight" ToolTip.Tip="{Binding}" />
+                      <Button Grid.Column="1" Content="✕" Padding="6,0" Background="Transparent"
+                              Command="{Binding $parent[ItemsControl].((s:SmartCleanupViewModel)DataContext).RemoveRootCommand}" CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Button Content="{l:Loc Duplicates.AddFolder}" Command="{Binding AddRootCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="14">
+            <StackPanel Spacing="8">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Path Classes="icon" Data="{x:Static vm:IconData.Shield}" Width="16" Height="16" />
+                <TextBlock Classes="label" Text="{l:Loc Smart.PrivacyTitle}" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Classes="muted" Text="{l:Loc Smart.PrivacyText}" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="14">
+            <Expander HorizontalAlignment="Stretch" Padding="0,8,0,0">
+              <Expander.Header>
+                <StackPanel Spacing="2">
+                  <TextBlock Classes="label" Text="{l:Loc Smart.CriteriaTitle}" />
+                  <TextBlock Classes="muted" Text="{l:Loc Smart.CriteriaHint}" FontSize="11.5" TextWrapping="Wrap" />
+                </StackPanel>
+              </Expander.Header>
+              <views:SmartCriteriaView DataContext="{Binding Criteria}" />
+            </Expander>
+          </Border>
+
+          <Border Classes="card" Padding="14" IsVisible="{Binding HasScanned}">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="label" Text="{l:Loc Smart.Review}" />
+              <Button Classes="accent" Content="{l:Loc Smart.MarkSuggestions}" Command="{Binding MarkSuggestionsCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              <Button Content="{l:Loc Common.SelectNone}" Command="{Binding ClearMarksCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+              <TextBlock Classes="muted" Text="{l:Loc Smart.MarkHint}" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Intro before the first scan -->
+      <Border Grid.Column="1" Classes="card" Padding="28" IsVisible="{Binding ShowIntro}" VerticalAlignment="Top">
+        <StackPanel Spacing="14">
+          <StackPanel Orientation="Horizontal" Spacing="12">
+            <Path Classes="icon" Data="{x:Static vm:IconData.Smart}" Width="28" Height="28" Stroke="{DynamicResource AccentGradientBrush}" />
+            <TextBlock Classes="h2" Text="{l:Loc Smart.IntroTitle}" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBlock Classes="muted" FontSize="13.5" Text="{l:Loc Smart.IntroText}" />
+          <StackPanel Spacing="6">
+            <TextBlock Text="{l:Loc Smart.IntroSimilar}" TextWrapping="Wrap" />
+            <TextBlock Text="{l:Loc Smart.IntroForgotten}" TextWrapping="Wrap" />
+            <TextBlock Text="{l:Loc Smart.IntroBlurry}" TextWrapping="Wrap" />
+            <TextBlock Text="{l:Loc Smart.IntroScreenshots}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Classes="accent" Content="{l:Loc Common.Scan}" Command="{Binding ScanCommand}" Padding="22,10" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
+      <!-- Results -->
+      <Grid Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="12" IsVisible="{Binding HasScanned}">
+        <UniformGrid Columns="4" ColumnSpacing="10">
+          <Button Classes="tile" Command="{Binding SelectTabCommand}" CommandParameter="0">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="label" Text="{l:Loc Smart.Tabs.Similar}" />
+              <TextBlock Text="{Binding SimilarTileText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+          </Button>
+          <Button Classes="tile" Command="{Binding SelectTabCommand}" CommandParameter="1">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="label" Text="{l:Loc Smart.Tabs.Forgotten}" />
+              <TextBlock Text="{Binding ForgottenTileText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+          </Button>
+          <Button Classes="tile" Command="{Binding SelectTabCommand}" CommandParameter="2">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="label" Text="{l:Loc Smart.Tabs.Blurry}" />
+              <TextBlock Text="{Binding BlurryTileText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+          </Button>
+          <Button Classes="tile" Command="{Binding SelectTabCommand}" CommandParameter="3">
+            <StackPanel Spacing="2">
+              <TextBlock Classes="label" Text="{l:Loc Smart.Tabs.Screenshots}" />
+              <TextBlock Text="{Binding ScreenshotsTileText}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            </StackPanel>
+          </Button>
+        </UniformGrid>
+
+        <TabControl Grid.Row="1" SelectedIndex="{Binding SelectedTab}">
+          <!-- Similar pictures -->
+          <TabItem Header="{l:Loc Smart.Tabs.Similar}">
+            <DockPanel Margin="0,10,0,0">
+              <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding SimilarFilter}" Margin="0,0,0,8" />
+              <Border Classes="card" Padding="6">
+              <Grid>
+                <TextBlock Classes="muted" Text="{l:Loc Smart.Empty}" Margin="14" IsVisible="{Binding !VisibleSimilarGroups.Count}" />
+                <ListBox Classes="rows" ItemsSource="{Binding VisibleSimilarGroups}" Background="Transparent">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="s:SimilarGroupViewModel">
+                      <StackPanel Spacing="8">
+                        <Grid ColumnDefinitions="*,Auto">
+                          <TextBlock Text="{Binding Header}" FontWeight="SemiBold" />
+                          <TextBlock Grid.Column="1" Classes="muted" Text="{Binding ReclaimText}" />
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Images}">
+                          <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                              <WrapPanel ItemSpacing="10" LineSpacing="10" />
+                            </ItemsPanelTemplate>
+                          </ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="s:SmartImageViewModel">
+                              <StackPanel Width="176" Spacing="4">
+                                <Panel>
+                                  <Border Classes="thumb" Height="120">
+                                    <Image Source="{Binding Thumbnail}" Stretch="UniformToFill" />
+                                  </Border>
+                                  <CheckBox IsChecked="{Binding IsMarked}" Margin="6,4" VerticalAlignment="Top" HorizontalAlignment="Left" />
+                                  <Border Classes="badge" IsVisible="{Binding IsBest}" Margin="6" VerticalAlignment="Top" HorizontalAlignment="Right"
+                                          Background="{DynamicResource AccentGradientBrush}">
+                                    <TextBlock Text="{l:Loc Smart.Best}" Foreground="White" />
+                                  </Border>
+                                </Panel>
+                                <Button Background="Transparent" Padding="2,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                        Command="{Binding $parent[ListBox].((s:SmartCleanupViewModel)DataContext).RevealCommand}" CommandParameter="{Binding Image.Path}"
+                                        ToolTip.Tip="{Binding Image.Path}">
+                                  <StackPanel>
+                                    <TextBlock Text="{Binding Name}" FontSize="12.5" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Classes="muted" Text="{Binding DetailsText}" FontSize="11.5" TextWrapping="NoWrap" />
+                                  </StackPanel>
+                                </Button>
+                              </StackPanel>
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                      </StackPanel>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+              </Border>
+            </DockPanel>
+          </TabItem>
+
+          <!-- Forgotten files -->
+          <TabItem Header="{l:Loc Smart.Tabs.Forgotten}">
+            <DockPanel Margin="0,10,0,0">
+              <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding ForgottenFilter}" Margin="0,0,0,8" />
+              <Border Classes="card" Padding="6">
+              <Grid>
+                <TextBlock Classes="muted" Text="{l:Loc Smart.Empty}" Margin="14" IsVisible="{Binding !VisibleForgotten.Count}" />
+                <ListBox Classes="rows" ItemsSource="{Binding VisibleForgotten}" Background="Transparent">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="s:ForgottenItemViewModel">
+                      <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="12">
+                        <CheckBox IsChecked="{Binding IsMarked}" />
+                        <Path Grid.Column="1" Classes="icon" Data="{Binding Icon}" Width="18" Height="18" />
+                        <Button Grid.Column="2" Background="Transparent" Padding="4,2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Command="{Binding $parent[ListBox].((s:SmartCleanupViewModel)DataContext).RevealCommand}" CommandParameter="{Binding Item.Path}">
+                          <StackPanel>
+                            <TextBlock Text="{Binding Name}" FontSize="13" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Classes="muted" Text="{Binding Folder}" FontSize="11.5" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" FlowDirection="LeftToRight" ToolTip.Tip="{Binding Folder}" />
+                          </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Column="3" Spacing="2" VerticalAlignment="Center" HorizontalAlignment="Right">
+                          <Border Classes="badge" HorizontalAlignment="Right">
+                            <TextBlock Text="{Binding ReasonText}" />
+                          </Border>
+                          <TextBlock Classes="muted" Text="{Binding LastUsedText}" FontSize="11.5" HorizontalAlignment="Right" TextWrapping="NoWrap" />
+                          <TextBlock Classes="muted" Text="{Binding RuleText}" FontSize="11" HorizontalAlignment="Right" TextWrapping="NoWrap" ToolTip.Tip="{Binding RuleText}" />
+                        </StackPanel>
+                        <TextBlock Grid.Column="4" Text="{Binding SizeText}" FontWeight="SemiBold" VerticalAlignment="Center" MinWidth="80" TextAlignment="Right" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Grid>
+              </Border>
+            </DockPanel>
+          </TabItem>
+
+          <!-- Blurry pictures -->
+          <TabItem Header="{l:Loc Smart.Tabs.Blurry}">
+            <DockPanel Margin="0,10,0,0">
+              <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding BlurryFilter}" Margin="0,0,0,8" />
+              <Border Classes="card" Padding="6">
+              <Grid>
+                <TextBlock Classes="muted" Text="{l:Loc Smart.Empty}" Margin="14" IsVisible="{Binding !VisibleBlurry.Count}" />
+                <ListBox Classes="rows" ItemsSource="{Binding VisibleBlurry}" Background="Transparent" ItemTemplate="{StaticResource FlaggedRow}" />
+              </Grid>
+              </Border>
+            </DockPanel>
+          </TabItem>
+
+          <!-- Screenshots -->
+          <TabItem Header="{l:Loc Smart.Tabs.Screenshots}">
+            <DockPanel Margin="0,10,0,0">
+              <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding ScreenshotFilter}" Margin="0,0,0,8" />
+              <Border Classes="card" Padding="6">
+              <Grid>
+                <TextBlock Classes="muted" Text="{l:Loc Smart.Empty}" Margin="14" IsVisible="{Binding !VisibleScreenshots.Count}" />
+                <ListBox Classes="rows" ItemsSource="{Binding VisibleScreenshots}" Background="Transparent" ItemTemplate="{StaticResource FlaggedRow}" />
+              </Grid>
+              </Border>
+            </DockPanel>
+          </TabItem>
+        </TabControl>
+      </Grid>
+    </Grid>
+  </Grid>
+</UserControl>

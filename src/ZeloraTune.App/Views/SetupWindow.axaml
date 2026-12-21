@@ -1,0 +1,122 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:s="using:ZeloraTune.App.ViewModels.Setup"
+        xmlns:st="using:ZeloraTune.App.ViewModels.Settings"
+        xmlns:vm="using:ZeloraTune.App.ViewModels"
+        xmlns:l="using:ZeloraTune.App.Localization"
+        x:Class="ZeloraTune.App.Views.SetupWindow"
+        x:DataType="s:SetupViewModel"
+        Title="{l:Loc App.Title}"
+        Icon="/Assets/zeloratune.ico"
+        Width="760" SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowSolidBrush}">
+
+  <StackPanel>
+    <!-- Brand banner -->
+    <Panel Height="190" ClipToBounds="True">
+      <Image Source="/Assets/about-banner.jpg" Stretch="UniformToFill" HorizontalAlignment="Right" VerticalAlignment="Center" />
+      <StackPanel VerticalAlignment="Center" Margin="32,0,0,0" Spacing="6" MaxWidth="400" HorizontalAlignment="Left">
+        <TextBlock Text="{l:Loc Setup.Welcome}" FontSize="26" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" />
+        <TextBlock Text="{l:Loc App.Tagline}" Foreground="#CCE6F4F1" TextWrapping="Wrap" />
+        <Border Classes="badge" HorizontalAlignment="Left" Margin="0,6,0,0">
+          <TextBlock Text="{Binding VersionText}" />
+        </Border>
+      </StackPanel>
+    </Panel>
+
+    <StackPanel Margin="28,22,28,24" Spacing="16">
+      <TextBlock Classes="muted" Text="{l:Loc Setup.Choose}" TextWrapping="Wrap" />
+
+      <!-- Language: switches this window at once, applied to whichever copy starts next -->
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <TextBlock Text="{l:Loc Settings.General.Language}" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" MinWidth="220">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:Choice">
+              <TextBlock Text="{Binding Label}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </Grid>
+
+      <!-- Theme: previewed live on this window, applied to whichever copy starts next -->
+      <StackPanel Spacing="6">
+        <TextBlock Text="{l:Loc Settings.General.Theme}" FontWeight="SemiBold" />
+        <ListBox Classes="themes" ItemsSource="{Binding ThemeOptions}" SelectedItem="{Binding SelectedTheme}" Background="Transparent">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel ItemSpacing="4" LineSpacing="4" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="st:ThemeOptionViewModel">
+              <StackPanel Width="70" Spacing="4">
+                <Border Height="38" CornerRadius="8" Background="{Binding Background}" ClipToBounds="True"
+                        BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1">
+                  <StackPanel Margin="8,0" Spacing="4" VerticalAlignment="Center">
+                    <Border Height="6" CornerRadius="3" Background="{Binding AccentGradient}" />
+                    <Border Height="6" Width="26" HorizontalAlignment="Left" CornerRadius="3" Background="{Binding Secondary}" />
+                  </StackPanel>
+                </Border>
+                <TextBlock Text="{Binding Label}" FontSize="10.5" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Label}" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Setup.ThemeHint}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Grid ColumnDefinitions="*,*" ColumnSpacing="16">
+        <!-- Install / update -->
+        <Border Classes="card">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Bottom" Spacing="10" Margin="0,14,0,0">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Setup.InstallPath}" FontSize="12" FontWeight="SemiBold" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBox Text="{Binding InstallPath}" IsReadOnly="{Binding !CanChangePath}" FontSize="12" FlowDirection="LeftToRight" />
+                  <Button Grid.Column="1" Content="{l:Loc Common.Browse}" Command="{Binding BrowseCommand}" Padding="10,4" />
+                </Grid>
+                <TextBlock Classes="warning" FontSize="11.5" Text="{Binding PathError}" TextWrapping="Wrap"
+                           IsVisible="{Binding PathError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              </StackPanel>
+              <CheckBox Content="{l:Loc Setup.DesktopShortcut}" IsChecked="{Binding DesktopShortcut}" IsVisible="{Binding !IsUpdate}" />
+              <Button Classes="accent" Content="{Binding InstallButtonText}" Command="{Binding InstallCommand}"
+                      HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="16,10" />
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="h2" Text="{Binding InstallTitle}" />
+              <TextBlock Classes="muted" Text="{l:Loc Setup.InstallDescription}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+
+        <!-- Portable -->
+        <Border Grid.Column="1" Classes="card">
+          <DockPanel>
+            <Button DockPanel.Dock="Bottom" Content="{l:Loc Setup.PortableButton}" Command="{Binding RunPortableCommand}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="16,10" Margin="0,14,0,0" />
+            <StackPanel Spacing="6">
+              <TextBlock Classes="h2" Text="{l:Loc Setup.PortableTitle}" />
+              <TextBlock Classes="muted" Text="{l:Loc Setup.PortableDescription}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
+      </Grid>
+
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Height="3" MinHeight="3" />
+      <TextBlock Classes="warning" Text="{Binding ErrorText}" TextWrapping="Wrap"
+                 IsVisible="{Binding ErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+      <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding HasExisting}">
+        <TextBlock Classes="muted" Text="{Binding ExistingText}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <Button Grid.Column="1" Content="{l:Loc Setup.OpenInstalled}" Command="{Binding OpenInstalledCommand}" />
+      </Grid>
+
+      <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc About.License}" TextWrapping="Wrap" />
+    </StackPanel>
+  </StackPanel>
+</Window>

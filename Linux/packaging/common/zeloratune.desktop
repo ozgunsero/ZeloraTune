@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Zelora Tune with AI
+GenericName=System Cleaner
+GenericName[tr]=Sistem Temizleyici
+GenericName[de]=Systembereinigung
+GenericName[fr]=Nettoyeur de système
+GenericName[it]=Pulizia del sistema
+Comment=Clean up, optimize and keep your PC healthy
+Comment[tr]=Bilgisayarınızı temizleyin, hızlandırın ve sağlıklı tutun
+Comment[de]=Den PC bereinigen, optimieren und gesund halten
+Comment[fr]=Nettoyer, optimiser et garder votre PC en bonne santé
+Comment[it]=Pulisci, ottimizza e mantieni in salute il tuo PC
+Exec=zeloratune
+Icon=zeloratune
+Terminal=false
+Categories=System;Utility;Settings;
+Keywords=cleaner;junk;cache;duplicates;startup;uninstall;disk;optimize;temizlik;önbellek;
+StartupWMClass=ZeloraTune
+StartupNotify=true

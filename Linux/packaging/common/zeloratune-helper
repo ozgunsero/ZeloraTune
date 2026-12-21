@@ -1,0 +1,249 @@
+#!/bin/bash
+# Copyright 2026 Sero Yazılım
+# SPDX-License-Identifier: Apache-2.0
+#
+# zeloratune-helper — the only code of Zelora Tune with AI that runs as root.
+#
+# Started by the app through polkit (pkexec) for the few system-wide operations: the package cache, unneeded
+# packages, the systemd journal, crash dumps, snaps/flatpaks, fstrim/defragmentation, systemd services, snapshots.
+# It accepts a fixed list of verbs; every argument is validated; nothing is taken from the environment; commands run
+# by absolute path from a fixed PATH. Installed as /usr/lib/zeloratune/zeloratune-helper (verbs that change the
+# system, polkit asks for the password) and as .../zeloratune-helper-read (read-only verbs, no prompt for the
+# active local session). Exit codes: 0 ok, 2 invalid request, 3 refused (would break the system), 4 refused (policy),
+# other = the underlying tool's exit code.
+
+set -u
+umask 022
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+export LC_ALL=C.UTF-8 LANG=C.UTF-8
+unset IFS ENV BASH_ENV CDPATH GLOBIGNORE PYTHONPATH LD_PRELOAD LD_LIBRARY_PATH
+IFS=$' \t\n'
+
+die() { echo "zeloratune-helper: $2" >&2; exit "$1"; }
+
+[ "$(id -u)" -eq 0 ] || die 2 "must run as root (through pkexec)"
+[ $# -ge 1 ] || die 2 "no verb"
+
+VERB=$1
+shift
+
+READ_ONLY_VERBS=" snapshot-list journal-usage frag-score "
+case "$(basename "$0")" in
+    zeloratune-helper-read)
+        case "$READ_ONLY_VERBS" in *" $VERB "*) ;; *) die 4 "'$VERB' is not a read-only verb" ;; esac ;;
+    zeloratune-helper) ;;
+    *) die 2 "unexpected program name" ;;
+esac
+
+# ---------------------------------------------------------------- validation
+
+NAME_RE='^[A-Za-z0-9][A-Za-z0-9+._@:-]{0,127}$'
+UNIT_RE='^[A-Za-z0-9][A-Za-z0-9:_.@\\-]{0,200}\.(service|timer)$'
+
+valid_name() { [[ $1 =~ $NAME_RE ]]; }
+valid_unit() { [[ $1 =~ $UNIT_RE ]]; }
+
+# Services the session, the network or the system cannot live without.
+never_touch_unit() {
+    case "$1" in
+        dbus.service|dbus-broker.service|systemd-*|getty@*|gdm.service|gdm3.service|sddm.service|lightdm.service|\
+        display-manager.service|NetworkManager.service|polkit.service|udisks2.service|accounts-daemon.service|\
+        apparmor.service|firewalld.service|ufw.service|wpa_supplicant.service|iwd.service|ssh.service|sshd.service|\
+        snapd.service|unattended-upgrades.service|packagekit-offline-update.service|zeloratune*) return 0 ;;
+    esac
+    return 1
+}
+
+# Packages whose removal takes the OS or the desktop with it.
+protected_package() {
+    case "$1" in
+        systemd|systemd-*|sudo|bash|coreutils|util-linux|glibc|libc6|libc-bin|base|base-files|filesystem|\
+        linux|linux-image*|linux-generic*|linux-firmware|linux-lts|linux-zen|kernel|kernel-core|kernel-modules*|\
+        grub*|shim*|dracut|initramfs-tools|mkinitcpio|apt|dpkg|dnf|dnf5|rpm|pacman|zypper|libzypp|\
+        gnome-shell|gnome-session*|mutter|gdm|gdm3|sddm|lightdm|plasma-desktop|plasma-workspace|kwin*|\
+        cinnamon|cinnamon-session|cinnamon-desktop-environment|muffin|nemo|mate-session-manager|xfce4-session|\
+        xorg|xorg-server|xserver-xorg|xserver-xorg-core|xwayland|xorg-x11-server-Xwayland|\
+        network-manager|NetworkManager|pipewire|pipewire-*|wireplumber|dbus|dbus-*|polkit|policykit-1|\
+        ubuntu-desktop*|ubuntu-minimal|ubuntu-standard|ubuntu-session|mint-meta-*|mintsystem|task-*-desktop|\
+        fedora-release*|fedora-repos|redhat-release*|openSUSE-release*|patterns-*|arch-install-scripts) return 0 ;;
+    esac
+    return 1
+}
+
+mount_point_ok() {
+    # Exact mount point of a native Linux file system ($2 receives the type).
+    local target=$1 fstype
+    fstype=$(findmnt -rno FSTYPE --mountpoint "$target" 2>/dev/null | head -n1)
+    case "$fstype" in ext4|btrfs|xfs|f2fs) FSTYPE=$fstype; return 0 ;; esac
+    return 1
+}
+
+is_rotational() {
+    local source parent rota
+    source=$(findmnt -rno SOURCE --mountpoint "$1" | head -n1 | sed 's/\[.*\]$//')
+    [ -n "$source" ] || return 1
+    # Every physical disk below (partitions, LUKS, LVM): all must be rotational.
+    rota=$(lsblk -s -rno ROTA,TYPE "$source" 2>/dev/null | awk '$2=="disk"{print $1}' | sort -u)
+    [ "$rota" = "1" ]
+}
+
+detect_pm() {
+    if command -v dpkg-query >/dev/null && command -v apt-get >/dev/null; then echo apt
+    elif command -v dnf >/dev/null; then echo dnf
+    elif command -v pacman >/dev/null; then echo pacman
+    elif command -v zypper >/dev/null; then echo zypper
+    else echo none; fi
+}
+
+snapshot_tool() {
+    if command -v timeshift >/dev/null; then echo timeshift
+    elif command -v snapper >/dev/null; then echo snapper
+    else echo none; fi
+}
+
+# ---------------------------------------------------------------- verbs
+
+case "$VERB" in
+
+pkg-cache-clean)
+    case "$(detect_pm)" in
+        apt) apt-get clean ;;
+        dnf) dnf -q clean packages ;;
+        pacman) if command -v paccache >/dev/null; then paccache -rk1 && paccache -ruk0; else pacman -Sc --noconfirm; fi ;;
+        zypper) zypper --non-interactive clean --all ;;
+        *) die 4 "no package manager" ;;
+    esac ;;
+
+pkg-remove)
+    [ $# -ge 1 ] && [ $# -le 200 ] || die 2 "expected 1..200 package names"
+    for p in "$@"; do
+        valid_name "$p" || die 2 "invalid package name: $p"
+        protected_package "${p%%:*}" && die 3 "refusing to remove protected package: $p"
+    done
+    case "$(detect_pm)" in
+        apt)
+            # Simulate first: refuse when apt would take anything essential with it.
+            plan=$(apt-get -s remove "$@" 2>&1) || { echo "$plan" >&2; exit 1; }
+            while read -r removed; do
+                [ -n "$removed" ] || continue
+                protected_package "${removed%%:*}" && die 3 "removal would also remove protected package: $removed"
+                prio=$(dpkg-query -W -f='${Priority}' "$removed" 2>/dev/null)
+                case "$prio" in required|important) die 3 "removal would also remove $prio package: $removed" ;; esac
+            done < <(printf '%s\n' "$plan" | awk '$1=="Remv"{print $2}')
+            DEBIAN_FRONTEND=noninteractive apt-get remove -y "$@" ;;
+        dnf)
+            plan=$(dnf -q remove --assumeno "$@" 2>&1)
+            while read -r removed; do
+                protected_package "$removed" && die 3 "removal would also remove protected package: $removed"
+            done < <(printf '%s\n' "$plan" | awk '/^Removing/{f=1;next} /^(Transaction|Installing|Upgrading|Downgrading|Removing dependent|Removing unused)/{f=($0 ~ /^Removing/)} f && NF>=4 && $1 !~ /:$/ {print $1}')
+            dnf -y remove "$@" ;;
+        pacman)
+            # No cascade: pacman refuses when another package still needs it.
+            pacman -R --noconfirm "$@" ;;
+        zypper)
+            plan=$(zypper --non-interactive rm --dry-run "$@" 2>&1) || { echo "$plan" >&2; exit 1; }
+            while read -r removed; do
+                protected_package "$removed" && die 3 "removal would also remove protected package: $removed"
+            done < <(printf '%s\n' "$plan" | awk '/going to be REMOVED/{f=1;next} f&&NF==0{f=0} f{for(i=1;i<=NF;i++)print $i}')
+            zypper --non-interactive rm "$@" ;;
+        *) die 4 "no package manager" ;;
+    esac ;;
+
+journal-usage)
+    journalctl --disk-usage ;;
+
+journal-vacuum)
+    [ $# -eq 1 ] && [[ $1 =~ ^[0-9]{1,3}$ ]] && [ "$1" -ge 3 ] || die 2 "expected days (>= 3)"
+    journalctl --vacuum-time="${1}d" ;;
+
+crash-clean)
+    for dir in /var/lib/systemd/coredump /var/crash; do
+        [ -d "$dir" ] && find "$dir" -xdev -mindepth 1 -maxdepth 1 -type f -delete
+    done
+    exit 0 ;;
+
+snap-remove-revision)
+    [ $# -eq 2 ] && valid_name "$1" && [[ $2 =~ ^[0-9]{1,9}$ ]] || die 2 "expected snap name and revision"
+    # Only disabled revisions (never the active one).
+    snap list --all --unicode=never --color=never "$1" | awk -v r="$2" '$3==r && $NF ~ /disabled/{found=1} END{exit !found}' \
+        || die 4 "revision $2 of $1 is not a disabled revision"
+    snap remove "$1" --revision="$2" ;;
+
+snap-remove)
+    [ $# -eq 1 ] && valid_name "$1" || die 2 "expected a snap name"
+    case "$1" in core|core[0-9]*|snapd|bare|gtk-common-themes|gnome-*|kde-frameworks-*|mesa-*) die 3 "refusing to remove base snap: $1" ;; esac
+    snap remove "$1" ;;
+
+flatpak-remove)
+    [ $# -eq 1 ] && valid_name "$1" || die 2 "expected a Flatpak application id"
+    flatpak uninstall --system --noninteractive -y "$1" ;;
+
+flatpak-unused)
+    flatpak uninstall --system --unused --noninteractive -y ;;
+
+fstrim)
+    [ $# -eq 1 ] && mount_point_ok "$1" || die 2 "not a mounted ext4/btrfs/xfs/f2fs file system: ${1:-}"
+    fstrim -v "$1" ;;
+
+frag-score)
+    [ $# -eq 1 ] && mount_point_ok "$1" && [ "$FSTYPE" = ext4 ] || die 2 "not a mounted ext4 file system"
+    e4defrag -c "$1" ;;
+
+defrag)
+    [ $# -eq 1 ] && mount_point_ok "$1" || die 2 "not a mounted ext4/btrfs/xfs file system"
+    # Never on solid-state media, whatever the caller says.
+    is_rotational "$1" || die 4 "refusing to defragment solid-state media"
+    case "$FSTYPE" in
+        ext4) e4defrag "$1" ;;
+        btrfs) btrfs filesystem defragment -r "$1" ;;
+        xfs) xfs_fsr -v "$1" ;;
+        *) die 4 "no defragmenter for $FSTYPE" ;;
+    esac ;;
+
+unit-enable|unit-disable)
+    [ $# -eq 1 ] && valid_unit "$1" || die 2 "expected a unit name"
+    never_touch_unit "$1" && die 3 "refusing to change $1"
+    systemctl "${VERB#unit-}" "$1" ;;
+
+units-stop|units-start)
+    [ $# -ge 1 ] && [ $# -le 64 ] || die 2 "expected 1..64 unit names"
+    for u in "$@"; do
+        valid_unit "$u" || die 2 "invalid unit name: $u"
+        never_touch_unit "$u" && die 3 "refusing to change $u"
+    done
+    status=0
+    for u in "$@"; do systemctl "${VERB#units-}" "$u" || status=$?; done
+    exit "$status" ;;
+
+drop-caches)
+    sync
+    echo 3 > /proc/sys/vm/drop_caches
+    [ -w /proc/sys/vm/compact_memory ] && echo 1 > /proc/sys/vm/compact_memory
+    exit 0 ;;
+
+snapshot-create)
+    [ $# -eq 1 ] || die 2 "expected a description"
+    desc=$(printf '%s' "$1" | tr -d '\000-\037\177' | cut -c1-100)
+    [ -n "$desc" ] || desc="Zelora Tune"
+    case "$(snapshot_tool)" in
+        timeshift) timeshift --create --scripted --comments "$desc" --tags O ;;
+        snapper) snapper -c root create --description "$desc" --cleanup-algorithm number --print-number ;;
+        *) die 4 "no snapshot tool" ;;
+    esac ;;
+
+snapshot-list)
+    case "$(snapshot_tool)" in
+        timeshift) timeshift --list --scripted ;;
+        snapper)
+            if snapper --help 2>&1 | grep -q -- '--csvout'; then
+                snapper --csvout -c root list --columns number,date,description
+            else
+                # Older snapper: convert the table.
+                snapper -c root list | awk -F'|' 'NR>2{for(i=1;i<=NF;i++){gsub(/^ +| +$/,"",$i)}; gsub(/"/,"\"\"",$NF); print $1",\""$4"\",\""$NF"\""}'
+            fi ;;
+        *) die 4 "no snapshot tool" ;;
+    esac ;;
+
+*)
+    die 2 "unknown verb: $VERB" ;;
+esac

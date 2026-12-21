@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<!-- Generated palette (see ThemeCatalog). Kuzey: snow-gray surfaces, steel-blue accent, frost-cyan secondary. -->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="WindowSolidBrush" Color="#ECEFF4" />
+  <SolidColorBrush x:Key="WindowGlassBrush" Color="#B3ECEFF4" />
+  <SolidColorBrush x:Key="SidebarBrush" Color="#80FFFFFF" />
+  <SolidColorBrush x:Key="CardBrush" Color="#BFFFFFFF" />
+  <SolidColorBrush x:Key="CardBorderBrush" Color="#182E3440" />
+  <SolidColorBrush x:Key="SurfaceSolidBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="SurfaceInsetBrush" Color="#E5E9F0" />
+  <SolidColorBrush x:Key="TextPrimaryBrush" Color="#2E3440" />
+  <SolidColorBrush x:Key="TextSecondaryBrush" Color="#5E6A80" />
+  <SolidColorBrush x:Key="GaugeTrackBrush" Color="#182E3440" />
+  <SolidColorBrush x:Key="NavHoverBrush" Color="#0C2E3440" />
+  <SolidColorBrush x:Key="NavSelectedBrush" Color="#265E81AC" />
+  <SolidColorBrush x:Key="BadgeBrush" Color="#1F5E81AC" />
+  <SolidColorBrush x:Key="BadgeForegroundBrush" Color="#3B5B87" />
+  <SolidColorBrush x:Key="ExpanderHeaderBackgroundPointerOver" Color="#0C2E3440" />
+  <SolidColorBrush x:Key="CpuLineBrush" Color="#5E81AC" />
+  <SolidColorBrush x:Key="MemoryLineBrush" Color="#B48EAD" />
+  <Color x:Key="GlowColorA">#3388C0D0</Color>
+  <Color x:Key="GlowColorB">#2E5E81AC</Color>
+  <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="#5E81AC" Offset="0" />
+    <GradientStop Color="#88C0D0" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="CpuGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#5E81AC" Offset="0" />
+    <GradientStop Color="#81A1C1" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="MemoryGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#B48EAD" Offset="0" />
+    <GradientStop Color="#D3B4CF" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="DiskGaugeBrush" StartPoint="0%,100%" EndPoint="100%,0%">
+    <GradientStop Color="#8FBCBB" Offset="0" />
+    <GradientStop Color="#A3BE8C" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="CpuFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Color="#555E81AC" Offset="0" />
+    <GradientStop Color="#005E81AC" Offset="1" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="MemoryFillBrush" StartPoint="50%,0%" EndPoint="50%,100%">
+    <GradientStop Color="#55B48EAD" Offset="0" />
+    <GradientStop Color="#00B48EAD" Offset="1" />
+  </LinearGradientBrush>
+</ResourceDictionary>

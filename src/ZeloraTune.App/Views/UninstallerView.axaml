@@ -1,0 +1,144 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:u="using:ZeloraTune.App.ViewModels.Uninstaller"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             xmlns:views="using:ZeloraTune.App.Views"
+             x:Class="ZeloraTune.App.Views.UninstallerView"
+             x:DataType="u:UninstallerViewModel">
+
+  <Panel Margin="28,8,28,20">
+  <!-- Force-uninstall wizard: replaces the list while open -->
+  <Panel IsVisible="{Binding IsForceMode}">
+    <views:ForceUninstallView DataContext="{Binding ForceUninstall}" />
+  </Panel>
+
+  <Grid RowDefinitions="Auto,*" IsVisible="{Binding !IsForceMode}">
+    <StackPanel Spacing="12">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="h1" Text="{l:Loc Nav.Uninstaller}" />
+        <TextBlock Classes="muted" Text="{l:Loc Module.Uninstaller.Description}" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="18,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SummaryText}" FontSize="17" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{Binding SelectionText}" />
+            <TextBlock Classes="muted" Text="{Binding StatusText}" IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Classes="warning" Text="{l:Loc Uninstaller.TryForce}" IsVisible="{Binding ShowForceHint}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="{l:Loc Common.Cancel}" Command="{Binding UninstallCancelCommand}" IsVisible="{Binding UninstallCommand.IsRunning}" Padding="18,10" />
+            <Button Content="{l:Loc Uninstaller.ForceUninstall}" Command="{Binding ForceUninstallSelectedCommand}" Padding="18,10"
+                    ToolTip.Tip="{l:Loc Uninstaller.ForceHint}" />
+            <Button Classes="accent" Content="{l:Loc Uninstaller.Uninstall}" Command="{Binding UninstallCommand}" Padding="18,10" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="6" IsVisible="{Binding IsBusy}">
+        <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4" />
+        <TextBlock Classes="muted" Text="{Binding ProgressText}" IsVisible="{Binding ProgressText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      </StackPanel>
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="14" Margin="0,12,0,0">
+      <!-- App list -->
+      <Border Classes="card" Padding="6">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="8,6,8,8">
+            <TextBox Text="{Binding SearchText}" PlaceholderText="{l:Loc Uninstaller.Search}" />
+            <views:FilterBarView Grid.Column="1" DataContext="{Binding AppFilter}" />
+            <Button Grid.Column="2" Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshCommand}" VerticalAlignment="Stretch" />
+          </Grid>
+          <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,8,6" ItemSpacing="12" LineSpacing="6">
+            <ComboBox ItemsSource="{Binding SortOrders}" SelectedItem="{Binding SelectedSort}" MinWidth="170" VerticalAlignment="Center">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:Choice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <CheckBox Content="{l:Loc Uninstaller.ShowSystem}" IsChecked="{Binding ShowSystemComponents}" />
+            <CheckBox Content="{l:Loc Uninstaller.Silent}" IsChecked="{Binding SilentUninstall}" ToolTip.Tip="{l:Loc Uninstaller.SilentHint}" />
+            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <Button Content="{l:Loc Common.SelectAll}" Command="{Binding SelectAllVisibleCommand}" Padding="10,3" FontSize="12" />
+              <Button Content="{l:Loc Common.SelectNone}" Command="{Binding ClearSelectionCommand}" Padding="10,3" FontSize="12" />
+            </StackPanel>
+          </WrapPanel>
+
+          <ListBox ItemsSource="{Binding VisibleApps}" Background="Transparent">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Padding" Value="10,7" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="u:InstalledAppViewModel">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="14">
+                  <CheckBox IsChecked="{Binding IsSelected}" MinWidth="0" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <Border Grid.Column="2" Classes="badge" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding KindText}" />
+                  </Border>
+                  <TextBlock Grid.Column="3" Classes="muted" Text="{Binding DateText}" VerticalAlignment="Center" MinWidth="80" TextAlignment="Right" />
+                  <TextBlock Grid.Column="4" Text="{Binding SizeText}" VerticalAlignment="Center" MinWidth="72" TextAlignment="Right" FontWeight="Medium" />
+                  <Button Grid.Column="5" Padding="6,4" Background="Transparent" VerticalAlignment="Center"
+                          IsEnabled="{Binding HasInstallLocation}" ToolTip.Tip="{Binding InstallLocation}"
+                          Command="{Binding $parent[ListBox].((u:UninstallerViewModel)DataContext).RevealCommand}" CommandParameter="{Binding InstallLocation}">
+                    <Path Classes="icon" Data="M3.5,6.5 V18.5 H20.5 V8.5 H11.5 L9.5,6 H3.5 Z" Width="16" Height="16" />
+                  </Button>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- Leftover review -->
+      <Border Grid.Column="1" Classes="card" Width="380" IsVisible="{Binding HasLeftovers}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
+            <TextBlock Classes="h2" Text="{l:Loc Uninstaller.Leftovers}" />
+            <TextBlock Classes="muted" Text="{l:Loc Uninstaller.LeftoversHint}" />
+            <TextBlock Text="{Binding LeftoverSummary}" FontWeight="SemiBold" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0" HorizontalAlignment="Right">
+            <Button Content="{l:Loc Uninstaller.Dismiss}" Command="{Binding DismissLeftoversCommand}" />
+            <Button Classes="accent" Content="{l:Loc Uninstaller.RemoveLeftovers}" Command="{Binding RemoveLeftoversCommand}" />
+          </StackPanel>
+          <views:FilterBarView DockPanel.Dock="Top" DataContext="{Binding LeftoverFilter}" Margin="0,0,0,8" />
+          <ScrollViewer>
+            <ItemsControl ItemsSource="{Binding VisibleLeftovers}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="u:LeftoverItemViewModel">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,4">
+                    <CheckBox IsChecked="{Binding IsChecked}" MinWidth="0" VerticalAlignment="Top" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="6">
+                        <Border Classes="badge" Classes.moderate="{Binding !IsHighConfidence}" Classes.high="{Binding IsLowConfidence}">
+                          <TextBlock Text="{Binding ConfidenceText}" />
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="{Binding KindText}" FontWeight="Medium" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Grid.Column="2" Classes="muted" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                      </Grid>
+                      <TextBlock Text="{Binding Location}" FontSize="12" TextWrapping="NoWrap" TextTrimming="PathSegmentEllipsis" FlowDirection="LeftToRight" ToolTip.Tip="{Binding Location}" />
+                      <TextBlock Classes="muted" FontSize="11.5" Text="{Binding ReasonText}" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+  </Panel>
+</UserControl>

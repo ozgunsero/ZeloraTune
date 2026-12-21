@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<!-- Copyright 2026 Sero Yazılım · SPDX-License-Identifier: Apache-2.0 -->
+<policyconfig>
+  <vendor>Sero Yazılım</vendor>
+  <vendor_url>https://ozgunsero.com.tr</vendor_url>
+  <icon_name>zeloratune</icon_name>
+
+  <!-- System changes (package cache, packages, journal, services, fstrim, snapshots): the user's password,
+       remembered for a few minutes so one cleanup asks only once. -->
+  <action id="tr.com.ozgunsero.zeloratune.helper">
+    <description>Clean and optimize the system</description>
+    <description xml:lang="tr">Sistemi temizle ve iyileştir</description>
+    <description xml:lang="de">System bereinigen und optimieren</description>
+    <description xml:lang="fr">Nettoyer et optimiser le système</description>
+    <description xml:lang="it">Pulire e ottimizzare il sistema</description>
+    <message>Zelora Tune with AI needs your password to change system files.</message>
+    <message xml:lang="tr">Zelora Tune with AI sistem dosyalarını değiştirmek için parolanızı istiyor.</message>
+    <message xml:lang="de">Zelora Tune with AI benötigt Ihr Passwort, um Systemdateien zu ändern.</message>
+    <message xml:lang="fr">Zelora Tune with AI a besoin de votre mot de passe pour modifier des fichiers système.</message>
+    <message xml:lang="it">Zelora Tune with AI ha bisogno della password per modificare i file di sistema.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/zeloratune/zeloratune-helper</annotate>
+  </action>
+
+  <!-- Read-only queries (snapshot list, journal size, fragmentation score) for the active local session: no prompt. -->
+  <action id="tr.com.ozgunsero.zeloratune.helper-read">
+    <description>Read system snapshot and journal information</description>
+    <description xml:lang="tr">Sistem anlık görüntüsü ve günlük bilgilerini oku</description>
+    <message>Zelora Tune with AI wants to read system snapshot information.</message>
+    <message xml:lang="tr">Zelora Tune with AI sistem anlık görüntüsü bilgilerini okumak istiyor.</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/lib/zeloratune/zeloratune-helper-read</annotate>
+  </action>
+</policyconfig>
