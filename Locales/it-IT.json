@@ -776,6 +776,14 @@
     }
   },
   "Performance": {
+    "Sort": {
+      "EnabledFirst": "Prima gli attivi",
+      "DisabledFirst": "Prima i disattivati",
+      "AToZ": "A → Z",
+      "ZToA": "Z → A",
+      "HighFirst": "Prima impatto alto",
+      "LowFirst": "Prima impatto basso"
+    },
     "BoostHint": "Riduce la memoria dei processi in background inattivi. Nulla viene chiuso; la memoria torna quando serve.",
     "BoostResult": "Liberati {0} di memoria da {1:N0} processi.",
     "Delay": "~{0:N1} s",
@@ -1282,6 +1290,7 @@
     },
     "Sort": {
       "Default": "Ordine predefinito",
+      "Status": "Stato",
       "Name": "Nome",
       "Size": "Dimensione",
       "FileSize": "Dimensione file",

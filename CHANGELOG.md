@@ -2,6 +2,19 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.2] - 2026-12-21
+
+### Added
+
+- **Sort the startup list.** Speed & Startup → Startup has clickable column headers above the list: Status, Name
+  and Impact. Click one to sort by it, click it again to flip the direction: enabled first or disabled first, A → Z
+  or Z → A, high impact first or low impact first. The active header shows the current direction. Rows that tie
+  (same status or impact) stay in name order, and switching an app on or off does not make the list jump.
+
+### Changed
+
+- **Tighter corners.** Cards, buttons, inputs, menus, dialogs and badges across the app use smaller corner radii.
+
 ## [2.0.0.1] - 2026-12-21
 
 ### Changed

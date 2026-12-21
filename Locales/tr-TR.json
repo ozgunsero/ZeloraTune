@@ -776,6 +776,14 @@
     }
   },
   "Performance": {
+    "Sort": {
+      "EnabledFirst": "Etkin olanlar önce",
+      "DisabledFirst": "Devre dışı olanlar önce",
+      "AToZ": "A → Z",
+      "ZToA": "Z → A",
+      "HighFirst": "Yüksek etki önce",
+      "LowFirst": "Düşük etki önce"
+    },
     "BoostHint": "Arka plandaki boşta süreçlerin bellek kullanımını kırpar. Hiçbir program kapatılmaz; gerektiğinde bellek geri yüklenir.",
     "BoostResult": "{0} bellek {1:N0} süreçten serbest bırakıldı.",
     "Delay": "~{0:N1} sn",
@@ -1282,6 +1290,7 @@
     },
     "Sort": {
       "Default": "Varsayılan sıra",
+      "Status": "Durum",
       "Name": "Ad",
       "Size": "Boyut",
       "FileSize": "Dosya boyutu",

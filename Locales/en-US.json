@@ -776,6 +776,14 @@
     }
   },
   "Performance": {
+    "Sort": {
+      "EnabledFirst": "Enabled first",
+      "DisabledFirst": "Disabled first",
+      "AToZ": "A → Z",
+      "ZToA": "Z → A",
+      "HighFirst": "High impact first",
+      "LowFirst": "Low impact first"
+    },
     "BoostHint": "Trims the memory of idle background processes. Nothing is closed; memory comes back on demand.",
     "BoostResult": "Released {0} of memory from {1:N0} processes.",
     "Delay": "~{0:N1} s",
@@ -1282,6 +1290,7 @@
     },
     "Sort": {
       "Default": "Default order",
+      "Status": "Status",
       "Name": "Name",
       "Size": "Size",
       "FileSize": "File size",

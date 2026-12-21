@@ -82,7 +82,7 @@ public class ThemeTests
         var window = new TrayMenuWindow { DataContext = menu };
         window.Show();
         ShellFixture.Pump();
-        var surface = window.GetVisualDescendants().OfType<Border>().First(b => b.CornerRadius.TopLeft == 10);
+        var surface = window.GetVisualDescendants().OfType<Border>().First(b => b.CornerRadius.TopLeft == 6);
         Assert.Equal(Color.Parse("#24282F"), ((ISolidColorBrush)surface.Background!).Color); // Sunset Ocean surface
 
         var frame = window.CaptureRenderedFrame()!;

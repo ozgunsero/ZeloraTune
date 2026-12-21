@@ -15,7 +15,7 @@
 
   <!-- Every brush is a theme token: the menu always matches the selected theme. -->
   <Border Background="{DynamicResource SurfaceSolidBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-          CornerRadius="10" Padding="6" MinWidth="250">
+          CornerRadius="6" Padding="6" MinWidth="250">
     <StackPanel Spacing="2">
       <StackPanel Orientation="Horizontal" Spacing="10" Margin="10,6,10,8">
         <Image Source="/Assets/logo.png" Width="20" Height="20" />

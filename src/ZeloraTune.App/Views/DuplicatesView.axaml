@@ -146,7 +146,7 @@
         <StackPanel Spacing="10">
           <TextBlock Classes="label" Text="{l:Loc Duplicates.Preview}" />
           <TextBlock Classes="muted" Text="{l:Loc Duplicates.PreviewHint}" IsVisible="{Binding PreviewFile, Converter={x:Static ObjectConverters.IsNull}}" />
-          <Border CornerRadius="10" ClipToBounds="True" IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNotNull}}">
+          <Border CornerRadius="6" ClipToBounds="True" IsVisible="{Binding PreviewImage, Converter={x:Static ObjectConverters.IsNotNull}}">
             <Image Source="{Binding PreviewImage}" Stretch="Uniform" MaxHeight="300" />
           </Border>
           <StackPanel Spacing="6" IsVisible="{Binding PreviewFile, Converter={x:Static ObjectConverters.IsNotNull}}">

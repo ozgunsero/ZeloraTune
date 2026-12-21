@@ -65,12 +65,57 @@ public sealed partial class PerformanceViewModel : LocalizedViewModelBase, IActi
             ],
             Sorts =
             [
-                new("impact", "Filter.Sort.Impact"), new("name", "Filter.Sort.Name"), new("publisher", "Filter.Sort.Publisher"),
-                new("delay", "Filter.Sort.Delay"),
+                new(ImpactSort, "Filter.Sort.Impact"), new(StatusSort, "Filter.Sort.Status"), new(NameSort, "Filter.Sort.Name"),
+                new("publisher", "Filter.Sort.Publisher"), new("delay", "Filter.Sort.Delay"),
             ],
         }, localization);
-        Filter.Changed += (_, _) => ApplyFilter();
+        Filter.Changed += (_, _) =>
+        {
+            ApplyFilter();
+            OnPropertyChanged(nameof(StatusSortText));
+            OnPropertyChanged(nameof(NameSortText));
+            OnPropertyChanged(nameof(ImpactSortText));
+        };
     }
+
+    /// <summary>Sort ids of the clickable column headers above the startup list.</summary>
+    public const string StatusSort = "status";
+
+    /// <inheritdoc cref="StatusSort"/>
+    public const string NameSort = "name";
+
+    /// <inheritdoc cref="StatusSort"/>
+    public const string ImpactSort = "impact";
+
+    /// <summary>
+    /// A column header was clicked: sort by it, or flip the direction when it is already the sort. A new column starts
+    /// in its natural direction: enabled first, A → Z, highest impact first.
+    /// </summary>
+    [RelayCommand]
+    private void SortBy(string? id)
+    {
+        if (Filter.Sorts.FirstOrDefault(s => Equals(s.Value, id)) is not { } sort)
+            return;
+        if (Equals(Filter.SelectedSort?.Value, id))
+        {
+            Filter.Descending = !Filter.Descending;
+            return;
+        }
+        Filter.Descending = id != NameSort;
+        Filter.SelectedSort = sort;
+    }
+
+    /// <summary>Direction shown next to the Status header while it is the sort, else null.</summary>
+    public string? StatusSortText => SortText(StatusSort, "Performance.Sort.EnabledFirst", "Performance.Sort.DisabledFirst");
+
+    /// <summary>Direction shown next to the Name header while it is the sort, else null.</summary>
+    public string? NameSortText => SortText(NameSort, "Performance.Sort.ZToA", "Performance.Sort.AToZ");
+
+    /// <summary>Direction shown next to the Impact header while it is the sort, else null.</summary>
+    public string? ImpactSortText => SortText(ImpactSort, "Performance.Sort.HighFirst", "Performance.Sort.LowFirst");
+
+    private string? SortText(string id, string descendingKey, string ascendingKey) =>
+        Equals(Filter.SelectedSort?.Value, id) ? T(Filter.Descending ? descendingKey : ascendingKey) : null;
 
     /// <summary>
     /// What the page lists: on Windows exactly Task Manager's "Startup apps" (Run keys, Startup folders, Store apps).
@@ -306,14 +351,19 @@ public sealed partial class PerformanceViewModel : LocalizedViewModelBase, IActi
         await _safety.PrepareAsync(SafetyOperation.StartupChange, T("Performance.RestorePointDescription"));
     }
 
+    /// <summary>
+    /// Filters and sorts the list. Entries are first put in name order, so rows that tie on the chosen key (same
+    /// status, same impact) stay alphabetical; the sort is stable.
+    /// </summary>
     private void ApplyFilter() =>
         Filter.ApplyTo(
             VisibleEntries,
-            Entries,
+            Entries.OrderBy(e => e.Name, StringComparer.Create(Localization.CurrentCulture, ignoreCase: true)).ToList(),
             e => new FilterItem($"{e.Name} {e.Entry.Publisher} {e.Entry.Command}", null, null, [e.Entry.Impact.ToString(), e.Entry.Location.ToString(), e.Entry.Scope.ToString()], e.IsEnabled),
             static (e, sort) => sort switch
             {
-                "name" => e.Name,
+                NameSort => e.Name,
+                StatusSort => e.IsEnabled ? 1 : 0,
                 "publisher" => e.Entry.Publisher,
                 "delay" => e.Entry.EstimatedBootDelay,
                 _ => (int)e.Entry.Impact,
@@ -322,6 +372,9 @@ public sealed partial class PerformanceViewModel : LocalizedViewModelBase, IActi
     protected override void OnLanguageChanged()
     {
         Filter.Refresh();
+        OnPropertyChanged(nameof(StatusSortText));
+        OnPropertyChanged(nameof(NameSortText));
+        OnPropertyChanged(nameof(ImpactSortText));
         foreach (var entry in Entries)
             entry.Refresh();
         foreach (var process in Processes)

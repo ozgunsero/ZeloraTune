@@ -776,6 +776,14 @@
     }
   },
   "Performance": {
+    "Sort": {
+      "EnabledFirst": "Aktivierte zuerst",
+      "DisabledFirst": "Deaktivierte zuerst",
+      "AToZ": "A → Z",
+      "ZToA": "Z → A",
+      "HighFirst": "Hohe Auswirkung zuerst",
+      "LowFirst": "Geringe Auswirkung zuerst"
+    },
     "BoostHint": "Verkleinert den Arbeitsspeicher untätiger Hintergrundprozesse. Nichts wird beendet; Speicher kehrt bei Bedarf zurück.",
     "BoostResult": "{0} Arbeitsspeicher aus {1:N0} Prozessen freigegeben.",
     "Delay": "~{0:N1} s",
@@ -1282,6 +1290,7 @@
     },
     "Sort": {
       "Default": "Standardreihenfolge",
+      "Status": "Status",
       "Name": "Name",
       "Size": "Größe",
       "FileSize": "Dateigröße",
