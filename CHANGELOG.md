@@ -2,6 +2,16 @@
 
 All notable changes to Zelora Tune with AI are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.1] - 2026-12-21
+
+### Changed
+
+- **The System theme follows the Windows accent color.** Pick a color in Windows Settings → Personalization →
+  Colors → Accent color, and the app's selected items, buttons, switches, badges, glow and CPU gauge change to it
+  at once, without a restart. Backgrounds stay the app's own light or dark colors, following Windows' mode. On bright
+  accents (yellow, light green) buttons and badges use a deeper shade so text stays readable. The other themes do
+  not change.
+
 ## [2.0.0.0] - 2026-12-21
 
 ### Changed

@@ -91,4 +91,52 @@ public class ThemeTests
         frame.Save(Path.Combine(directory, "tray-menu-sunset-ocean.png"), Avalonia.Media.Imaging.PngBitmapEncoderOptions.Default);
         window.Close();
     }
+
+    [Theory]
+    [InlineData("#0078D4")] // Windows default blue
+    [InlineData("#0063B1")] // navy (selected in the screenshot)
+    [InlineData("#FFB900")] // yellow
+    [InlineData("#F7630C")] // orange
+    [InlineData("#E81123")] // red
+    [InlineData("#00CC6A")] // green
+    [InlineData("#00B7C3")] // teal
+    [InlineData("#E3008C")] // pink
+    [InlineData("#7A7574")] // grey
+    public void System_palette_keeps_text_readable_for_any_windows_accent(string accent)
+    {
+        var shades = SystemPalette.AccentShades.From(Color.Parse(accent));
+
+        Assert.True(SystemPalette.AccentShades.Contrast(shades.OnWhite, Colors.White) >= 4.5, "accent button text");
+        Assert.True(SystemPalette.AccentShades.Contrast(shades.OnWhiteDeep, Colors.White) >= 4.5, "accent button text (end)");
+        Assert.True(SystemPalette.AccentShades.Contrast(shades.OnDark, Color.Parse("#12162B")) >= 4.5, "badge text, dark");
+        Assert.True(SystemPalette.AccentShades.Contrast(shades.OnLight, Color.Parse("#F4F4FB")) >= 4.5, "badge text, light");
+    }
+
+    [AvaloniaFact]
+    public async Task System_theme_takes_its_accent_from_windows_and_keeps_the_app_surfaces()
+    {
+        await using var app = await ShellFixture.StartAsync("tr-TR", AppTheme.Dark);
+        var darkWindow = Token("WindowSolidBrush");
+
+        await app.Settings.UpdateAsync(s => s.General.Theme = AppTheme.System);
+        await ShellTests.WaitUntilAsync(app, () => app.Services.GetRequiredService<ThemeController>().Current == AppTheme.System);
+        ShellFixture.Pump();
+
+        var accent = ThemeController.SystemAccent;
+        var selected = Token("NavSelectedBrush");
+        Assert.Equal((accent.R, accent.G, accent.B), (selected.R, selected.G, selected.B));
+        foreach (var fluent in Application.Current!.Styles.OfType<FluentTheme>())
+            Assert.All(fluent.Palettes.Values, p => Assert.Equal(accent, p.Accent));
+        if (Application.Current.ActualThemeVariant == Avalonia.Styling.ThemeVariant.Dark)
+            Assert.Equal(darkWindow, Token("WindowSolidBrush")); // surfaces stay the app's own
+
+        // A different Windows accent gives a different palette; going back to Dark drops it.
+        var orange = SystemPalette.Build(Color.Parse("#F7630C"));
+        Assert.True(orange.ThemeDictionaries[Avalonia.Styling.ThemeVariant.Dark] is ResourceDictionary d
+                    && d["NavSelectedBrush"] is ISolidColorBrush b && b.Color.R == 0xF7 && b.Color.G == 0x63);
+
+        await app.Settings.UpdateAsync(s => s.General.Theme = AppTheme.Dark);
+        await ShellTests.WaitUntilAsync(app, () => app.Services.GetRequiredService<ThemeController>().Current == AppTheme.Dark);
+        Assert.Equal(Color.Parse("#338553EF"), Token("NavSelectedBrush"));
+    }
 }

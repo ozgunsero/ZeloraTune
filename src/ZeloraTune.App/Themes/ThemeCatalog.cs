@@ -34,9 +34,23 @@ public static class ThemeCatalog
         new(theme, variant, new Uri($"avares://ZeloraTune/Themes/Palettes/{theme}.axaml"),
             Color.Parse(accent), Color.Parse(background), Color.Parse(surface), Color.Parse(secondary));
 
-    public static IReadOnlyList<ThemeDefinition> All { get; } =
+    /// <summary>
+    /// Every theme. System follows Windows: light or dark with Windows' mode, and its accent is the current
+    /// Windows accent color (see <see cref="SystemPalette"/>).
+    /// </summary>
+    public static IReadOnlyList<ThemeDefinition> All =>
     [
-        new(AppTheme.System, ThemeVariant.Default, null, BrandBlue, Color.Parse("#0A0D1E"), Color.Parse("#F4F4FB"), BrandAccentDark),
+        ForSystem(Hosting.ThemeController.SystemAccent),
+        .. Fixed,
+    ];
+
+    /// <summary>The System theme for a given Windows accent color.</summary>
+    public static ThemeDefinition ForSystem(Color accent) =>
+        new(AppTheme.System, ThemeVariant.Default, null, accent, Color.Parse("#0A0D1E"), Color.Parse("#F4F4FB"),
+            SystemPalette.AccentShades.From(accent).Light);
+
+    private static readonly ThemeDefinition[] Fixed =
+    [
         new(AppTheme.Light, ThemeVariant.Light, null, BrandBlue, Color.Parse("#F4F4FB"), Color.Parse("#FFFFFF"), BrandAccentLight),
         new(AppTheme.Dark, ThemeVariant.Dark, null, BrandBlue, Color.Parse("#0A0D1E"), Color.Parse("#12162B"), BrandAccentDark),
         Designed(AppTheme.SunsetOcean, ThemeVariant.Dark, "#F97316", "#1B1E23", "#24282F", "#0B84C6"),
