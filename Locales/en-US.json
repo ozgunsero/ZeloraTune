@@ -326,6 +326,8 @@
       "WorkModeServices": "Services paused in Work Mode",
       "UseDefaults": "Use recommended list",
       "ShowStartupImpact": "Show startup impact estimates",
+      "AllowRemoteControl": "Allow control from CommandCenter",
+      "AllowRemoteControlHint": "CommandCenter on your phone can turn game mode and work mode on and off and run a quick boost. The connection stays inside this PC.",
       "GameModeApps": "Apps closed in game mode (process name)"
     },
     "Exclusions": {

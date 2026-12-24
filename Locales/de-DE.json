@@ -326,6 +326,8 @@
       "WorkModeServices": "Im Arbeitsmodus angehaltene Dienste",
       "UseDefaults": "Empfohlene Liste verwenden",
       "ShowStartupImpact": "Geschätzte Startauswirkung anzeigen",
+      "AllowRemoteControl": "Steuerung über CommandCenter erlauben",
+      "AllowRemoteControlHint": "CommandCenter auf dem Smartphone kann Spielmodus und Arbeitsmodus ein- und ausschalten und einen Schnell-Boost starten. Die Verbindung bleibt auf diesem PC.",
       "GameModeApps": "Im Spielmodus geschlossene Apps (Prozessname)"
     },
     "Exclusions": {

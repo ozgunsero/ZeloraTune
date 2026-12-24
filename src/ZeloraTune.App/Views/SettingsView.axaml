@@ -407,6 +407,13 @@
                     <TextBlock Text="{l:Loc Settings.Booster.ShowStartupImpact}" />
                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowStartupImpact}" OnContent="" OffContent="" />
                   </Grid>
+                  <Grid Classes="setting" ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2">
+                      <TextBlock Text="{l:Loc Settings.Booster.AllowRemoteControl}" />
+                      <TextBlock Classes="muted" Text="{l:Loc Settings.Booster.AllowRemoteControlHint}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <ToggleSwitch Grid.Column="1" IsChecked="{Binding AllowRemoteControl}" OnContent="" OffContent="" VerticalAlignment="Center" />
+                  </Grid>
                   <Separator Classes="row" />
                   <Grid Classes="setting" ColumnDefinitions="*,Auto">
                     <TextBlock Text="{l:Loc Settings.Booster.GameModeServices}" FontWeight="Medium" />

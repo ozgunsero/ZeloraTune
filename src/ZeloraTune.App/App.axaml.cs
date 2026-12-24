@@ -70,6 +70,7 @@ public partial class App : Application
 
             services.GetRequiredService<AutoLaunchCoordinator>().Start();
             services.GetRequiredService<AutomationCoordinator>().Start();
+            services.GetRequiredService<RemoteControlServer>().Start();
             var maintenance = services.GetRequiredService<StartupMaintenance>();
             _ = Task.Run(() => maintenance.RunAsync());
 
@@ -151,6 +152,7 @@ public partial class App : Application
         if (s_services is { } services)
         {
             // Restore everything game/work mode stopped, then persist edits still inside the auto-save window.
+            await services.GetRequiredService<RemoteControlServer>().DisposeAsync();
             await services.GetRequiredService<BoostModeController>().DisposeAsync();
             await services.GetRequiredService<SettingsEditor>().FlushAsync();
             services.GetRequiredService<TrayController>().Dispose();

@@ -67,6 +67,7 @@ internal static class AppServices
         services.TryAddSingleton<AutomationCoordinator>();
         services.TryAddSingleton<StartupMaintenance>();
         services.TryAddSingleton<BoostModeController>();
+        services.TryAddSingleton<RemoteControlServer>();
         services.TryAddSingleton<TrayController>();
 
         services.TryAddSingleton<SettingsEditor>();

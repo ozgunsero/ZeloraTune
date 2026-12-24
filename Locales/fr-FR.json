@@ -326,6 +326,8 @@
       "WorkModeServices": "Services suspendus en mode Travail",
       "UseDefaults": "Utiliser la liste recommandée",
       "ShowStartupImpact": "Afficher l'impact estimé au démarrage",
+      "AllowRemoteControl": "Autoriser le contrôle depuis CommandCenter",
+      "AllowRemoteControlHint": "CommandCenter sur votre téléphone peut activer ou désactiver le mode jeu et le mode travail et lancer une accélération rapide. La connexion reste sur ce PC.",
       "GameModeApps": "Applications fermées en mode Jeu (nom du processus)"
     },
     "Exclusions": {

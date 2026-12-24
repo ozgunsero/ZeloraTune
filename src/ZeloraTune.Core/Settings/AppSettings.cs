@@ -206,6 +206,9 @@ public sealed class BoosterSettings
     public List<string>? WorkModeServices { get; set; }
 
     public bool ShowStartupImpact { get; set; } = true;
+
+    /// <summary>Lets CommandCenter (local pipe) turn game/work mode on and off and run a quick boost. Off by default.</summary>
+    public bool AllowRemoteControl { get; set; }
 }
 
 /// <summary>Whitelist: items the cleaner, uninstaller and booster must NEVER touch.</summary>

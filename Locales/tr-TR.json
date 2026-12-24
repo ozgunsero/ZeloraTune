@@ -326,6 +326,8 @@
       "WorkModeServices": "Çalışma Modunda duraklatılan hizmetler",
       "UseDefaults": "Önerilen listeyi kullan",
       "ShowStartupImpact": "Başlangıç etkisi tahminlerini göster",
+      "AllowRemoteControl": "CommandCenter'dan kontrole izin ver",
+      "AllowRemoteControlHint": "Telefondaki CommandCenter oyun modunu ve çalışma modunu açıp kapatabilir, hızlı hızlandırma yapabilir. Bağlantı yalnızca bu bilgisayarın içinde kalır.",
       "GameModeApps": "Oyun modunda kapatılan uygulamalar (işlem adı)"
     },
     "Exclusions": {

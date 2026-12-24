@@ -383,6 +383,7 @@ public sealed partial class BoosterSettingsViewModel : SettingsSectionViewModel
     [ObservableProperty] public partial bool UseDefaultGameServices { get; set; }
     [ObservableProperty] public partial bool UseDefaultWorkServices { get; set; }
     [ObservableProperty] public partial bool ShowStartupImpact { get; set; }
+    [ObservableProperty] public partial bool AllowRemoteControl { get; set; }
 
     protected override void OnLoad(AppSettings settings)
     {
@@ -395,10 +396,12 @@ public sealed partial class BoosterSettingsViewModel : SettingsSectionViewModel
         UseDefaultGameApps = b.GameModeApps is null;
         GameModeApps.Load(b.GameModeApps ?? []);
         ShowStartupImpact = b.ShowStartupImpact;
+        AllowRemoteControl = b.AllowRemoteControl;
     }
 
     partial void OnMinWorkingSetMbChanged(decimal? value) => Commit(s => s.Booster.MinimumWorkingSetBytes = FromUnit(value, Mb));
     partial void OnShowStartupImpactChanged(bool value) => Commit(s => s.Booster.ShowStartupImpact = value);
+    partial void OnAllowRemoteControlChanged(bool value) => Commit(s => s.Booster.AllowRemoteControl = value);
     partial void OnUseDefaultGameServicesChanged(bool value) => Commit(s => s.Booster.GameModeServices = value ? null : [.. GameModeServices.Items]);
     partial void OnUseDefaultGameAppsChanged(bool value) => Commit(s => s.Booster.GameModeApps = value ? null : [.. GameModeApps.Items]);
     partial void OnUseDefaultWorkServicesChanged(bool value) => Commit(s => s.Booster.WorkModeServices = value ? null : [.. WorkModeServices.Items]);

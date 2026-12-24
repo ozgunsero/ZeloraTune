@@ -2,6 +2,16 @@
 
 All notable changes to Zelora Tune are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.7] - 2026-12-24
+
+### Added
+
+- **Control from CommandCenter.** A local named pipe (`ZeloraTune.Remote.v1`) lets the CommandCenter agent turn game
+  mode and work mode on and off and run a quick boost, so the phone app can do it with one tap. The pipe is reachable
+  only from this PC (network logons are denied), only by the signed-in user and SYSTEM, accepts just these three
+  commands plus a status query, and answers with one JSON line. It refuses every command until
+  Settings → Performance booster → "Allow control from CommandCenter" is turned on (off by default).
+
 ## [2.0.0.6] - 2026-12-24
 
 ### Added
