@@ -29,6 +29,7 @@ public sealed partial class RemoteControlServer : IAsyncDisposable
     private const int MaxRequestBytes = 1024;
     private const int MaxConnections = 4;
     private static readonly TimeSpan ReadTimeout = TimeSpan.FromSeconds(5);
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(1);
 
     private readonly BoostModeController _modes;
     private readonly IPlatformPerformanceBooster _booster;
@@ -37,9 +38,10 @@ public sealed partial class RemoteControlServer : IAsyncDisposable
     private readonly ILogger<RemoteControlServer> _logger;
     private readonly Func<Func<Task<RemoteResponse>>, Task<RemoteResponse>> _onUi;
     private readonly SemaphoreSlim _work = new(1, 1);
-    private readonly SemaphoreSlim _slots = new(MaxConnections, MaxConnections);
+    private readonly SemaphoreSlim _slots = new(MaxConnections - 1, MaxConnections - 1); // one instance always listens
     private readonly CancellationTokenSource _stop = new();
     private readonly string _pipeName;
+    private bool _unavailableLogged;
     private Task? _loop;
 
     public RemoteControlServer(
@@ -84,52 +86,89 @@ public sealed partial class RemoteControlServer : IAsyncDisposable
 
     private async Task AcceptLoopAsync(CancellationToken cancellationToken)
     {
-        var first = true;
-        while (!cancellationToken.IsCancellationRequested)
+        NamedPipeServerStream? pipe = null;
+        try
         {
-            NamedPipeServerStream pipe;
-            try
+            while (true)
             {
+                pipe ??= await OpenPipeAsync(cancellationToken).ConfigureAwait(false);
+                try
+                {
+                    await pipe.WaitForConnectionAsync(cancellationToken).ConfigureAwait(false);
+                }
+                catch (IOException)
+                {
+                    // The client left before it was accepted.
+                    await pipe.DisposeAsync().ConfigureAwait(false);
+                    pipe = null;
+                    continue;
+                }
+
+                // Open the next instance before this one is served: the pipe name must never disappear while the app
+                // runs, because its absence is what tells CommandCenter that Zelora Tune is closed.
                 await _slots.WaitAsync(cancellationToken).ConfigureAwait(false);
-                pipe = CreatePipe(_pipeName, first);
-                first = false;
+                var connected = pipe;
+                pipe = TryCreatePipe(first: false);
+                _ = ServeAsync(connected, cancellationToken);
             }
-            catch (OperationCanceledException)
-            {
-                return;
-            }
-            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-            {
-                // FirstPipeInstance failed: another process already owns the name. Never share it with an impostor.
-                _slots.Release();
-                LogPipeUnavailable(ex);
-                return;
-            }
-
-            try
-            {
-                await pipe.WaitForConnectionAsync(cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception ex) when (ex is OperationCanceledException or IOException or ObjectDisposedException)
-            {
+        }
+        catch (OperationCanceledException)
+        {
+            // Shutting down.
+        }
+        finally
+        {
+            if (pipe is not null)
                 await pipe.DisposeAsync().ConfigureAwait(false);
-                _slots.Release();
-                if (cancellationToken.IsCancellationRequested)
-                    return;
-                continue;
-            }
+        }
+    }
 
-            _ = ServeAsync(pipe, cancellationToken);
+    /// <summary>
+    /// Takes the pipe name, retrying until it is free: another process may hold it, and it is never shared with one.
+    /// </summary>
+    private async Task<NamedPipeServerStream> OpenPipeAsync(CancellationToken cancellationToken)
+    {
+        while (true)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            if (TryCreatePipe(first: true) is { } pipe)
+                return pipe;
+            await Task.Delay(RetryDelay, cancellationToken).ConfigureAwait(false);
+        }
+    }
+
+    private NamedPipeServerStream? TryCreatePipe(bool first)
+    {
+        try
+        {
+            return CreatePipe(_pipeName, first);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            if (!_unavailableLogged)
+                LogPipeUnavailable(ex);
+            _unavailableLogged = true;
+            return null;
         }
     }
 
     private static NamedPipeServerStream CreatePipe(string name, bool first)
     {
+        using var identity = WindowsIdentity.GetCurrent();
+        var user = identity.User ?? throw new UnauthorizedAccessException("No user SID.");
+
+        // Opening a further instance needs CreateNewInstance on the existing pipe. It goes to the server's own side only:
+        // Administrators when elevated (as installed), so an ordinary program of the same user cannot add an instance
+        // and answer in the app's place. Unelevated there is no such boundary and the user gets it.
+        var server = new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator)
+            ? new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null)
+            : user;
+
         var security = new PipeSecurity();
-        var user = WindowsIdentity.GetCurrent().User ?? throw new UnauthorizedAccessException("No user SID.");
-        security.SetOwner(user);
+        security.SetOwner(server);
         security.AddAccessRule(new PipeAccessRule(user, PipeAccessRights.ReadWrite, AccessControlType.Allow));
         security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null), PipeAccessRights.ReadWrite, AccessControlType.Allow));
+        security.AddAccessRule(new PipeAccessRule(server, PipeAccessRights.ReadWrite | PipeAccessRights.CreateNewInstance, AccessControlType.Allow));
         security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
 
         var options = PipeOptions.Asynchronous | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None);

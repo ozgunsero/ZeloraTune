@@ -2,6 +2,16 @@
 
 All notable changes to Zelora Tune are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.8] - 2026-12-24
+
+### Fixed
+
+- **CommandCenter reported "Zelora Tune is not running" while it was.** The control pipe closed for good after its first
+  client, because the app had not granted itself the right to open a further instance. The pipe now stays open for as long
+  as the app runs, its name never disappears between two clients, and if the name is taken at startup the app keeps
+  trying instead of giving up.
+- The "Allow control from CommandCenter" description no longer runs up against its switch.
+
 ## [2.0.0.7] - 2026-12-24
 
 ### Added

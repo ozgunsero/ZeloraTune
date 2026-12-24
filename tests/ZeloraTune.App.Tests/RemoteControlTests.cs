@@ -137,38 +137,54 @@ public class RemoteControlTests
     }
 
     [AvaloniaFact]
-    public async Task Answers_one_json_line_over_the_pipe()
+    public async Task Keeps_answering_over_the_pipe()
     {
-        var booster = new FakeBooster();
-        await using var app = await ShellFixture.StartAsync("en-US", configure: s => s.AddSingleton<IPlatformPerformanceBooster>(booster));
+        await using var app = await ShellFixture.StartAsync("en-US", configure: s => s.AddSingleton<IPlatformPerformanceBooster>(new FakeBooster()));
         var name = "ZeloraTune.Remote.Test." + Guid.NewGuid().ToString("N");
         await using var server = Server(app, name);
         server.Start();
 
-        var line = await Task.Run(async () =>
+        // One after another: the pipe must survive every client, and its name must never disappear in between.
+        for (var i = 0; i < 20; i++)
         {
-            await using var client = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous);
-            await client.ConnectAsync(5000);
-            await client.WriteAsync(Encoding.UTF8.GetBytes("{\"op\":\"status\"}\n"));
-            using var reader = new StreamReader(client, Encoding.UTF8);
-            return await reader.ReadLineAsync();
-        });
+            Assert.Equal("disabled", JsonElement.Parse(await Task.Run(() => AskAsync(name))).GetProperty("error").GetString());
+            Assert.NotEmpty(Directory.GetFiles(@"\\.\pipe\", name));
+        }
 
-        var json = JsonElement.Parse(line!);
-        Assert.Equal("disabled", json.GetProperty("error").GetString());
+        // Several widgets ask at once, more than there are connections.
+        var answers = await Task.WhenAll(Enumerable.Range(0, 12).Select(_ => Task.Run(() => AskAsync(name))));
+        Assert.All(answers, a => Assert.Contains("disabled", a, StringComparison.Ordinal));
 
-        // A second server on the same name refuses to share it (FirstPipeInstance), so an impostor cannot sit there first.
-        await using var impostor = Server(app, name);
-        impostor.Start();
-        var again = await Task.Run(async () =>
+        // A client that connects and leaves without a word does not take it down either.
+        await using (var silent = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous))
+            await silent.ConnectAsync(5000);
+        Assert.Contains("disabled", await Task.Run(() => AskAsync(name)), StringComparison.Ordinal);
+    }
+
+    [AvaloniaFact]
+    public async Task Waits_for_its_name_instead_of_sharing_it()
+    {
+        await using var app = await ShellFixture.StartAsync("en-US", configure: s => s.AddSingleton<IPlatformPerformanceBooster>(new FakeBooster()));
+        var name = "ZeloraTune.Remote.Test." + Guid.NewGuid().ToString("N");
+        await using var server = Server(app, name);
+        await using (var other = new NamedPipeServerStream(name, PipeDirection.InOut, 4, PipeTransmissionMode.Byte, PipeOptions.Asynchronous))
         {
-            await using var client = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous);
-            await client.ConnectAsync(5000);
-            await client.WriteAsync(Encoding.UTF8.GetBytes("{\"op\":\"status\"}\n"));
-            using var reader = new StreamReader(client, Encoding.UTF8);
-            return await reader.ReadLineAsync();
-        });
-        Assert.Contains("disabled", again, StringComparison.Ordinal);
+            server.Start();
+            await Task.Delay(300);
+            Assert.Single(Directory.GetFiles(@"\\.\pipe\", name));
+        }
+
+        // The name is free again: the server takes it without a restart.
+        Assert.Contains("disabled", await Task.Run(() => AskAsync(name)), StringComparison.Ordinal);
+    }
+
+    private static async Task<string> AskAsync(string name)
+    {
+        await using var client = new NamedPipeClientStream(".", name, PipeDirection.InOut, PipeOptions.Asynchronous);
+        await client.ConnectAsync(5000);
+        await client.WriteAsync(Encoding.UTF8.GetBytes("{\"op\":\"status\"}\n"));
+        using var reader = new StreamReader(client, Encoding.UTF8);
+        return await reader.ReadLineAsync() ?? string.Empty;
     }
 
     [Fact]

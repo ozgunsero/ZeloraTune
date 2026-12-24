@@ -408,7 +408,7 @@
                     <ToggleSwitch Grid.Column="1" IsChecked="{Binding ShowStartupImpact}" OnContent="" OffContent="" />
                   </Grid>
                   <Grid Classes="setting" ColumnDefinitions="*,Auto">
-                    <StackPanel Spacing="2">
+                    <StackPanel Spacing="2" Margin="0,0,24,0">
                       <TextBlock Text="{l:Loc Settings.Booster.AllowRemoteControl}" />
                       <TextBlock Classes="muted" Text="{l:Loc Settings.Booster.AllowRemoteControlHint}" TextWrapping="Wrap" />
                     </StackPanel>
