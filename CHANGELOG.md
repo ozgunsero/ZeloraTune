@@ -2,6 +2,26 @@
 
 All notable changes to Zelora Tune are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [2.0.0.6] - 2026-12-24
+
+### Added
+
+- **Services page.** A new module lists every Windows service with its state, startup type and account, with search
+  and views for running, third-party and Zelora Tune–added services. Services can be started, stopped and restarted;
+  system and security services are never stopped and Microsoft services ask first.
+- **Add a program as a Windows service.** Register a real service executable directly, or run a normal program
+  through Zelora Tune's service host (installed copy only): the program runs hidden as Local System, is restarted
+  with a growing pause if it exits, stops with the service (job object) and logs its output to
+  `%ProgramData%\ZeloraTune\ServiceLogs`. Startup type, description, restart-on-failure and "start now" are set in the
+  form, and a program that standard users could replace is flagged before it is registered. Only services added with
+  Zelora Tune can be removed, and updates stop and restart hosted services; uninstalling removes them.
+
+### Changed
+
+- **Game mode** pauses more idle services (diagnostics, remote registry, scanners, wallet/SMS/sensor services, browser
+  and vendor updaters) and holds the stopped services Disabled for the session so triggers cannot start them again.
+  Their original startup types are journaled and restored when game mode ends, or on the next launch after a crash.
+
 ## [2.0.0.5] - 2026-12-22
 
 ### Added

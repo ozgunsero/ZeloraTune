@@ -1,0 +1,184 @@
+<!-- Copyright 2026 Sero Yazılım. SPDX-License-Identifier: Apache-2.0 -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:s="using:ZeloraTune.App.ViewModels.SystemServices"
+             xmlns:vm="using:ZeloraTune.App.ViewModels"
+             xmlns:l="using:ZeloraTune.App.Localization"
+             x:Class="ZeloraTune.App.Views.ServicesView"
+             x:DataType="s:ServicesViewModel">
+
+  <Grid Margin="28,8,28,20" RowDefinitions="Auto,*">
+    <StackPanel Spacing="12">
+      <StackPanel Spacing="4">
+        <StackPanel Orientation="Horizontal" Spacing="12">
+          <Image Classes="module-icon" Source="{StaticResource ModuleIcon.Services}" />
+          <TextBlock Classes="h1" Text="{l:Loc Nav.Services}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Classes="muted" Text="{l:Loc Module.Services.Description}" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="18,14">
+        <Grid ColumnDefinitions="*,Auto">
+          <StackPanel Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="{Binding SummaryText}" FontSize="17" FontWeight="SemiBold" />
+            <TextBlock Classes="muted" Text="{Binding StatusText}" TextWrapping="Wrap"
+                       IsVisible="{Binding StatusText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+          <Button Grid.Column="1" Classes="accent" Content="{l:Loc Services.Add}" Command="{Binding OpenAddCommand}" Padding="18,10" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <ProgressBar IsIndeterminate="True" Height="4" MinHeight="4" IsVisible="{Binding IsBusy}" />
+    </StackPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="14" Margin="0,12,0,0">
+      <!-- Service list -->
+      <Border Classes="card" Padding="6">
+        <DockPanel>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="8,6,8,8">
+            <TextBox Text="{Binding SearchText}" PlaceholderText="{l:Loc Services.Search}" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Views}" SelectedItem="{Binding SelectedView}" MinWidth="190" VerticalAlignment="Stretch">
+              <ComboBox.ItemTemplate>
+                <DataTemplate x:DataType="vm:Choice">
+                  <TextBlock Text="{Binding Label}" />
+                </DataTemplate>
+              </ComboBox.ItemTemplate>
+            </ComboBox>
+            <Button Grid.Column="2" Content="{l:Loc Storage.Refresh}" Command="{Binding RefreshCommand}" VerticalAlignment="Stretch" />
+          </Grid>
+
+          <ListBox ItemsSource="{Binding VisibleServices}" Background="Transparent" Grid.IsSharedSizeScope="True">
+            <ListBox.Styles>
+              <Style Selector="ListBoxItem">
+                <Setter Property="Padding" Value="10,7" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+              </Style>
+            </ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="s:ServiceItemViewModel">
+                <Grid ColumnSpacing="12">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="84" />
+                    <ColumnDefinition Width="124" />
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="Actions" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Spacing="2" VerticalAlignment="Center" ClipToBounds="True">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding DisplayName}" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding DisplayName}" />
+                      <Border Classes="badge safe" IsVisible="{Binding IsCreatedByApp}">
+                        <TextBlock Text="{l:Loc Services.Badge.Created}" />
+                      </Border>
+                      <Border Classes="badge neutral" IsVisible="{Binding IsProtected}">
+                        <TextBlock Text="{l:Loc Services.Badge.Protected}" />
+                      </Border>
+                      <Border Classes="badge" IsVisible="{Binding IsThirdParty}">
+                        <TextBlock Text="{l:Loc Services.Badge.ThirdParty}" />
+                      </Border>
+                    </StackPanel>
+                    <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Command}" />
+                  </StackPanel>
+                  <Border Grid.Column="1" Classes="badge" Classes.safe="{Binding IsRunning}" Classes.neutral="{Binding !IsRunning}" VerticalAlignment="Center" HorizontalAlignment="Stretch">
+                    <TextBlock Text="{Binding StateText}" HorizontalAlignment="Center" />
+                  </Border>
+                  <TextBlock Grid.Column="2" Classes="muted" Text="{Binding StartModeText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                  <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <Button Content="{l:Loc Services.Start}" Padding="10,3" FontSize="12" IsVisible="{Binding CanStart}"
+                            Command="{Binding $parent[ListBox].((s:ServicesViewModel)DataContext).StartCommand}" CommandParameter="{Binding}" />
+                    <Button Content="{l:Loc Services.Stop}" Padding="10,3" FontSize="12" IsVisible="{Binding CanStop}"
+                            Command="{Binding $parent[ListBox].((s:ServicesViewModel)DataContext).StopCommand}" CommandParameter="{Binding}" />
+                    <Button Content="{l:Loc Services.Restart}" Padding="10,3" FontSize="12" IsVisible="{Binding CanStop}"
+                            Command="{Binding $parent[ListBox].((s:ServicesViewModel)DataContext).RestartCommand}" CommandParameter="{Binding}" />
+                    <Button Content="{l:Loc Services.Delete}" Padding="10,3" FontSize="12" IsVisible="{Binding IsCreatedByApp}"
+                            Command="{Binding $parent[ListBox].((s:ServicesViewModel)DataContext).DeleteCommand}" CommandParameter="{Binding}" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+
+      <!-- New service -->
+      <Border Grid.Column="1" Classes="card" Width="380" IsVisible="{Binding IsAddOpen}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,10">
+            <TextBlock Classes="h2" Text="{l:Loc Services.Add}" />
+            <TextBlock Classes="muted" Text="{l:Loc Services.AddHint}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,10,0,0">
+            <TextBlock Classes="warning" Text="{Binding FormErrorText}" TextWrapping="Wrap"
+                       IsVisible="{Binding FormErrorText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+              <Button Content="{l:Loc Common.Cancel}" Command="{Binding CancelAddCommand}" />
+              <Button Classes="accent" Content="{l:Loc Services.Create}" Command="{Binding CreateCommand}" />
+            </StackPanel>
+          </StackPanel>
+          <ScrollViewer>
+            <StackPanel Spacing="10" Margin="0,0,10,0">
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.Program}" FontWeight="Medium" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBox Text="{Binding NewExecutable}" PlaceholderText="C:\Program Files\…\app.exe" />
+                  <Button Grid.Column="1" Content="{l:Loc Services.Browse}" Command="{Binding BrowseExecutableCommand}" VerticalAlignment="Stretch" />
+                </Grid>
+                <TextBlock Classes="warning" Text="{l:Loc Services.WritableWarning}" TextWrapping="Wrap" IsVisible="{Binding ShowWritableWarning}" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.Arguments}" FontWeight="Medium" />
+                <TextBox Text="{Binding NewArguments}" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.Name}" FontWeight="Medium" />
+                <TextBox Text="{Binding NewName}" />
+                <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Services.NameHint}" TextWrapping="Wrap" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.DisplayName}" FontWeight="Medium" />
+                <TextBox Text="{Binding NewDisplayName}" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.Description}" FontWeight="Medium" />
+                <TextBox Text="{Binding NewDescription}" />
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.StartType}" FontWeight="Medium" />
+                <ComboBox ItemsSource="{Binding StartModes}" SelectedItem="{Binding NewStartMode}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Choice">
+                      <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+              <StackPanel Spacing="6">
+                <CheckBox Content="{l:Loc Services.UseHost}" IsChecked="{Binding NewUseHost}" IsEnabled="{Binding CanHostApplications}" />
+                <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Services.UseHostHint}" TextWrapping="Wrap" IsVisible="{Binding CanHostApplications}" />
+                <TextBlock Classes="muted" FontSize="11.5" Text="{l:Loc Services.HostNeedsInstall}" TextWrapping="Wrap" IsVisible="{Binding !CanHostApplications}" />
+              </StackPanel>
+              <StackPanel Spacing="4" IsVisible="{Binding NewUseHost}">
+                <TextBlock Text="{l:Loc Services.WorkingDirectory}" FontWeight="Medium" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                  <TextBox Text="{Binding NewWorkingDirectory}" PlaceholderText="{l:Loc Services.WorkingDirectoryHint}" />
+                  <Button Grid.Column="1" Content="{l:Loc Services.Browse}" Command="{Binding BrowseFolderCommand}" VerticalAlignment="Stretch" />
+                </Grid>
+              </StackPanel>
+              <StackPanel Spacing="4">
+                <TextBlock Text="{l:Loc Services.AccountLabel}" FontWeight="Medium" />
+                <ComboBox ItemsSource="{Binding Accounts}" SelectedItem="{Binding NewAccount}" IsEnabled="{Binding CanChooseAccount}" HorizontalAlignment="Stretch">
+                  <ComboBox.ItemTemplate>
+                    <DataTemplate x:DataType="vm:Choice">
+                      <TextBlock Text="{Binding Label}" />
+                    </DataTemplate>
+                  </ComboBox.ItemTemplate>
+                </ComboBox>
+              </StackPanel>
+              <CheckBox Content="{l:Loc Services.RestartOnFailure}" IsChecked="{Binding NewRestartOnFailure}" />
+              <CheckBox Content="{l:Loc Services.StartNow}" IsChecked="{Binding NewStartNow}" />
+            </StackPanel>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

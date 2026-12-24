@@ -14,6 +14,7 @@ using ZeloraTune.App.ViewModels.Safety;
 using ZeloraTune.App.ViewModels.Settings;
 using ZeloraTune.App.ViewModels.Smart;
 using ZeloraTune.App.ViewModels.Storage;
+using ZeloraTune.App.ViewModels.SystemServices;
 using ZeloraTune.App.ViewModels.Uninstaller;
 using ZeloraTune.App.Views;
 
@@ -36,6 +37,7 @@ public sealed class ViewLocator : IDataTemplate
         DebloatViewModel => new DebloatView(),
         DiskDoctorViewModel => new DiskDoctorView(),
         UninstallerViewModel => new UninstallerView(),
+        ServicesViewModel => new ServicesView(),
         SafetyViewModel => new SafetyView(),
         _ => new TextBlock { Text = param?.GetType().Name },
     };

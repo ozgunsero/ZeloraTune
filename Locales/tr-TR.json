@@ -25,7 +25,8 @@
     "Smart": "Akıllı Ayıklama",
     "Registry": "Kayıt Defteri Temizleyici",
     "Debloat": "Sadeleştirme ve Gizlilik",
-    "DiskDoctor": "Disk Doktoru"
+    "DiskDoctor": "Disk Doktoru",
+    "Services": "Hizmetler"
   },
   "Common": {
     "Scan": "Tara",
@@ -359,7 +360,7 @@
     "InstalledOnly": "Bu özellik yalnızca kurulu sürümde kullanılabilir: uygulamayı yönetici yetkisiyle soru sormadan başlattığı için exe'nin korumalı bir klasörde (Program Files) olması gerekir.",
     "GameMode": {
       "Title": "Oyun modu",
-      "Description": "Tek tıkla açın: arka plandaki önemsiz uygulamalar (bulut eşitleme, mesajlaşma, telefon bağlantısı, uzaktan erişim, güncelleyiciler) kapatılır, dizin oluşturma, telemetri, yazdırma gibi gereksiz hizmetler durdurulur ve bellek boşaltılır. Discord, tarayıcılar ve oyun donanımı yazılımları açık kalır. Kapattığınızda hepsi yeniden açılır.",
+      "Description": "Tek tıkla açın: arka plandaki önemsiz uygulamalar (bulut eşitleme, mesajlaşma, telefon bağlantısı, uzaktan erişim, güncelleyiciler) kapatılır, dizin oluşturma, telemetri, yazdırma gibi gereksiz hizmetler durdurulur ve bellek boşaltılır. Discord, tarayıcılar ve oyun donanımı yazılımları açık kalır. Kapattığınızda hepsi yeniden açılır. Durdurulan hizmetler oturum boyunca devre dışı tutulur, böylece kendiliğinden yeniden açılmaz; oyun modu kapanınca eski başlangıç türlerine döner.",
       "Off": "Kapalı",
       "Starting": "Oyun modu açılıyor…",
       "Stopping": "Uygulamalar ve hizmetler yeniden açılıyor…",
@@ -628,6 +629,9 @@
     },
     "DiskDoctor": {
       "Description": "Disklerinizin S.M.A.R.T. ve NVMe sağlık bilgisini okuyun, önbelleği atlayan salt okunur yüzey taramasıyla yavaş ve kötü sektörleri canlı sektör haritasında görün, hasarlı dosyalardaki okunabilir veriyi kurtarın ve sabit disklerde kötü sektörleri onarın."
+    },
+    "Services": {
+      "Description": "Windows hizmetlerini görüntüleyin, başlatın ve durdurun; bir programı Windows hizmeti olarak ekleyin ve eklediklerinizi kaldırın."
     }
   },
   "About": {
@@ -1926,6 +1930,93 @@
     "Item": {
       "Scanning": "taranıyor %{0:N0}",
       "Scanned": "tarandı"
+    }
+  },
+  "Services": {
+    "Summary": "{0:N0} hizmet · {1:N0} çalışıyor · {2:N0} Zelora Tune ile eklendi",
+    "Search": "Hizmet ara (ad, açıklama, komut)",
+    "View": {
+      "All": "Tüm hizmetler",
+      "Running": "Çalışanlar",
+      "ThirdParty": "Üçüncü taraf",
+      "CreatedByApp": "Zelora Tune ile eklenenler"
+    },
+    "State": {
+      "Running": "Çalışıyor",
+      "Stopped": "Durduruldu",
+      "Starting": "Başlatılıyor",
+      "Stopping": "Durduruluyor",
+      "Paused": "Duraklatıldı",
+      "Unknown": "Bilinmiyor"
+    },
+    "StartMode": {
+      "Automatic": "Otomatik",
+      "AutomaticDelayed": "Otomatik (gecikmeli)",
+      "Manual": "El ile",
+      "Disabled": "Devre dışı"
+    },
+    "Account": {
+      "LocalSystem": "Yerel Sistem",
+      "LocalService": "Yerel Hizmet",
+      "NetworkService": "Ağ Hizmeti"
+    },
+    "Badge": {
+      "Created": "Eklendi",
+      "Protected": "Korunan",
+      "ThirdParty": "Üçüncü taraf"
+    },
+    "Start": "Başlat",
+    "Stop": "Durdur",
+    "Restart": "Yeniden başlat",
+    "Delete": "Kaldır",
+    "Add": "Hizmet ekle",
+    "AddHint": "Bir programı Windows başlarken, oturum açılmadan çalışan bir hizmet olarak kaydedin.",
+    "Create": "Hizmeti oluştur",
+    "Browse": "Gözat…",
+    "Program": "Program",
+    "Programs": "Programlar",
+    "PickProgram": "Hizmet olarak çalışacak programı seçin",
+    "Arguments": "Komut satırı bağımsız değişkenleri",
+    "Name": "Hizmet adı",
+    "NameHint": "Harf, rakam, nokta, alt çizgi ve tire; en fazla 80 karakter.",
+    "DisplayName": "Görünen ad",
+    "Description": "Açıklama (isteğe bağlı)",
+    "StartType": "Başlangıç türü",
+    "AccountLabel": "Çalıştıran hesap",
+    "UseHost": "Normal bir program olarak çalıştır (Zelora Tune hizmet sarmalayıcısı)",
+    "UseHostHint": "Gerçek bir hizmet olmayan programlar için: program gizli çalışır, kapanırsa yeniden başlatılır ve hizmetle birlikte durdurulur. Çıktısı ProgramData\\ZeloraTune\\ServiceLogs klasörüne yazılır. Yerel Sistem hesabıyla çalışır.",
+    "HostNeedsInstall": "Normal programları hizmet olarak çalıştırmak için Zelora Tune'un kurulu olması gerekir (taşınabilir sürümde yalnızca gerçek hizmet programları eklenebilir).",
+    "WorkingDirectory": "Çalışma klasörü",
+    "WorkingDirectoryHint": "Boş bırakılırsa programın klasörü",
+    "RestartOnFailure": "Hata olursa yeniden başlat",
+    "StartNow": "Oluşturunca hemen başlat",
+    "WritableWarning": "Bu programı veya klasörünü yönetici olmayan kullanıcılar değiştirebilir. Hizmet onu yüksek yetkiyle çalıştıracağı için güvenli bir klasöre (ör. Program Files) taşımanız önerilir.",
+    "HostedProgram": "Zelora Tune üzerinden: {0}",
+    "ConfirmStopMicrosoft": "\"{0}\" bir Windows bileşeni. Durdurmak bazı özelliklerin yeniden başlatılana kadar çalışmamasına yol açabilir. Devam edilsin mi?",
+    "ConfirmDelete": "\"{0}\" ({1}) hizmeti durdurulup kalıcı olarak silinsin mi? Programın kendisi silinmez.",
+    "ConfirmWritable": "\"{0}\" yönetici olmayan kullanıcıların değiştirebileceği bir konumda. Yine de hizmet olarak eklensin mi?",
+    "Started": "\"{0}\" başlatıldı.",
+    "Stopped": "\"{0}\" durduruldu.",
+    "Restarted": "\"{0}\" yeniden başlatıldı.",
+    "Deleted": "\"{0}\" kaldırıldı.",
+    "Created": "\"{0}\" hizmeti oluşturuldu.",
+    "CreatedNotStarted": "Hizmet oluşturuldu ancak başlatılamadı: {0}",
+    "Error": {
+      "Name": "Geçerli bir hizmet adı girin: harf, rakam, nokta, alt çizgi ve tire (en fazla 80 karakter).",
+      "Exists": "Bu adla bir hizmet zaten var.",
+      "DisplayName": "Görünen ad girin (en fazla 256 karakter).",
+      "Program": "Var olan bir .exe dosyasının tam yolunu seçin.",
+      "OwnProgram": "Zelora Tune'un kendisi hizmet olarak eklenemez.",
+      "Arguments": "Bağımsız değişkenler satır sonu içeremez.",
+      "HostNeedsInstall": "Normal programları hizmet olarak çalıştırmak için Zelora Tune'un kurulu olması gerekir.",
+      "HostAccount": "Sarmalayıcıyla çalışan programlar Yerel Sistem hesabıyla çalışır.",
+      "Folder": "Çalışma klasörü bulunamadı.",
+      "NotOurs": "Yalnızca Zelora Tune ile eklenen hizmetler buradan kaldırılabilir.",
+      "Timeout": "Hizmet zamanında yanıt vermedi.",
+      "MarkedForDelete": "Hizmet silinmek üzere işaretlendi; yeniden başlatmadan sonra tamamen kaldırılacak.",
+      "AccessDenied": "\"{0}\" için yetki yok.",
+      "NotFound": "\"{0}\" bulunamadı.",
+      "Failed": "\"{0}\" için işlem başarısız oldu."
     }
   }
 }

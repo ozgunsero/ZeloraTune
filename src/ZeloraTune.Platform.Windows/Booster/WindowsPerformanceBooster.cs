@@ -109,6 +109,13 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
             "WSearch", "SysMain", "DiagTrack", "dmwappushservice", "diagsvc", "MapsBroker", "WerSvc", "wercplsupport", "PcaSvc",
             "TrkWks", "WMPNetworkSvc", "Spooler", "Fax", "PhoneSvc", "SEMgrSvc", "RetailDemo", "lfsvc", "wisvc",
             "edgeupdate", "gupdate", "gupdatem",
+            // Idle while gaming: diagnostics, remote registry, scanners, legacy and phone/wallet/sensor services,
+            // browser and vendor updaters. Xbox, network discovery, Office Click-to-Run, Windows Update and
+            // input services are left alone.
+            "DPS", "WdiServiceHost", "WdiSystemHost", "RemoteRegistry", "WiaRpc", "AJRouter", "lltdsvc", "Wecsvc", "pla",
+            "diagnosticshub.standardcollector.service", "NetTcpPortSharing", "WalletService", "SmsRouter", "AxInstSV",
+            "SensorDataService", "SensrSvc", "edgeupdatem", "MicrosoftEdgeElevationService", "AdobeARMservice",
+            "MozillaMaintenance", "brave", "bravem",
         ],
         BoostProfile.Work => ["DiagTrack", "dmwappushservice", "MapsBroker", "WerSvc", "WMPNetworkSvc", "Fax", "RetailDemo", "lfsvc", "wisvc"],
         _ => [],
@@ -128,7 +135,7 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
                 : [];
             var (released, trimmed, trimFailures) = TrimWorkingSets(options, cancellationToken);
             failures.AddRange(trimFailures);
-            var stopped = options.Profile == BoostProfile.Quick ? [] : StopServices(options.ServicesToSuspend, failures, cancellationToken);
+            var stopped = options.Profile == BoostProfile.Quick ? [] : StopServices(options.ServicesToSuspend, failures, holdDisabled: options.Profile == BoostProfile.Game, cancellationToken);
             LogBoost(options.Profile, trimmed, released, stopped.Count);
             var result = new BoostResult(released, trimmed, stopped, failures) { ClosedApps = closed.Select(a => a.Name).ToArray() };
             return new BoostSession(this, result, stopped, closed);
@@ -197,7 +204,15 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
         return (released, trimmed, failures);
     }
 
-    private List<string> StopServices(IReadOnlyList<string> names, List<ItemResult> failures, CancellationToken cancellationToken)
+    /// <summary>Stops the running, installed services of <paramref name="names"/> that may be stopped.</summary>
+    /// <param name="names">Services to stop.</param>
+    /// <param name="failures">Receives the services that were refused or failed.</param>
+    /// <param name="holdDisabled">
+    /// Game mode: the stopped services are also set to Disabled for the session, so that triggers and other services
+    /// cannot start them again mid-game. Their start types are journaled first and restored before they are started.
+    /// </param>
+    /// <param name="cancellationToken">Stops issuing further stop requests.</param>
+    private List<string> StopServices(IReadOnlyList<string> names, List<ItemResult> failures, bool holdDisabled, CancellationToken cancellationToken)
     {
         // All stop requests go out first, then we wait for them together: services stop in parallel.
         var stopping = new List<(string Name, ServiceController Service)>();
@@ -231,6 +246,8 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
 
                 // Journal first: if we crash after stopping, the next launch restarts it.
                 AppendJournal(name);
+                if (holdDisabled)
+                    HoldDisabled(name, service);
                 service.Stop();
                 stopping.Add((name, service));
             }
@@ -309,9 +326,39 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
         return names;
     }
 
+    /// <summary>Journals the start type, then sets the service to Disabled (best effort: it is stopped either way).</summary>
+    private void HoldDisabled(string name, ServiceController service)
+    {
+        try
+        {
+            var original = (uint)service.StartType;
+            if (original == NativeMethods.ServiceDisabled)
+                return;
+            UpdateJournal(j => j.StartTypes.TryAdd(name, original));
+            if (!NativeMethods.SetStartType(name, NativeMethods.ServiceDisabled))
+                UpdateJournal(j => j.StartTypes.Remove(name));
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception or IOException)
+        {
+            LogRestartFailed(name, ex);
+        }
+    }
+
+    /// <summary>Gives the services held Disabled by game mode their journaled start types back.</summary>
+    private void RestoreStartTypes(IReadOnlyList<string> names)
+    {
+        var journal = ReadJournal();
+        foreach (var name in names)
+        {
+            if (journal.StartTypes.TryGetValue(name, out var original) && !NativeMethods.SetStartType(name, original))
+                LogRestartFailed(name, new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError()));
+        }
+    }
+
     /// <summary>Starts the services again (all requests first, then one shared wait); returns those that run.</summary>
     private List<string> StartAll(IReadOnlyList<string> names)
     {
+        RestoreStartTypes(names);
         var starting = new List<(string Name, ServiceController Service)>();
         foreach (var name in names)
         {
@@ -505,6 +552,9 @@ public sealed partial class WindowsPerformanceBooster : IPlatformPerformanceBoos
 internal sealed class BoostJournal
 {
     public List<string> Services { get; set; } = [];
+
+    /// <summary>Original start types of the services game mode holds Disabled (SERVICE_AUTO_START = 2, …).</summary>
+    public Dictionary<string, uint> StartTypes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public List<ClosedApp> Apps { get; set; } = [];
 }

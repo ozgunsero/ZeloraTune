@@ -25,7 +25,8 @@
     "Smart": "Smart Cleanup",
     "Registry": "Registry Cleaner",
     "Debloat": "Debloater & Privacy",
-    "DiskDoctor": "Disk Doctor"
+    "DiskDoctor": "Disk Doctor",
+    "Services": "Services"
   },
   "Common": {
     "Scan": "Scan",
@@ -359,7 +360,7 @@
     "InstalledOnly": "Only available in the installed version: it starts the app with administrator rights without asking, so the exe must be in a protected folder (Program Files).",
     "GameMode": {
       "Title": "Game mode",
-      "Description": "Turn it on with one click: unimportant background apps (cloud sync, messengers, phone link, remote access, updaters) are closed, non-essential services such as indexing, telemetry and printing are stopped and memory is freed. Discord, browsers and gaming-gear software stay open. Turn it off and everything starts again.",
+      "Description": "Turn it on with one click: unimportant background apps (cloud sync, messengers, phone link, remote access, updaters) are closed, non-essential services such as indexing, telemetry and printing are stopped and memory is freed. Discord, browsers and gaming-gear software stay open. Turn it off and everything starts again. Stopped services are kept disabled for the session so they do not start again on their own; their startup types are restored when game mode ends.",
       "Off": "Off",
       "Starting": "Turning game mode on…",
       "Stopping": "Starting apps and services again…",
@@ -628,6 +629,9 @@
     },
     "DiskDoctor": {
       "Description": "Read your drives' S.M.A.R.T. and NVMe health, see slow and bad sectors on a live sector map with a read-only surface scan that bypasses the cache, salvage the readable data of damaged files and repair bad sectors on hard disks."
+    },
+    "Services": {
+      "Description": "View, start and stop Windows services; add a program as a Windows service and remove the ones you added."
     }
   },
   "About": {
@@ -1926,6 +1930,93 @@
     "Item": {
       "Scanning": "scanning {0:N0}%",
       "Scanned": "scanned"
+    }
+  },
+  "Services": {
+    "Summary": "{0:N0} services · {1:N0} running · {2:N0} added with Zelora Tune",
+    "Search": "Search services (name, description, command)",
+    "View": {
+      "All": "All services",
+      "Running": "Running",
+      "ThirdParty": "Third-party",
+      "CreatedByApp": "Added with Zelora Tune"
+    },
+    "State": {
+      "Running": "Running",
+      "Stopped": "Stopped",
+      "Starting": "Starting",
+      "Stopping": "Stopping",
+      "Paused": "Paused",
+      "Unknown": "Unknown"
+    },
+    "StartMode": {
+      "Automatic": "Automatic",
+      "AutomaticDelayed": "Automatic (delayed)",
+      "Manual": "Manual",
+      "Disabled": "Disabled"
+    },
+    "Account": {
+      "LocalSystem": "Local System",
+      "LocalService": "Local Service",
+      "NetworkService": "Network Service"
+    },
+    "Badge": {
+      "Created": "Added",
+      "Protected": "Protected",
+      "ThirdParty": "Third-party"
+    },
+    "Start": "Start",
+    "Stop": "Stop",
+    "Restart": "Restart",
+    "Delete": "Remove",
+    "Add": "Add service",
+    "AddHint": "Register a program as a service that runs when Windows starts, before anyone signs in.",
+    "Create": "Create service",
+    "Browse": "Browse…",
+    "Program": "Program",
+    "Programs": "Programs",
+    "PickProgram": "Choose the program to run as a service",
+    "Arguments": "Command-line arguments",
+    "Name": "Service name",
+    "NameHint": "Letters, digits, dot, underscore and hyphen; up to 80 characters.",
+    "DisplayName": "Display name",
+    "Description": "Description (optional)",
+    "StartType": "Startup type",
+    "AccountLabel": "Run as",
+    "UseHost": "Run as a normal program (Zelora Tune service host)",
+    "UseHostHint": "For programs that are not real services: the program runs hidden, is restarted if it exits and stops with the service. Its output goes to ProgramData\\ZeloraTune\\ServiceLogs. Runs as Local System.",
+    "HostNeedsInstall": "Running normal programs as services needs the installed Zelora Tune (the portable copy can add real service programs only).",
+    "WorkingDirectory": "Working folder",
+    "WorkingDirectoryHint": "Empty = the program's folder",
+    "RestartOnFailure": "Restart on failure",
+    "StartNow": "Start right after creating",
+    "WritableWarning": "Users without admin rights can change this program or its folder. The service would run it with high privileges, so moving it to a safe folder (e.g. Program Files) is recommended.",
+    "HostedProgram": "Through Zelora Tune: {0}",
+    "ConfirmStopMicrosoft": "\"{0}\" is a Windows component. Stopping it may break some features until it starts again. Continue?",
+    "ConfirmDelete": "Stop and permanently delete the service \"{0}\" ({1})? The program itself is not deleted.",
+    "ConfirmWritable": "\"{0}\" is in a location that users without admin rights can change. Add it as a service anyway?",
+    "Started": "\"{0}\" started.",
+    "Stopped": "\"{0}\" stopped.",
+    "Restarted": "\"{0}\" restarted.",
+    "Deleted": "\"{0}\" removed.",
+    "Created": "Service \"{0}\" created.",
+    "CreatedNotStarted": "The service was created but could not be started: {0}",
+    "Error": {
+      "Name": "Enter a valid service name: letters, digits, dot, underscore and hyphen (up to 80 characters).",
+      "Exists": "A service with this name already exists.",
+      "DisplayName": "Enter a display name (up to 256 characters).",
+      "Program": "Choose the full path of an existing .exe file.",
+      "OwnProgram": "Zelora Tune itself cannot be added as a service.",
+      "Arguments": "Arguments cannot contain line breaks.",
+      "HostNeedsInstall": "Running normal programs as services needs the installed Zelora Tune.",
+      "HostAccount": "Programs run through the host use the Local System account.",
+      "Folder": "The working folder was not found.",
+      "NotOurs": "Only services added with Zelora Tune can be removed here.",
+      "Timeout": "The service did not respond in time.",
+      "MarkedForDelete": "The service is marked for deletion; it will be removed completely after a restart.",
+      "AccessDenied": "Access denied for \"{0}\".",
+      "NotFound": "\"{0}\" was not found.",
+      "Failed": "The operation failed for \"{0}\"."
     }
   }
 }

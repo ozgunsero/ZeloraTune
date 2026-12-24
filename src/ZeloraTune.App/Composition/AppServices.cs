@@ -18,6 +18,7 @@ using ZeloraTune.App.ViewModels.Settings;
 using ZeloraTune.App.ViewModels.Setup;
 using ZeloraTune.App.ViewModels.Smart;
 using ZeloraTune.App.ViewModels.Storage;
+using ZeloraTune.App.ViewModels.SystemServices;
 using ZeloraTune.App.ViewModels.Uninstaller;
 using ZeloraTune.Core.Threading;
 using ZeloraTune.Infrastructure.DependencyInjection;
@@ -81,6 +82,7 @@ internal static class AppServices
         services.TryAddSingleton<DebloatViewModel>();
         services.TryAddSingleton<DiskDoctorViewModel>();
         services.TryAddSingleton<UninstallerViewModel>();
+        services.TryAddSingleton<ServicesViewModel>();
         services.TryAddSingleton<SafetyViewModel>();
         services.TryAddSingleton<RestartBannerViewModel>();
         services.TryAddSingleton<MainWindowViewModel>();

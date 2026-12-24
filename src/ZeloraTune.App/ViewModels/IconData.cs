@@ -20,6 +20,8 @@ public static class IconData
     public const string Performance = "M12,16 A3,3 0 0,1 9,13 C9,11.88 9.61,10.9 10.5,10.39 L20.21,4.77 L14.68,14.35 C14.18,15.33 13.17,16 12,16 M12,3 C13.81,3 15.5,3.5 16.97,4.32 L14.87,5.53 C14,5.19 13,5 12,5 A8,8 0 0,0 4,13 C4,15.21 4.89,17.21 6.34,18.65 L4.93,20.07 C3.12,18.26 2,15.76 2,13 A10,10 0 0,1 12,3 M22,13 C22,15.76 20.88,18.26 19.07,20.07 L17.66,18.65 C19.11,17.21 20,15.21 20,13 C20,12 19.81,11 19.47,10.13 L20.68,8.03 C21.5,9.5 22,11.18 22,13 Z";
     /// <remarks>Filled icon (render with the <c>filled</c> class).</remarks>
     public const string Uninstaller = "M9,3 V4 H4 V6 H5 V19 A2,2 0 0,0 7,21 H17 A2,2 0 0,0 19,19 V6 H20 V4 H15 V3 H9 M7,6 H17 V19 H7 V6 M9,8 V17 H11 V8 H9 M13,8 V17 H15 V8 H13 Z";
+    /// <summary>Stacked service blocks with a status dot: Windows services.</summary>
+    public const string Services = "M4,4 H20 V10 H4 Z M4,14 H20 V20 H4 Z M7,7 H7.01 M7,17 H7.01 M11,7 H16 M11,17 H16";
     /// <summary>Sparkles: on-device "smart" suggestions.</summary>
     public const string Smart = "M10,3.5 L11.7,8.8 L17,10.5 L11.7,12.2 L10,17.5 L8.3,12.2 L3,10.5 L8.3,8.8 Z M18,3 V7 M16,5 H20 M17.5,16 V21 M15,18.5 H20";
     /// <summary>Registry: a tree of keys.</summary>

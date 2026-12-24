@@ -25,7 +25,8 @@
     "Smart": "Pulizia intelligente",
     "Registry": "Pulizia del registro",
     "Debloat": "Alleggerimento e privacy",
-    "DiskDoctor": "Disk Doctor"
+    "DiskDoctor": "Disk Doctor",
+    "Services": "Servizi"
   },
   "Common": {
     "Scan": "Analizza",
@@ -359,7 +360,7 @@
     "InstalledOnly": "Disponibile solo nella versione installata: avvia l'app con diritti di amministratore senza chiedere conferma, quindi l'exe deve trovarsi in una cartella protetta (Programmi).",
     "GameMode": {
       "Title": "Modalità Gioco",
-      "Description": "Attivala con un clic: le app in background non importanti (sincronizzazione cloud, messaggistica, Collegamento al telefono, accesso remoto, programmi di aggiornamento) vengono chiuse, i servizi non essenziali come indicizzazione, telemetria e stampa vengono arrestati e la memoria viene liberata. Discord, i browser e il software delle periferiche da gioco restano aperti. Disattivala e tutto riparte.",
+      "Description": "Attivala con un clic: le app in background non importanti (sincronizzazione cloud, messaggistica, Collegamento al telefono, accesso remoto, programmi di aggiornamento) vengono chiuse, i servizi non essenziali come indicizzazione, telemetria e stampa vengono arrestati e la memoria viene liberata. Discord, i browser e il software delle periferiche da gioco restano aperti. Disattivala e tutto riparte. I servizi arrestati restano disabilitati per la sessione, così non ripartono da soli; il tipo di avvio viene ripristinato alla fine della modalità gioco.",
       "Off": "Disattivata",
       "Starting": "Attivazione della modalità Gioco…",
       "Stopping": "Riavvio di app e servizi…",
@@ -628,6 +629,9 @@
     },
     "DiskDoctor": {
       "Description": "Leggi lo stato S.M.A.R.T. e NVMe delle unità, vedi settori lenti e difettosi su una mappa in tempo reale con una scansione della superficie in sola lettura che salta la cache, recupera i dati leggibili dei file danneggiati e ripara i settori difettosi dei dischi rigidi."
+    },
+    "Services": {
+      "Description": "Visualizza, avvia e arresta i servizi di Windows; aggiungi un programma come servizio di Windows e rimuovi quelli aggiunti."
     }
   },
   "About": {
@@ -1926,6 +1930,93 @@
     "Item": {
       "Scanning": "scansione {0:N0}%",
       "Scanned": "scansionato"
+    }
+  },
+  "Services": {
+    "Summary": "{0:N0} servizi · {1:N0} in esecuzione · {2:N0} aggiunti con Zelora Tune",
+    "Search": "Cerca servizi (nome, descrizione, comando)",
+    "View": {
+      "All": "Tutti i servizi",
+      "Running": "In esecuzione",
+      "ThirdParty": "Di terze parti",
+      "CreatedByApp": "Aggiunti con Zelora Tune"
+    },
+    "State": {
+      "Running": "In esecuzione",
+      "Stopped": "Arrestato",
+      "Starting": "Avvio",
+      "Stopping": "Arresto",
+      "Paused": "In pausa",
+      "Unknown": "Sconosciuto"
+    },
+    "StartMode": {
+      "Automatic": "Automatico",
+      "AutomaticDelayed": "Automatico (ritardato)",
+      "Manual": "Manuale",
+      "Disabled": "Disabilitato"
+    },
+    "Account": {
+      "LocalSystem": "Sistema locale",
+      "LocalService": "Servizio locale",
+      "NetworkService": "Servizio di rete"
+    },
+    "Badge": {
+      "Created": "Aggiunto",
+      "Protected": "Protetto",
+      "ThirdParty": "Terze parti"
+    },
+    "Start": "Avvia",
+    "Stop": "Arresta",
+    "Restart": "Riavvia",
+    "Delete": "Rimuovi",
+    "Add": "Aggiungi servizio",
+    "AddHint": "Registra un programma come servizio che parte all'avvio di Windows, prima di qualsiasi accesso.",
+    "Create": "Crea servizio",
+    "Browse": "Sfoglia…",
+    "Program": "Programma",
+    "Programs": "Programmi",
+    "PickProgram": "Scegli il programma da eseguire come servizio",
+    "Arguments": "Argomenti della riga di comando",
+    "Name": "Nome del servizio",
+    "NameHint": "Lettere, cifre, punto, trattino basso e trattino; fino a 80 caratteri.",
+    "DisplayName": "Nome visualizzato",
+    "Description": "Descrizione (facoltativa)",
+    "StartType": "Tipo di avvio",
+    "AccountLabel": "Esegui come",
+    "UseHost": "Esegui come programma normale (host di servizio Zelora Tune)",
+    "UseHostHint": "Per i programmi che non sono veri servizi: il programma gira nascosto, viene riavviato se si chiude e si arresta con il servizio. L'output va in ProgramData\\ZeloraTune\\ServiceLogs. Viene eseguito come Sistema locale.",
+    "HostNeedsInstall": "Per eseguire programmi normali come servizi serve Zelora Tune installato (la versione portatile può aggiungere solo veri programmi di servizio).",
+    "WorkingDirectory": "Cartella di lavoro",
+    "WorkingDirectoryHint": "Vuota = cartella del programma",
+    "RestartOnFailure": "Riavvia in caso di errore",
+    "StartNow": "Avvia subito dopo la creazione",
+    "WritableWarning": "Gli utenti senza diritti di amministratore possono modificare questo programma o la sua cartella. Il servizio lo eseguirebbe con privilegi elevati: è consigliabile spostarlo in una cartella sicura (es. Programmi).",
+    "HostedProgram": "Tramite Zelora Tune: {0}",
+    "ConfirmStopMicrosoft": "\"{0}\" è un componente di Windows. Arrestarlo può bloccare alcune funzioni finché non riparte. Continuare?",
+    "ConfirmDelete": "Arrestare ed eliminare definitivamente il servizio \"{0}\" ({1})? Il programma non viene eliminato.",
+    "ConfirmWritable": "\"{0}\" si trova in una posizione modificabile da utenti senza diritti di amministratore. Aggiungerlo comunque come servizio?",
+    "Started": "\"{0}\" avviato.",
+    "Stopped": "\"{0}\" arrestato.",
+    "Restarted": "\"{0}\" riavviato.",
+    "Deleted": "\"{0}\" rimosso.",
+    "Created": "Servizio \"{0}\" creato.",
+    "CreatedNotStarted": "Il servizio è stato creato ma non è stato possibile avviarlo: {0}",
+    "Error": {
+      "Name": "Inserisci un nome di servizio valido: lettere, cifre, punto, trattino basso e trattino (fino a 80 caratteri).",
+      "Exists": "Esiste già un servizio con questo nome.",
+      "DisplayName": "Inserisci un nome visualizzato (fino a 256 caratteri).",
+      "Program": "Scegli il percorso completo di un file .exe esistente.",
+      "OwnProgram": "Zelora Tune non può essere aggiunto come servizio.",
+      "Arguments": "Gli argomenti non possono contenere interruzioni di riga.",
+      "HostNeedsInstall": "Per eseguire programmi normali come servizi serve Zelora Tune installato.",
+      "HostAccount": "I programmi eseguiti tramite l'host usano l'account Sistema locale.",
+      "Folder": "Cartella di lavoro non trovata.",
+      "NotOurs": "Qui si possono rimuovere solo i servizi aggiunti con Zelora Tune.",
+      "Timeout": "Il servizio non ha risposto in tempo.",
+      "MarkedForDelete": "Il servizio è contrassegnato per l'eliminazione; verrà rimosso completamente dopo un riavvio.",
+      "AccessDenied": "Accesso negato per \"{0}\".",
+      "NotFound": "\"{0}\" non trovato.",
+      "Failed": "Operazione non riuscita per \"{0}\"."
     }
   }
 }

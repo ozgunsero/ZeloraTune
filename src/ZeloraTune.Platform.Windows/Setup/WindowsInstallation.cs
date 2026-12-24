@@ -148,6 +148,11 @@ public sealed partial class WindowsInstallation(
         if (string.Equals(ExecutablePath, target, StringComparison.OrdinalIgnoreCase))
             return target;
         // Running copies (window, tray, other sessions, a scheduled cleanup) are asked to exit, then ended.
+        // Services that run programs through the installed executable's host are stopped for the update and
+        // started again with the new executable.
+        var hostedServices = Services.HostedServices.StopAll(target);
+        try
+        {
         if (!RunningCopies.Close(target))
             throw new InvalidOperationException("The installed copy is running.");
 
@@ -201,6 +206,11 @@ public sealed partial class WindowsInstallation(
 
         LogInstalled(Version, directory);
         return target;
+        }
+        finally
+        {
+            Services.HostedServices.StartAll(hostedServices);
+        }
     }, cancellationToken);
 
     public async Task UninstallAsync(bool removeUserData, CancellationToken cancellationToken = default)
@@ -211,6 +221,8 @@ public sealed partial class WindowsInstallation(
 
         foreach (var shortcut in (string[])[StartMenuShortcut, DesktopShortcut, .. LegacyShortcuts])
             TryDelete(() => File.Delete(shortcut));
+        // Hosted services run the executable that is about to be removed.
+        TryDelete(() => Services.HostedServices.DeleteAll(InstalledExecutable));
         var installDirectory = InstallDirectory; // read before the registration is deleted
         TryDelete(() => Registry.LocalMachine.DeleteSubKeyTree(UninstallKey, throwOnMissingSubKey: false));
 

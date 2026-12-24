@@ -59,6 +59,7 @@ public static class WindowsPlatformServiceCollectionExtensions
         services.TryAddSingleton<IPlatformRegistryCleaner, WindowsRegistryCleaner>();
         services.TryAddSingleton<IPlatformRegistryBrowser, WindowsRegistryBrowser>();
         services.TryAddSingleton<IDebloatService, WindowsDebloatService>();
+        services.TryAddSingleton<IPlatformServiceManager, Services.WindowsServiceManager>();
         services.TryAddSingleton<IPlatformRestart, WindowsRestart>();
         services.TryAddSingleton<IDiskDoctorService, WindowsDiskDoctorService>();
         return services;

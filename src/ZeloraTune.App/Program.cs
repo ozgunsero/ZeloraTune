@@ -17,6 +17,7 @@ using ZeloraTune.Infrastructure.Junk;
 using ZeloraTune.Infrastructure.Localization;
 using ZeloraTune.Platform.Windows.Common;
 using ZeloraTune.Platform.Windows.Safety;
+using ZeloraTune.Platform.Windows.Services;
 using ZeloraTune.Platform.Windows.Setup;
 
 namespace ZeloraTune.App;
@@ -56,6 +57,11 @@ internal static partial class Program
             ShowStartupMessage("Startup.ErrorTitle", "Startup.UntrustedDataFolder", error: true, SecureStartup.ProtectedRoot);
             return 1;
         }
+
+        // A program registered as a Windows service runs through this host (no window, no relaunch: the service's
+        // environment already points the runtime at the protected folder).
+        if (Value(args, ApplicationServiceHost.ArgumentPrefix) is { } hostedService)
+            return ApplicationServiceHost.Run(hostedService);
 
         var scheduled = Has(args, ScheduledCleanArgument);
         var lowDisk = Has(args, LowDiskCheckArgument);

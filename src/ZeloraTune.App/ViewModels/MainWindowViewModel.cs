@@ -15,6 +15,7 @@ using ZeloraTune.App.ViewModels.Safety;
 using ZeloraTune.App.ViewModels.Settings;
 using ZeloraTune.App.ViewModels.Smart;
 using ZeloraTune.App.ViewModels.Storage;
+using ZeloraTune.App.ViewModels.SystemServices;
 using ZeloraTune.App.ViewModels.Uninstaller;
 using ZeloraTune.Core.Localization;
 using ZeloraTune.Core.Platform;
@@ -57,6 +58,7 @@ public sealed partial class MainWindowViewModel : LocalizedViewModelBase
             Page<PerformanceViewModel>("Performance", IconData.Performance),
             .. HasDebloat(services) ? [Page<DebloatViewModel>("Debloat", IconData.Debloater)] : Array.Empty<NavItemViewModel>(),
             Page<UninstallerViewModel>("Uninstaller", IconData.Uninstaller),
+            .. HasServices(services) ? [Page<ServicesViewModel>("Services", IconData.Services)] : Array.Empty<NavItemViewModel>(),
             Page<SafetyViewModel>("Safety", IconData.Safety),
         ];
         FooterItems =
@@ -85,6 +87,10 @@ public sealed partial class MainWindowViewModel : LocalizedViewModelBase
     /// <summary>The debloat page exists only where the platform implements it (Windows).</summary>
     private static bool HasDebloat(IServiceProvider services) =>
         services.GetService<IDebloatService>() is { IsSupported: true };
+
+    /// <summary>The services page exists only where the platform has Windows services.</summary>
+    private static bool HasServices(IServiceProvider services) =>
+        services.GetService<IPlatformServiceManager>() is { IsSupported: true };
 
     /// <summary>The "restart needed" banner shown above every page.</summary>
     public RestartBannerViewModel Restart { get; }

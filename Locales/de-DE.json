@@ -25,7 +25,8 @@
     "Smart": "Intelligente Bereinigung",
     "Registry": "Registry-Bereinigung",
     "Debloat": "Debloat & Datenschutz",
-    "DiskDoctor": "Disk Doctor"
+    "DiskDoctor": "Disk Doctor",
+    "Services": "Dienste"
   },
   "Common": {
     "Scan": "Scannen",
@@ -359,7 +360,7 @@
     "InstalledOnly": "Nur in der installierten Version verfügbar: Die App wird dabei ohne Nachfrage mit Administratorrechten gestartet, daher muss die EXE in einem geschützten Ordner („Programme“) liegen.",
     "GameMode": {
       "Title": "Spielmodus",
-      "Description": "Mit einem Klick einschalten: unwichtige Hintergrund-Apps (Cloud-Synchronisierung, Messenger, Smartphone-Link, Fernzugriff, Updater) werden geschlossen, nicht benötigte Dienste wie Indizierung, Telemetrie und Drucken angehalten und Arbeitsspeicher freigegeben. Discord, Browser und Gaming-Peripherie-Software bleiben offen. Beim Ausschalten startet alles wieder.",
+      "Description": "Mit einem Klick einschalten: unwichtige Hintergrund-Apps (Cloud-Synchronisierung, Messenger, Smartphone-Link, Fernzugriff, Updater) werden geschlossen, nicht benötigte Dienste wie Indizierung, Telemetrie und Drucken angehalten und Arbeitsspeicher freigegeben. Discord, Browser und Gaming-Peripherie-Software bleiben offen. Beim Ausschalten startet alles wieder. Beendete Dienste bleiben während der Sitzung deaktiviert, damit sie nicht von selbst wieder starten; beim Beenden des Spielmodus wird ihr Starttyp wiederhergestellt.",
       "Off": "Aus",
       "Starting": "Spielmodus wird eingeschaltet…",
       "Stopping": "Apps und Dienste werden wieder gestartet…",
@@ -628,6 +629,9 @@
     },
     "DiskDoctor": {
       "Description": "Lesen Sie S.M.A.R.T.- und NVMe-Zustand Ihrer Laufwerke, sehen Sie langsame und defekte Sektoren live auf einer Sektorkarte (schreibgeschützter Oberflächenscan am Cache vorbei), retten Sie lesbare Daten beschädigter Dateien und reparieren Sie defekte Sektoren auf Festplatten."
+    },
+    "Services": {
+      "Description": "Windows-Dienste anzeigen, starten und beenden; ein Programm als Windows-Dienst hinzufügen und hinzugefügte wieder entfernen."
     }
   },
   "About": {
@@ -1926,6 +1930,93 @@
     "Item": {
       "Scanning": "Scan {0:N0} %",
       "Scanned": "gescannt"
+    }
+  },
+  "Services": {
+    "Summary": "{0:N0} Dienste · {1:N0} laufen · {2:N0} mit Zelora Tune hinzugefügt",
+    "Search": "Dienste suchen (Name, Beschreibung, Befehl)",
+    "View": {
+      "All": "Alle Dienste",
+      "Running": "Laufend",
+      "ThirdParty": "Drittanbieter",
+      "CreatedByApp": "Mit Zelora Tune hinzugefügt"
+    },
+    "State": {
+      "Running": "Läuft",
+      "Stopped": "Beendet",
+      "Starting": "Wird gestartet",
+      "Stopping": "Wird beendet",
+      "Paused": "Angehalten",
+      "Unknown": "Unbekannt"
+    },
+    "StartMode": {
+      "Automatic": "Automatisch",
+      "AutomaticDelayed": "Automatisch (verzögert)",
+      "Manual": "Manuell",
+      "Disabled": "Deaktiviert"
+    },
+    "Account": {
+      "LocalSystem": "Lokales System",
+      "LocalService": "Lokaler Dienst",
+      "NetworkService": "Netzwerkdienst"
+    },
+    "Badge": {
+      "Created": "Hinzugefügt",
+      "Protected": "Geschützt",
+      "ThirdParty": "Drittanbieter"
+    },
+    "Start": "Starten",
+    "Stop": "Beenden",
+    "Restart": "Neu starten",
+    "Delete": "Entfernen",
+    "Add": "Dienst hinzufügen",
+    "AddHint": "Ein Programm als Dienst registrieren, der beim Windows-Start läuft, noch vor der Anmeldung.",
+    "Create": "Dienst erstellen",
+    "Browse": "Durchsuchen…",
+    "Program": "Programm",
+    "Programs": "Programme",
+    "PickProgram": "Programm wählen, das als Dienst laufen soll",
+    "Arguments": "Befehlszeilenargumente",
+    "Name": "Dienstname",
+    "NameHint": "Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich; bis zu 80 Zeichen.",
+    "DisplayName": "Anzeigename",
+    "Description": "Beschreibung (optional)",
+    "StartType": "Starttyp",
+    "AccountLabel": "Ausführen als",
+    "UseHost": "Als normales Programm ausführen (Zelora-Tune-Diensthost)",
+    "UseHostHint": "Für Programme, die keine echten Dienste sind: Das Programm läuft unsichtbar, wird nach dem Beenden neu gestartet und endet mit dem Dienst. Ausgaben landen in ProgramData\\ZeloraTune\\ServiceLogs. Läuft als Lokales System.",
+    "HostNeedsInstall": "Normale Programme als Dienst auszuführen erfordert das installierte Zelora Tune (die portable Version kann nur echte Dienstprogramme hinzufügen).",
+    "WorkingDirectory": "Arbeitsordner",
+    "WorkingDirectoryHint": "Leer = Ordner des Programms",
+    "RestartOnFailure": "Bei Fehler neu starten",
+    "StartNow": "Nach dem Erstellen sofort starten",
+    "WritableWarning": "Benutzer ohne Administratorrechte können dieses Programm oder seinen Ordner ändern. Der Dienst würde es mit hohen Rechten ausführen – verschieben Sie es besser in einen sicheren Ordner (z. B. Programme).",
+    "HostedProgram": "Über Zelora Tune: {0}",
+    "ConfirmStopMicrosoft": "„{0}“ ist eine Windows-Komponente. Das Beenden kann Funktionen stören, bis der Dienst wieder läuft. Fortfahren?",
+    "ConfirmDelete": "Dienst „{0}“ ({1}) beenden und endgültig löschen? Das Programm selbst wird nicht gelöscht.",
+    "ConfirmWritable": "„{0}“ liegt an einem Ort, den Benutzer ohne Administratorrechte ändern können. Trotzdem als Dienst hinzufügen?",
+    "Started": "„{0}“ gestartet.",
+    "Stopped": "„{0}“ beendet.",
+    "Restarted": "„{0}“ neu gestartet.",
+    "Deleted": "„{0}“ entfernt.",
+    "Created": "Dienst „{0}“ erstellt.",
+    "CreatedNotStarted": "Der Dienst wurde erstellt, konnte aber nicht gestartet werden: {0}",
+    "Error": {
+      "Name": "Geben Sie einen gültigen Dienstnamen ein: Buchstaben, Ziffern, Punkt, Unterstrich und Bindestrich (bis zu 80 Zeichen).",
+      "Exists": "Ein Dienst mit diesem Namen existiert bereits.",
+      "DisplayName": "Geben Sie einen Anzeigenamen ein (bis zu 256 Zeichen).",
+      "Program": "Wählen Sie den vollständigen Pfad einer vorhandenen .exe-Datei.",
+      "OwnProgram": "Zelora Tune selbst kann nicht als Dienst hinzugefügt werden.",
+      "Arguments": "Argumente dürfen keine Zeilenumbrüche enthalten.",
+      "HostNeedsInstall": "Normale Programme als Dienst auszuführen erfordert das installierte Zelora Tune.",
+      "HostAccount": "Programme über den Diensthost laufen mit dem Konto Lokales System.",
+      "Folder": "Der Arbeitsordner wurde nicht gefunden.",
+      "NotOurs": "Nur mit Zelora Tune hinzugefügte Dienste können hier entfernt werden.",
+      "Timeout": "Der Dienst hat nicht rechtzeitig reagiert.",
+      "MarkedForDelete": "Der Dienst ist zum Löschen markiert und wird nach einem Neustart vollständig entfernt.",
+      "AccessDenied": "Zugriff verweigert für „{0}“.",
+      "NotFound": "„{0}“ wurde nicht gefunden.",
+      "Failed": "Der Vorgang ist für „{0}“ fehlgeschlagen."
     }
   }
 }
